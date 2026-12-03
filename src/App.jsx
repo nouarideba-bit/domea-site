@@ -20,6 +20,8 @@ const liens = [
   ['#sejours', 'Séjours'],
   ['#parcours', 'Parcours'],
   ['#proches', 'Proches'],
+  ['#studio-retour', 'Studio Retour'],
+  ['#chambre-duo', 'Chambre Duo'],
   ['#etablissements', 'Établissements'],
   ['#projet', 'Le projet'],
   ['#faq', 'Questions'],
