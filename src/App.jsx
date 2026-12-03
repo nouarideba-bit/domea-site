@@ -17,8 +17,8 @@ const EMAIL = 'contact@domea-services.com'
 
 // Les deux associés fondateurs : adresse professionnelle et portable.
 const FONDATEURS = [
-  { nom: 'Nouari Deba', role: 'Cofondateur', email: 'nouari.deba@domea-services.com', tel: '06 67 89 60 10', telLien: '+33667896010' },
-  { nom: 'Seyhan Selcuk', role: 'Cofondateur', email: 'seyhan.selcuk@domea-services.com', tel: '06 66 58 20 03', telLien: '+33666582003' },
+  { nom: 'Nouari Deba', role: 'Cofondateur', email: 'n.deba@domea-services.com', tel: '06 67 89 60 10', telLien: '+33667896010' },
+  { nom: 'Seyhan Selcuk', role: 'Cofondateur', email: 's.selcuk@domea-services.com', tel: '06 66 58 20 03', telLien: '+33666582003' },
 ]
 
 const liens = [
