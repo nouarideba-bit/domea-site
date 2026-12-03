@@ -192,9 +192,10 @@ p {
 
 .nav a {
   position: relative;
-  padding: 8px 14px;
-  font-size: 0.93rem;
+  padding: 8px 10px;
+  font-size: 0.9rem;
   font-weight: 500;
+  white-space: nowrap;
   text-decoration: none;
   color: var(--encre);
   border-radius: 999px;
@@ -1632,13 +1633,16 @@ p {
 }
 
 /* Responsive */
-@media (max-width: 1020px) {
+@media (max-width: 1240px) {
   .nav {
     display: none;
   }
   .burger {
     display: inline-flex;
   }
+}
+
+@media (max-width: 1020px) {
   .duo,
   .constat-grille,
   .sejour-panneau,
