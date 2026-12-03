@@ -148,7 +148,7 @@ function Heros() {
       <motion.div className="conteneur heros-contenu" style={{ y: yTexte }}>
         <Fenetre className="heros-embleme" largeur={92} trait="#fbfaf7" delai={0.2} />
         <motion.span className="surtitre" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
-          Hôtel de convalescence · Site pilote de 80 chambres
+          Hôtel de convalescence · Site pilote de 100 chambres (80 patients + 20 accompagnants)
         </motion.span>
         <h1>
           {mots.map((m, i) => (
@@ -618,13 +618,13 @@ function Projet() {
         <Reveal className="entete-section">
           <span className="surtitre">10 · Le projet</span>
           <h2>Moins cher pour la collectivité, utile pour le territoire.</h2>
-          <p className="chapo">Un site pilote de 80 chambres accessibles de 25 m² (64 pour les patients, 16 pour les proches et le public), avec une ouverture visée en 2028, puis un modèle reproductible près d'autres hôpitaux.</p>
+          <p className="chapo">Un site pilote de 100 chambres accessibles de 25 m² (80 pour les patients, 20 pour les accompagnants), avec une ouverture visée en 2028, puis un modèle reproductible près d'autres hôpitaux.</p>
         </Reveal>
         <Cascade className="impact">
-          <Item className="carte"><strong><Compteur valeur={80} /></strong><p>chambres sur le site pilote, dont 64 pour les patients</p></Item>
-          <Item className="carte"><strong><Compteur valeur={51} /></strong><p>lits d’hôpital libérés, près de deux services</p></Item>
-          <Item className="carte"><strong><Compteur valeur={19} suffixe=" M€" /></strong><p>de coûts hospitaliers évités chaque année en croisière</p></Item>
-          <Item className="carte"><strong><Compteur valeur={24} /></strong><p>emplois directs, locaux et non délocalisables, en plus des soignants de l’HAD</p></Item>
+          <Item className="carte"><strong><Compteur valeur={100} /></strong><p>chambres sur le site pilote, dont 80 pour les patients</p></Item>
+          <Item className="carte"><strong><Compteur valeur={64} /></strong><p>lits d’hôpital libérés, l’équivalent de deux services</p></Item>
+          <Item className="carte"><strong><Compteur valeur={24} suffixe=" M€" /></strong><p>de coûts hospitaliers évités chaque année en croisière</p></Item>
+          <Item className="carte"><strong><Compteur valeur={30} /></strong><p>emplois directs, locaux et non délocalisables, en plus des soignants de l’HAD</p></Item>
         </Cascade>
         <Reveal className="villes">
           <span className="surtitre" style={{ margin: 0 }}>Villes pilotes envisagées</span>
@@ -659,7 +659,7 @@ const questions = [
   ['Que se passe-t-il en cas de problème ?', 'L’accueil est présent 24 h sur 24 et chaque chambre dispose d’un appel relié à la réception. En cas d’urgence, le personnel appelle le 15 puis la permanence de l’HAD, qui assure la continuité des soins jour et nuit.'],
   ['Qu’est-ce que le Studio Retour ?', 'Un appartement reconstitué dans l’établissement, où le patient et ses proches s’entraînent aux gestes du quotidien avant le retour à domicile, avec un professionnel de l’HAD partenaire.'],
   ['Qu’est-ce que la Chambre Duo ?', 'Deux chambres communicantes pour un patient qui s’occupe d’un proche dépendant : la personne aidée séjourne à côté de lui, accompagnée par ses intervenants habituels, pendant toute la convalescence.'],
-  ['Quand et où DOMEA ouvrira-t-il ?', 'L’ouverture du premier site, de 80 chambres, est visée en 2028. Toulouse, Lyon et le sud de Paris sont envisagés. Laissez-nous vos coordonnées pour être informé.'],
+  ['Quand et où DOMEA ouvrira-t-il ?', 'L’ouverture du premier site, de 100 chambres (80 pour les patients, 20 pour les accompagnants), est visée en 2028. Toulouse, Lyon et le sud de Paris sont envisagés. Laissez-nous vos coordonnées pour être informé.'],
   ['Notre établissement peut-il devenir partenaire ?', 'Oui, nous recherchons un hôpital pilote. Écrivez-nous via le formulaire ci-dessous : nous vous présenterons le projet et la manière de mesurer ensemble le besoin dans vos services.'],
 ]
 
