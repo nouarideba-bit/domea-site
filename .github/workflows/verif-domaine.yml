@@ -23,6 +23,10 @@ jobs:
             echo "== $ns"
             dig +short "$DOMAINE" A @"$ns"
             dig +short "www.$DOMAINE" CNAME @"$ns"
+            echo "-- MX / TXT (messagerie)"
+            dig +short "$DOMAINE" MX @"$ns"
+            dig +short "$DOMAINE" TXT @"$ns"
+            dig +short "_dmarc.$DOMAINE" TXT @"$ns"
           done
       - name: Réponse du site
         run: |
