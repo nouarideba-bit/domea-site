@@ -8,6 +8,7 @@ export const Lune = (p) => (<svg {...base} {...p}><path d="M20 14.5A8 8 0 1 1 9.
 export const Famille = (p) => (<svg {...base} {...p}><circle cx="8" cy="7" r="3" /><circle cx="17" cy="9" r="2.3" /><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 20a4 4 0 0 1 8 0" /></svg>)
 export const Bouclier = (p) => (<svg {...base} {...p}><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z" /><path d="M9 12l2 2 4-4" /></svg>)
 export const Mail = (p) => (<svg {...base} {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 6.5l8.5 6 8.5-6" /></svg>)
+export const Tel = (p) => (<svg {...base} {...p}><rect x="7" y="2.5" width="10" height="19" rx="2.2" /><path d="M11 18.5h2" /></svg>)
 export const Lieu = (p) => (<svg {...base} {...p}><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>)
 export const Fleche = (p) => (<svg {...base} width={18} height={18} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>)
 export const Plus = (p) => (<svg {...base} width={18} height={18} {...p}><path d="M12 5v14M5 12h14" /></svg>)
