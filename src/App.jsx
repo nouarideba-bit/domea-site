@@ -41,6 +41,7 @@ export default function App() {
           <Journee />
           <Proches />
           <StudioRetour />
+          <ChambreDuo />
           <Etablissements />
           <Projet />
           <BandeauJardin />
@@ -507,6 +508,42 @@ function StudioRetour() {
   )
 }
 
+function ChambreDuo() {
+  const publics = [
+    { icone: <I.Lit />, titre: 'Pour le patient', texte: 'Il ne repousse plus son opération faute de solution pour la personne qu’il aide. Il se rétablit l’esprit tranquille, en la sachant juste à côté.' },
+    { icone: <I.Famille />, titre: 'Pour la famille', texte: 'La personne aidée n’est ni déracinée ni placée en urgence loin de son conjoint. Le couple reste ensemble, et les enfants n’ont plus à tout lâcher pour prendre le relais.' },
+    { icone: <I.Coeur />, titre: 'Pour le personnel et l’HAD', texte: 'Moins d’opérations déprogrammées et de sorties bloquées. L’HAD intervient sur un seul lieu ; l’accompagnement de la personne aidée est assuré par les services d’aide à domicile habituels.' },
+    { icone: <I.Lien />, titre: 'Pour les pouvoirs publics', texte: 'Une réponse concrète au renoncement aux soins des aidants, qui évite des placements en urgence. Les besoins observés sont partagés de façon anonyme et agrégée.' },
+  ]
+  return (
+    <section className="section" id="chambre-duo">
+      <div className="conteneur">
+        <Reveal className="entete-section">
+          <span className="surtitre">08 · Une autre première : la Chambre Duo</span>
+          <h2>Quand le patient est lui-même l’aidant.</h2>
+          <p className="chapo">
+            Beaucoup d’aidants renoncent à se faire opérer ou retardent leur opération : personne ne peut veiller sur le conjoint ou le parent dont ils s’occupent.
+            DOMEA propose deux chambres communicantes : le patient d’un côté, la personne qu’il aide de l’autre, accompagnée par ses intervenants habituels.
+          </p>
+        </Reveal>
+        <Cascade className="piliers retour-cartes">
+          {publics.map((p) => (
+            <Item key={p.titre} className="carte" whileHover={{ y: -6, transition: { duration: 0.25 } }}>
+              <span className="icone-rond">{p.icone}</span>
+              <h3>{p.titre}</h3>
+              <p>{p.texte}</p>
+            </Item>
+          ))}
+        </Cascade>
+        <Reveal className="bandeau-ratio" delay={0.1}>
+          <strong>2 chambres</strong>
+          <p>Les soins du patient sont assurés par l’HAD partenaire ; l’aide à la personne aidée, par les services d’aide ou de soins à domicile qui la suivent déjà. DOMEA fournit l’hébergement, ne réalise aucun soin et ne détient aucune donnée de santé.</p>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
 function Etablissements() {
   const cibles = [
     { titre: 'Hôpitaux publics et CHU', texte: 'Libérer des lits, réduire la durée de séjour et rattraper les listes d’attente. Un lit libéré, c’est une nouvelle admission.' },
@@ -522,7 +559,7 @@ function Etablissements() {
     <section className="section etablissements" id="etablissements">
       <div className="conteneur">
         <Reveal className="entete-section">
-          <span className="surtitre">08 · Pour les établissements</span>
+          <span className="surtitre">09 · Pour les établissements</span>
           <h2>Un partenaire pour fluidifier vos services.</h2>
           <p className="chapo">
             DOMEA signe une convention avec chaque établissement et peut porter à sa place la charge administrative de l'hébergement temporaire
@@ -569,7 +606,7 @@ function Projet() {
     <section className="section" id="projet">
       <div className="conteneur">
         <Reveal className="entete-section">
-          <span className="surtitre">09 · Le projet</span>
+          <span className="surtitre">10 · Le projet</span>
           <h2>Moins cher pour la collectivité, utile pour le territoire.</h2>
           <p className="chapo">Un site pilote de 80 chambres accessibles de 25 m² (64 pour les patients, 16 pour les proches et le public), avec une ouverture visée en 2028, puis un modèle reproductible près d'autres hôpitaux.</p>
         </Reveal>
@@ -611,6 +648,7 @@ const questions = [
   ['Combien coûte un séjour et qui le paie ?', 'Les tarifs affichés sont indicatifs : 130 € la nuit avant l’opération, 340 € HT la nuit de convalescence (pension complète, hors soins), 110 € pour un accompagnant. L’hébergement est réglé par le patient, avec le concours éventuel de sa mutuelle ; les soins sont pris en charge par l’Assurance Maladie via l’HAD.'],
   ['Que se passe-t-il en cas de problème ?', 'L’accueil est présent 24 h sur 24 et chaque chambre dispose d’un appel relié à la réception. En cas d’urgence, le personnel appelle le 15 puis la permanence de l’HAD, qui assure la continuité des soins jour et nuit.'],
   ['Qu’est-ce que le Studio Retour ?', 'Un appartement reconstitué dans l’établissement, où le patient et ses proches s’entraînent aux gestes du quotidien avant le retour à domicile, avec un professionnel de l’HAD partenaire.'],
+  ['Qu’est-ce que la Chambre Duo ?', 'Deux chambres communicantes pour un patient qui s’occupe d’un proche dépendant : la personne aidée séjourne à côté de lui, accompagnée par ses intervenants habituels, pendant toute la convalescence.'],
   ['Quand et où DOMEA ouvrira-t-il ?', 'L’ouverture du premier site, de 80 chambres, est visée en 2028. Toulouse, Lyon et le sud de Paris sont envisagés. Laissez-nous vos coordonnées pour être informé.'],
   ['Notre établissement peut-il devenir partenaire ?', 'Oui, nous recherchons un hôpital pilote. Écrivez-nous via le formulaire ci-dessous : nous vous présenterons le projet et la manière de mesurer ensemble le besoin dans vos services.'],
 ]
@@ -637,7 +675,7 @@ function Faq() {
     <section className="section faq" id="faq">
       <div className="conteneur">
         <Reveal className="entete-section centre">
-          <span className="surtitre">10 · Questions fréquentes</span>
+          <span className="surtitre">11 · Questions fréquentes</span>
           <h2>Vos questions, nos réponses.</h2>
         </Reveal>
         <div className="faq-liste">
@@ -693,7 +731,7 @@ function Contact() {
     <section className="section" id="contact">
       <div className="conteneur contact-grille">
         <Reveal>
-          <span className="surtitre">11 · Contact</span>
+          <span className="surtitre">12 · Contact</span>
           <h2>Parlons de votre projet de soin, ou du nôtre.</h2>
           <p className="chapo">
             DOMEA est en préparation : aucune réservation n'est encore possible. Écrivez-nous pour être informé de l'ouverture,
