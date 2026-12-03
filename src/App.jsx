@@ -15,6 +15,12 @@ import Fenetre from './components/Fenetre.jsx'
 
 const EMAIL = 'contact@domea-services.com'
 
+// Les deux associés fondateurs : adresse professionnelle et portable.
+const FONDATEURS = [
+  { nom: 'Nouari Deba', role: 'Cofondateur', email: 'n.deba@domea-services.com', tel: '06 67 89 60 10', telLien: '+33667896010' },
+  { nom: 'Seyhan Selcuk', role: 'Cofondateur', email: 's.selcuk@domea-services.com', tel: '06 66 58 20 03', telLien: '+33666582003' },
+]
+
 const liens = [
   ['#concept', 'Le concept'],
   ['#sejours', 'Séjours'],
@@ -750,6 +756,15 @@ function Contact() {
           <div className="coordonnees">
             <a href={`mailto:${EMAIL}`}><span className="icone-rond"><I.Mail /></span>{EMAIL}</a>
             <span style={{ display: 'flex', alignItems: 'center', gap: 14 }}><span className="icone-rond"><I.Lieu /></span>Paris · Île-de-France</span>
+          </div>
+          <div className="fondateurs">
+            {FONDATEURS.map((f) => (
+              <div className="fondateur" key={f.email}>
+                <p className="fondateur-nom">{f.nom}<span>{f.role}</span></p>
+                <a href={`mailto:${f.email}`}><I.Mail width={18} height={18} />{f.email}</a>
+                <a href={`tel:${f.telLien}`}><I.Tel width={18} height={18} />{f.tel}</a>
+              </div>
+            ))}
           </div>
         </Reveal>
         <Reveal delay={0.1}>
