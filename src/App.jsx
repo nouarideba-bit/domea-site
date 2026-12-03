@@ -128,13 +128,21 @@ function Heros() {
   const echelle = useTransform(scrollY, [0, 800], [1.05, 1.15])
   const yTexte = useTransform(scrollY, [0, 600], [0, -60])
   const mots = ["L'art", 'de', 'se']
+  const videoOk = typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const videoSrc = typeof window !== 'undefined' && window.innerWidth < 900 ? 'accueil-mobile.mp4' : 'accueil.mp4'
 
   return (
     <section className="heros" id="haut">
       <motion.div className="heros-fond" style={{ y: yPhoto, scale: echelle }}
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.4 }}>
-        <img src={`${import.meta.env.BASE_URL}photos/residence.jpg`} alt="La résidence DOMEA, ses terrasses et son jardin, à côté de l'hôpital" />
+        {videoOk ? (
+          <video src={`${import.meta.env.BASE_URL}videos/${videoSrc}`} poster={`${import.meta.env.BASE_URL}photos/residence.jpg`}
+            autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+        ) : (
+          <img src={`${import.meta.env.BASE_URL}photos/residence.jpg`} alt="La résidence DOMEA, ses terrasses et son jardin, à côté de l'hôpital" />
+        )}
       </motion.div>
+      {videoOk && <span className="heros-mention">Images d'illustration</span>}
       <div className="heros-voile" />
 
       <motion.div className="conteneur heros-contenu" style={{ y: yTexte }}>
