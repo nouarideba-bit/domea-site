@@ -627,8 +627,8 @@ function Projet() {
           <Item className="carte"><strong><Compteur valeur={30} /></strong><p>emplois directs, locaux et non délocalisables, en plus des soignants de l’HAD</p></Item>
         </Cascade>
         <Reveal className="villes">
-          <span className="surtitre" style={{ margin: 0 }}>Villes pilotes envisagées</span>
-          {['Toulouse', 'Lyon', 'Sud de Paris'].map((v, i) => (
+          <span className="surtitre" style={{ margin: 0 }}>Site pilote envisagé</span>
+          {['Paris', 'Île-de-France'].map((v, i) => (
             <motion.span key={v} className="ville" initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }} transition={{ type: 'spring', stiffness: 260, damping: 18, delay: i * 0.1 }}>{v}</motion.span>
           ))}
@@ -659,7 +659,7 @@ const questions = [
   ['Que se passe-t-il en cas de problème ?', 'L’accueil est présent 24 h sur 24 et chaque chambre dispose d’un appel relié à la réception. En cas d’urgence, le personnel appelle le 15 puis la permanence de l’HAD, qui assure la continuité des soins jour et nuit.'],
   ['Qu’est-ce que le Studio Retour ?', 'Un appartement reconstitué dans l’établissement, où le patient et ses proches s’entraînent aux gestes du quotidien avant le retour à domicile, avec un professionnel de l’HAD partenaire.'],
   ['Qu’est-ce que la Chambre Duo ?', 'Deux chambres communicantes pour un patient qui s’occupe d’un proche dépendant : la personne aidée séjourne à côté de lui, accompagnée par ses intervenants habituels, pendant toute la convalescence.'],
-  ['Quand et où DOMEA ouvrira-t-il ?', 'L’ouverture du premier site, de 100 chambres (80 pour les patients, 20 pour les accompagnants), est visée en 2028. Toulouse, Lyon et le sud de Paris sont envisagés. Laissez-nous vos coordonnées pour être informé.'],
+  ['Quand et où DOMEA ouvrira-t-il ?', 'L’ouverture du premier site, de 100 chambres (80 pour les patients, 20 pour les accompagnants), est visée en 2028. Il est envisagé à Paris ou en Île-de-France. Laissez-nous vos coordonnées pour être informé.'],
   ['Notre établissement peut-il devenir partenaire ?', 'Oui, nous recherchons un hôpital pilote. Écrivez-nous via le formulaire ci-dessous : nous vous présenterons le projet et la manière de mesurer ensemble le besoin dans vos services.'],
 ]
 
@@ -749,7 +749,7 @@ function Contact() {
           </p>
           <div className="coordonnees">
             <a href={`mailto:${EMAIL}`}><span className="icone-rond"><I.Mail /></span>{EMAIL}</a>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 14 }}><span className="icone-rond"><I.Lieu /></span>Toulouse · Lyon · Sud de Paris</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 14 }}><span className="icone-rond"><I.Lieu /></span>Paris · Île-de-France</span>
           </div>
         </Reveal>
         <Reveal delay={0.1}>
