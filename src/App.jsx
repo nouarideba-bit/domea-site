@@ -618,7 +618,7 @@ function Projet() {
         <Reveal className="entete-section">
           <span className="surtitre">10 · Le projet</span>
           <h2>Moins cher pour la collectivité, utile pour le territoire.</h2>
-          <p className="chapo">Un site pilote de 100 chambres accessibles de 25 m² (80 pour les patients, 20 pour les accompagnants), avec une ouverture visée en 2028, puis un modèle reproductible près d'autres hôpitaux.</p>
+          <p className="chapo">Un site pilote de 100 chambres accessibles de 27 m² (80 pour les patients, 20 pour les accompagnants), avec une ouverture visée en 2028, puis un modèle reproductible près d'autres hôpitaux.</p>
         </Reveal>
         <Cascade className="impact">
           <Item className="carte"><strong><Compteur valeur={100} /></strong><p>chambres sur le site pilote, dont 80 pour les patients</p></Item>

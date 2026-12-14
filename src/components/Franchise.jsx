@@ -64,7 +64,7 @@ export default function Franchise() {
 
       <Cascade className="impact franchise-chiffres">
         <Item className="carte"><strong><Compteur valeur={100} /></strong><p>chambres, le format type d'un établissement</p></Item>
-        <Item className="carte"><strong><Compteur valeur={16} suffixe=" M€" /></strong><p>d'investissement environ, immobilier compris (prévisionnel du pilote)</p></Item>
+        <Item className="carte"><strong><Compteur valeur={17.2} decimales={1} suffixe=" M€" /></strong><p>d'investissement environ, immobilier compris (prévisionnel du pilote)</p></Item>
         <Item className="carte"><strong><Compteur valeur={30} /></strong><p>emplois directs créés sur le territoire, hors soignants de l’HAD</p></Item>
         <Item className="carte"><strong><Compteur valeur={147} /></strong><p>hôtels hospitaliers en France, et aucun pensé pour les patients en HAD</p></Item>
       </Cascade>
