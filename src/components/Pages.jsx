@@ -33,7 +33,7 @@ export const PAGES = {
   },
   'mentions-legales': { titre: 'Informations légales', Contenu: Mentions },
   'plan-du-site': { titre: 'Plan du site', Contenu: PlanDuSite },
-  'donnees-personnelles': { titre: 'Données personnelles', Contenu: DonneesPersonnelles },
+  'donnees-personnelles': { titre: 'Données personnelles', maj: '27 décembre 2026', Contenu: DonneesPersonnelles },
   cookies: { titre: 'Politique et gestion des cookies', Contenu: Cookies },
   accessibilite: { titre: 'Accessibilité : non conforme', Contenu: Accessibilite },
   'tarifs-et-conditions': { titre: 'Tarifs et conditions', Contenu: Tarifs },
@@ -86,7 +86,7 @@ export function usePage() {
 }
 
 export function Page({ cle }) {
-  const { titre, surtitre, chapo, Contenu, large } = PAGES[cle]
+  const { titre, surtitre, chapo, maj = MISE_A_JOUR, Contenu, large } = PAGES[cle]
   return (
     <main className="page" key={cle}>
       <header className="page-tete">
@@ -94,7 +94,7 @@ export function Page({ cle }) {
           <a href="./" className="page-retour">← Retour à l'accueil</a>
           <span className="surtitre">{surtitre || 'DOMEA · domea-services.com'}</span>
           <h1>{titre}</h1>
-          {chapo ? <p className="chapo">{chapo}</p> : <p className="page-maj">Dernière mise à jour : {MISE_A_JOUR}</p>}
+          {chapo ? <p className="chapo">{chapo}</p> : <p className="page-maj">Dernière mise à jour : {maj}</p>}
         </motion.div>
       </header>
       <motion.div className={`conteneur ${large ? '' : 'page-texte'}`}
@@ -176,8 +176,8 @@ function DonneesPersonnelles() {
   return (
     <>
       <p className="page-encadre">
-        En résumé : ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience ni de publicité, et ne conserve aucune donnée.
-        Seuls les messages que vous choisissez de nous envoyer par e-mail sont traités, uniquement pour vous répondre.
+        En résumé : ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience ni de publicité.
+        Seules les informations que vous choisissez de nous envoyer (formulaire de contact ou e-mail) sont traitées, uniquement pour vous répondre.
       </p>
 
       <h2>Responsable du traitement</h2>
@@ -185,8 +185,14 @@ function DonneesPersonnelles() {
 
       <h2>Données traitées</h2>
       <p>
-        Les formulaires du site (contact, candidature franchise) ne transmettent rien à un serveur : ils préparent un e-mail dans votre propre
-        messagerie, que vous décidez d'envoyer ou non. Si vous l'envoyez, nous recevons les informations que vous y avez saisies.
+        Le formulaire de contact nous transmet ce que vous y saisissez : votre profil, votre nom, votre adresse e-mail et, si vous les indiquez,
+        votre établissement, votre téléphone et votre message. Seuls l'adresse e-mail et le nom sont nécessaires pour vous répondre (ainsi que
+        l'établissement pour une demande professionnelle). L'envoi passe par le service Brevo, qui enregistre la demande pour notre compte.
+        Vous n'êtes inscrit à aucune lettre d'information.
+      </p>
+      <p>
+        Le formulaire de candidature à la franchise ne transmet rien à un serveur : il prépare un e-mail dans votre propre messagerie, que vous
+        décidez d'envoyer ou non.
       </p>
       <p>
         Merci de ne pas nous transmettre d'informations sur votre santé par ce biais : elles ne sont pas nécessaires pour répondre à une demande
@@ -197,7 +203,7 @@ function DonneesPersonnelles() {
         <tbody>
           <tr><th>Finalités</th><td>Répondre à votre demande ; étudier une candidature à la franchise ou un partenariat ; si vous le souhaitez, vous informer de l'ouverture de DOMEA.</td></tr>
           <tr><th>Base légale</th><td>Notre intérêt légitime à répondre aux personnes qui nous écrivent (article 6.1.f du RGPD), ou des mesures précontractuelles prises à votre demande (article 6.1.b).</td></tr>
-          <tr><th>Destinataires</th><td>L'équipe DOMEA uniquement. Les e-mails sont hébergés par OVH SAS, en France. Aucune donnée n'est vendue ni cédée.</td></tr>
+          <tr><th>Destinataires</th><td>L'équipe DOMEA uniquement. Les demandes du formulaire sont enregistrées par Brevo (Sendinblue SAS, France), notre sous-traitant, et une copie nous est adressée dans notre messagerie Google Workspace (Google) ; les autres e-mails sont hébergés par OVH SAS, en France. Aucune donnée n'est vendue ni cédée.</td></tr>
           <tr><th>Durée de conservation</th><td>3 ans à compter de notre dernier échange, puis suppression.</td></tr>
         </tbody>
       </table>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import * as I from './Icones.jsx'
-import { DELAI, EMAIL, FONDATEURS, HORAIRES, ROUTES, TELEPHONE } from '../config.js'
+import { DELAI, EMAIL, FONDATEURS, FORMULAIRE, HORAIRES, ROUTES, TELEPHONE } from '../config.js'
 
 const tel = `tel:${TELEPHONE.replace(/\s/g, '')}`
 const PHOTOS = {
@@ -106,22 +106,42 @@ export function BarreMobile({ page }) {
 const PROFILS = ['Patient ou proche', 'Établissement de santé', 'Mutuelle ou assureur', 'Investisseur ou partenaire', 'Presse']
 
 export function Contact({ titre, texte, bouton = 'Être rappelé', profil = PROFILS[0], organisation }) {
-  const [envoye, setEnvoye] = useState(false)
+  const [etat, setEtat] = useState('') // '', envoi, recu, messagerie, erreur
 
-  // Pas de serveur : le formulaire prépare un e-mail dans la messagerie du visiteur.
-  function envoyer(e) {
-    e.preventDefault()
-    const f = new FormData(e.currentTarget)
+  function parMessagerie(f) {
     const corps = [
       `Demande : ${bouton}`,
-      `Profil : ${f.get('profil')}`,
-      `Nom : ${f.get('nom')}`,
-      f.get('organisation') ? `Établissement : ${f.get('organisation')}` : null,
-      `Téléphone ou e-mail : ${f.get('joindre')}`,
-      f.get('message') ? `\n${f.get('message')}` : null,
+      `Profil : ${f.get('PROFIL')}`,
+      `Nom : ${f.get('NOM')}`,
+      f.get('ETABLISSEMENT') ? `Établissement : ${f.get('ETABLISSEMENT')}` : null,
+      `E-mail : ${f.get('EMAIL')}`,
+      f.get('TELEPHONE') ? `Téléphone : ${f.get('TELEPHONE')}` : null,
+      f.get('MESSAGE') ? `\n${f.get('MESSAGE')}` : null,
     ].filter((l) => l !== null).join('\n')
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`${bouton} · ${f.get('profil')} · site DOMEA`)}&body=${encodeURIComponent(corps)}`
-    setEnvoye(true)
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`${bouton} · ${f.get('PROFIL')} · site DOMEA`)}&body=${encodeURIComponent(corps)}`
+    setEtat('messagerie')
+  }
+
+  // Envoi direct par Brevo s'il est réglé dans config.js ; sinon, e-mail préparé dans la messagerie du visiteur.
+  async function envoyer(e) {
+    e.preventDefault()
+    const form = e.currentTarget
+    const f = new FormData(form)
+    if (!FORMULAIRE) return parMessagerie(f)
+    f.append('DEMANDE', bouton)
+    f.append('locale', 'fr')
+    setEtat('envoi')
+    try {
+      const r = await fetch(`${FORMULAIRE}?isAjax=1`, { method: 'POST', body: f })
+      const rep = await r.json()
+      // Sans message de confirmation, Brevo a écarté l'envoi (filtre antirobot) même s'il répond « success »
+      if (!r.ok || !rep.success || !rep.message) throw new Error('refus')
+      form.reset()
+      setEtat('recu')
+    } catch {
+      setEtat('erreur')
+    }
+    return undefined
   }
 
   return (
@@ -144,15 +164,22 @@ export function Contact({ titre, texte, bouton = 'Être rappelé', profil = PROF
         <form className="r-form" onSubmit={envoyer}>
           <fieldset>
             <legend>Vous êtes</legend>
-            {PROFILS.map((p) => <label key={p} className="r-radio"><input type="radio" name="profil" value={p} defaultChecked={p === profil} />{p}</label>)}
+            {PROFILS.map((p) => <label key={p} className="r-radio"><input type="radio" name="PROFIL" value={p} defaultChecked={p === profil} />{p}</label>)}
           </fieldset>
-          {organisation && <label>Établissement<input name="organisation" autoComplete="organization" required /></label>}
-          <label>Nom<input name="nom" autoComplete="name" required /></label>
-          <label>Téléphone ou e-mail<input name="joindre" required /></label>
-          <label>Message (facultatif)<textarea name="message" rows="3" /></label>
-          <p className="r-note">N’indiquez aucune information médicale.{DELAI && ` Réponse sous ${DELAI}.`} Le bouton ouvre votre messagerie avec un message prêt à envoyer.</p>
-          <button className="r-bouton" type="submit">{bouton}</button>
-          <p role="status" className="r-note">{envoye && <>Il reste à envoyer le message depuis votre messagerie. Si rien ne s’affiche, écrivez à {EMAIL}.</>}</p>
+          {organisation && <label>Établissement<input name="ETABLISSEMENT" maxLength="200" autoComplete="organization" required /></label>}
+          <label>Nom<input name="NOM" maxLength="200" autoComplete="name" required /></label>
+          <label>E-mail<input type="email" name="EMAIL" autoComplete="email" required /></label>
+          <label>Téléphone (pour être rappelé)<input type="tel" name="TELEPHONE" maxLength="40" autoComplete="tel" /></label>
+          <label>Message (facultatif, 500 caractères au plus)<textarea name="MESSAGE" rows="3" maxLength="500" /></label>
+          <p className="r-note">N’indiquez aucune information médicale.{DELAI && ` Réponse sous ${DELAI}.`}{!FORMULAIRE && ' Le bouton ouvre votre messagerie avec un message prêt à envoyer.'}</p>
+          {/* Piège à robots de Brevo : doit rester vide */}
+          <input type="text" name="email_address_check" hidden tabIndex={-1} autoComplete="off" />
+          <button className="r-bouton" type="submit" disabled={etat === 'envoi'}>{etat === 'envoi' ? 'Envoi…' : bouton}</button>
+          <p role="status" className="r-note">
+            {etat === 'recu' && <strong>Merci, votre demande est bien arrivée. Nous revenons vers vous.</strong>}
+            {etat === 'messagerie' && <>Il reste à envoyer le message depuis votre messagerie. Si rien ne s’affiche, écrivez à {EMAIL}.</>}
+            {etat === 'erreur' && <>L’envoi n’a pas fonctionné et rien n’a été perdu : vos réponses sont toujours là. Réessayez, ou écrivez à <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
+          </p>
           <p className="r-note"><a href="./#donnees-personnelles">Données personnelles</a></p>
         </form>
       </div>
