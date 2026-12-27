@@ -11,6 +11,7 @@ const PHOTOS = {
   jardin: 'Allée de jardin bordée de lavande, avec un banc en bois',
   restaurant: 'Un patient en fauteuil roulant partage le même déjeuner que sa femme et sa fille, devant une cuisine ouverte et un jardin',
   activites: 'Deux résidents et une jeune visiteuse jouent à un jeu de société au salon, devant une bibliothèque et un jardin',
+  repetition: 'Une patiente s’exerce à monter trois marches avec une professionnelle de santé, dans un appartement aux équipements réglables',
   residence: 'Façade du bâtiment et salon de jardin au soleil',
 }
 
@@ -62,7 +63,7 @@ export function Heros({ surtitre, titre, texte, photo, legende = 'Image d’illu
   )
 }
 
-const MENU = [['patients', 'Patients et proches'], ['vivre', 'La vie sur place'], ['etablissements', 'Établissements'], ['projet', 'Le projet']]
+const MENU = [['patients', 'Patients et proches'], ['vivre', 'La vie sur place'], ['reservation', 'Réservation'], ['etablissements', 'Établissements'], ['projet', 'Le projet']]
 
 export function Entete({ page }) {
   const [ouvert, setOuvert] = useState(false)
@@ -84,7 +85,6 @@ export function Entete({ page }) {
           <button type="button" className="r-burger" aria-expanded={ouvert} aria-controls="r-menu" onClick={() => setOuvert(!ouvert)}>{ouvert ? 'Fermer' : 'Menu'}</button>
           <nav id="r-menu" className={ouvert ? 'ouvert' : ''} aria-label="Navigation principale">
             {MENU.map(([cle, nom]) => <a key={cle} href={ROUTES[cle]} aria-current={page === cle ? 'page' : undefined}>{nom}</a>)}
-            <Ancre vers="questions" onClickCapture={fermer}>Questions</Ancre>
           </nav>
           {TELEPHONE && <a className="r-tel" href={tel}>{TELEPHONE}</a>}
           <Ancre vers="contact" className="r-bouton r-petit r-entete-action">{action}</Ancre>
@@ -154,6 +154,8 @@ export function Contact({ titre, texte, bouton = 'Être rappelé', profil = PROF
 }
 
 const LIENS_PIED = [
+  ['./#questions', 'Questions fréquentes'],
+  [ROUTES.repetition, 'La Répétition générale'],
   ['./#mentions-legales', 'Informations légales'],
   ['./#donnees-personnelles', 'Données personnelles'],
   ['./#accessibilite', 'Accessibilité : non conforme'],

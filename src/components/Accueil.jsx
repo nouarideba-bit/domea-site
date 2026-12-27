@@ -49,6 +49,7 @@ export default function Accueil() {
           <Bloc titre="Avec vos proches"><p>Un conjoint, un enfant ou un parent reste près de vous et partage vos repas.</p><p className="r-prix"><b>110 €</b> la nuit</p></Bloc>
         </div>
         <p className="r-note">Tarifs indicatifs. Les soins sont facturés séparément par l’HAD et pris en charge par l’Assurance Maladie.</p>
+        <div className="r-actions r-toujours"><a className="r-bouton r-contour" href={ROUTES.reservation}>Voir un exemple de réservation</a></div>
       </Section>
 
       <Section large="r-duo">
@@ -72,7 +73,7 @@ export default function Accueil() {
 
       <Section fond="r-sauge" titre="Deux idées pour rentrer chez soi plus serein">
         <div className="r-trois">
-          <div><h3>Le Studio Retour</h3><p>Un appartement reconstitué pour répéter les gestes du quotidien avant de rentrer : monter trois marches, entrer dans la douche, cuisiner.</p><a className="r-lien" href={`${ROUTES.patients}#studio-retour`}>En savoir plus<span className="r-cache"> sur le Studio Retour</span></a></div>
+          <div><h3>La Répétition générale</h3><p>Avant l’opération, un proche mesure votre logement. Notre Studio Retour est réglé à ces mesures, et vous répétez votre retour dans le décor de chez vous.</p><a className="r-lien" href={ROUTES.repetition}>Essayer avec mon logement</a></div>
           <div><h3>La Chambre Duo</h3><p>Deux chambres communicantes, pour le patient et pour la personne dont il s’occupe. Il n’a plus à repousser son opération.</p><a className="r-lien" href={`${ROUTES.patients}#chambre-duo`}>En savoir plus<span className="r-cache"> sur la Chambre Duo</span></a></div>
           <Photo nom="jardin" hauteur={210} />
         </div>

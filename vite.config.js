@@ -7,6 +7,6 @@ export default defineConfig({
   plugins: [react()],
   base: './',
   build: {
-    rolldownOptions: { input: ['index.html', 'patients.html', 'vivre.html', 'etablissements.html', 'projet.html'] },
+    rolldownOptions: { input: ['index.html', 'patients.html', 'vivre.html', 'reservation.html', 'repetition.html', 'etablissements.html', 'projet.html'] },
   },
 })

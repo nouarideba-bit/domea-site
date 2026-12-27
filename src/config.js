@@ -10,6 +10,8 @@ export const ROUTES = {
   accueil: './',
   patients: './patients.html',
   vivre: './vivre.html',
+  reservation: './reservation.html',
+  repetition: './repetition.html',
   etablissements: './etablissements.html',
   projet: './projet.html',
 }

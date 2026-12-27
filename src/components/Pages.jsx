@@ -45,6 +45,8 @@ const sections = [
   ['./', 'Accueil'],
   [ROUTES.patients, 'Patients et proches'],
   [ROUTES.vivre, 'La vie sur place'],
+  [ROUTES.reservation, 'Réservation (démonstration)'],
+  [ROUTES.repetition, 'La Répétition générale'],
   [ROUTES.etablissements, 'Établissements'],
   [ROUTES.projet, 'Le projet'],
   ['./#questions', 'Questions fréquentes'],

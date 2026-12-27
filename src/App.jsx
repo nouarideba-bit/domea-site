@@ -5,9 +5,11 @@ import Accueil from './components/Accueil.jsx'
 import Patients from './components/Patients.jsx'
 import Vivre from './components/Vivre.jsx'
 import Etablissements from './components/Etablissements.jsx'
+import Reservation from './components/Reservation.jsx'
+import Repetition from './components/Repetition.jsx'
 import Projet from './components/Projet.jsx'
 
-const VUES = { accueil: Accueil, patients: Patients, vivre: Vivre, etablissements: Etablissements, projet: Projet }
+const VUES = { accueil: Accueil, patients: Patients, vivre: Vivre, reservation: Reservation, repetition: Repetition, etablissements: Etablissements, projet: Projet }
 
 // L'attribut data-page de chaque fichier .html dit quelle page afficher ;
 // les pages légales, franchise et espace confidentiel suivent l'ancre de l'accueil.
@@ -22,7 +24,7 @@ export default function App() {
         ? <div id="contenu" tabIndex={-1}><Page cle={annexe} /></div>
         : <main id="contenu" tabIndex={-1} className="r-page"><Vue /></main>}
       <Pied />
-      {!annexe && <BarreMobile page={page} />}
+      {!annexe && page !== 'reservation' && <BarreMobile page={page} />}
     </MotionConfig>
   )
 }
