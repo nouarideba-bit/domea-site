@@ -81,6 +81,7 @@ export default function Patients() {
             <p>Vous prenez soin d’un conjoint ou d’un parent ? Deux chambres communicantes vous permettent de rester ensemble.</p>
             <p><strong>Pour vous :</strong> ne plus repousser votre opération faute de solution.</p>
             <p><strong>Pour la personne aidée :</strong> garder ses intervenants habituels, tout près de vous.</p>
+            <p><a className="r-lien" href={`${ROUTES.vivre}#visite-duo`}>Visiter la Chambre Duo à 360°</a></p>
           </div>
         </div>
       </Section>

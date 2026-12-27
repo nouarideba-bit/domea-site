@@ -2,16 +2,43 @@ import { useEffect, useRef, useState } from 'react'
 
 // Visite à 360° : une image panoramique projetée en WebGL, sans bibliothèque externe.
 // yaw : angle horizontal en degrés (0 = centre de l'image) ; pitch : angle vertical.
-const POINTS = [
-  { yaw: -114, pitch: -13, nom: 'Le lit', texte: 'Un lit habillé comme à l’hôtel. L’HAD vous y apporte les soins.' },
-  { yaw: -163, pitch: -7, nom: 'L’appel', texte: 'Un appel relié à la réception, présente 24 h sur 24.' },
-  { yaw: -69, pitch: -8, nom: 'Le fauteuil', texte: 'Pour se reposer hors du lit, ou pour un proche en visite.' },
-  { yaw: -36, pitch: 8, nom: 'La vue', texte: 'Une grande baie et de la verdure, pour suivre le rythme de la journée.' },
-  { yaw: -4, pitch: -9, nom: 'La table', texte: 'Pour prendre ses repas en chambre avec un proche, ou sortir un jeu de société.' },
-  { yaw: 82, pitch: 0, nom: 'La salle d’eau', texte: 'Porte coulissante, douche de plain-pied, siège et barres d’appui.' },
-  { yaw: 135, pitch: -14, nom: 'Le fauteuil roulant', texte: 'Assez d’espace pour circuler et faire demi-tour : 27 m², et toutes les chambres sont accessibles aux personnes à mobilité réduite (PMR).' },
-  { yaw: 166, pitch: 2, nom: 'L’entrée', texte: 'Une porte extra-large et coulissante, à ouverture électronique : facile à franchir en fauteuil, elle libère de la place dans la chambre.' },
-]
+// vue : hauteur du regard quand on choisit le repère, si elle diffère de celle de l’étiquette (pitch).
+const CHAMBRES = {
+  solo: {
+    image: 'chambre-360-solo',
+    apercu: 'chambre-360-apercu',
+    nom: 'une chambre DOMEA',
+    alt: 'Chambre claire avec un lit, un fauteuil vert, une table et une grande baie ouverte sur un jardin',
+    depart: -55,
+    points: [
+      { yaw: -114, pitch: -13, nom: 'Le lit', texte: 'Un lit habillé comme à l’hôtel. L’HAD vous y apporte les soins.' },
+      { yaw: -157, pitch: -19, vue: -8, nom: 'La tablette', texte: 'Rideaux, lumières, télévision, porte : tout se commande depuis le lit. Un geste appelle la réception, présente 24 h sur 24.' },
+      { yaw: -69, pitch: -8, nom: 'Le fauteuil', texte: 'Pour se reposer hors du lit, ou pour un proche en visite.' },
+      { yaw: -36, pitch: 8, nom: 'La vue', texte: 'Une grande baie et de la verdure, pour suivre le rythme de la journée.' },
+      { yaw: -4, pitch: -9, nom: 'La table', texte: 'Pour prendre ses repas en chambre avec un proche, ou sortir un jeu de société.' },
+      { yaw: 82, pitch: 0, nom: 'La salle d’eau', texte: 'Porte coulissante, douche de plain-pied, siège et barres d’appui.' },
+      { yaw: 135, pitch: -14, nom: 'Le fauteuil roulant', texte: 'Assez d’espace pour circuler et faire demi-tour : 27 m², et toutes les chambres sont accessibles aux personnes à mobilité réduite (PMR).' },
+      { yaw: 166, pitch: 2, nom: 'L’entrée', texte: 'Une porte extra-large et coulissante, à ouverture électronique : facile à franchir en fauteuil, elle libère de la place dans la chambre.' },
+    ],
+  },
+  duo: {
+    image: 'chambre-360-duo',
+    apercu: 'chambre-360-duo-apercu',
+    nom: 'la Chambre Duo',
+    alt: 'Deux chambres reliées par une large porte coulissante ouverte : une table et une baie au premier plan, un second lit et un fauteuil roulant dans la chambre voisine',
+    depart: 8,
+    points: [
+      { yaw: 28, pitch: 17, vue: -3, nom: 'La seconde chambre', texte: 'La personne que vous aidez a son propre lit adapté, son fauteuil et sa fenêtre. Ses intervenants habituels continuent de venir.' },
+      { yaw: -11, pitch: 13, vue: 2, nom: 'La porte communicante', texte: 'Ouverte, vous restez ensemble. Fermée, chacun se repose. Sans seuil, elle laisse passer un fauteuil roulant.' },
+      { yaw: -31, pitch: -9, nom: 'La table', texte: 'Au centre, pour prendre les repas à deux ou recevoir un proche.' },
+      { yaw: -70, pitch: 12, nom: 'La vue', texte: 'La même grande baie ouverte sur le jardin.' },
+      { yaw: -120, pitch: -12, nom: 'Votre lit', texte: 'Vous récupérez de votre opération ici, sans perdre l’autre de vue.' },
+      { yaw: -160, pitch: -12, vue: -5, nom: 'La tablette', texte: 'Rideaux, lumières, télévision, porte : tout se commande depuis le lit.' },
+      { yaw: 163, pitch: 6, nom: 'L’entrée', texte: 'La même porte extra-large et coulissante, à ouverture électronique.' },
+      { yaw: 86, pitch: 0, nom: 'La salle d’eau', texte: 'Porte coulissante, douche de plain-pied, siège et barres d’appui.' },
+    ],
+  },
+}
 const RAD = Math.PI / 180
 const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'
 const FS = `precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 a;uniform vec2 f;
@@ -54,13 +81,14 @@ function preparer(canvas, image) {
   return { gl, a: gl.getUniformLocation(prog, 'a'), f: gl.getUniformLocation(prog, 'f') }
 }
 
-export default function Visite() {
+export default function Visite({ chambre = 'solo' }) {
+  const { image: fichier, apercu, nom, alt, depart, points: POINTS } = CHAMBRES[chambre]
   const [etat, setEtat] = useState('repos') // repos, charge, pret, erreur
   const [point, setPoint] = useState(null)
   const cadre = useRef(null)
   const toile = useRef(null)
   const reperes = useRef([])
-  const vue = useRef({ yaw: -55, pitch: -5, cible: null, glisse: null, dessiner: () => {} })
+  const vue = useRef({ yaw: depart, pitch: -5, cible: null, glisse: null, dessiner: () => {} })
 
   function commencer() {
     setEtat('charge')
@@ -72,7 +100,7 @@ export default function Visite() {
       setEtat('pret')
     }
     image.onerror = () => setEtat('erreur')
-    image.src = './photos/opt/chambre-360-pmr.webp'
+    image.src = `./photos/opt/${fichier}.webp`
   }
 
   useEffect(() => {
@@ -133,7 +161,7 @@ export default function Visite() {
     obs.observe(cadre.current)
     demander()
     return () => { obs.disconnect(); cancelAnimationFrame(trame) }
-  }, [etat])
+  }, [etat, POINTS])
 
   const borner = (p) => Math.max(-38, Math.min(32, p))
   function tourner(dy, dp = 0) {
@@ -145,7 +173,7 @@ export default function Visite() {
   }
   function voir(p) {
     setPoint(p)
-    vue.current.cible = { yaw: p.yaw, pitch: borner(p.pitch) }
+    vue.current.cible = { yaw: p.yaw, pitch: borner(p.vue ?? p.pitch) }
     vue.current.dessiner()
   }
   function appuyer(e) {
@@ -179,10 +207,10 @@ export default function Visite() {
 
   return (
     <div className="r-visite-bloc">
-      <div ref={cadre} className={`r-visite ${pret ? 'pret' : ''}`} role="group" aria-label="Visite à 360 degrés d’une chambre DOMEA"
+      <div ref={cadre} className={`r-visite ${pret ? 'pret' : ''}`} role="group" aria-label={`Visite à 360 degrés : ${nom}`}
         tabIndex={pret ? 0 : -1} onKeyDown={clavier} onPointerDown={appuyer} onPointerMove={glisser} onPointerUp={lacher} onPointerCancel={lacher}>
         <canvas ref={toile} aria-hidden="true" />
-        {!pret && <img src="./photos/opt/chambre-360-apercu.webp" alt="Chambre claire avec un lit, un fauteuil vert, une table et une grande baie ouverte sur un jardin" />}
+        {!pret && <img src={`./photos/opt/${apercu}.webp`} alt={alt} loading="lazy" />}
         {(etat === 'repos' || etat === 'charge') && (
           <button type="button" className="r-bouton r-visite-debut" onClick={commencer} disabled={etat === 'charge'}>{etat === 'charge' ? 'Chargement…' : 'Commencer la visite'}</button>
         )}

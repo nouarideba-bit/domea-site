@@ -18,6 +18,30 @@ export default function Vivre() {
         </div>
       </section>
 
+      <Section id="tablette" large="r-duo">
+        <figure><Photo nom="tablette" hauteur={480} /><figcaption>{LEGENDE}</figcaption></figure>
+        <div className="r-pile r-serre">
+          <p className="r-sur">La tablette de chevet</p>
+          <h2>Toute la chambre se commande depuis le lit</h2>
+          <p>Après une opération, se lever pour tirer un rideau est déjà un effort. Une seule tablette, à gros boutons, réunit toutes les fonctions.</p>
+          <p><strong>La chambre :</strong> rideaux, lumières, télévision, musique, température, salle d’eau, porte d’entrée, mode nuit.</p>
+          <p><strong>Le séjour :</strong> repas, activités, appel vidéo avec un proche, réception 24 h sur 24.</p>
+          <p>Les prises sont juste au-dessus de la table de chevet, à portée de main.</p>
+        </div>
+      </Section>
+
+      <Section id="visite-duo" fond="r-sable">
+        <div className="r-pile">
+          <div className="r-pile r-serre">
+            <p className="r-sur">La Chambre Duo</p>
+            <h2>Deux chambres, une seule porte entre vous</h2>
+            <p>Vous prenez soin d’un conjoint ou d’un parent ? Chacun a sa chambre et son lit. La porte communicante reste ouverte quand vous le souhaitez.</p>
+          </div>
+          <Visite chambre="duo" />
+          <p><a className="r-lien" href={`${ROUTES.patients}#chambre-duo`}>Pour qui est la Chambre Duo ?</a></p>
+        </div>
+      </Section>
+
       <Section id="restaurant" large="r-duo">
         <figure><Photo nom="restaurant" hauteur={480} /><figcaption>{LEGENDE}</figcaption></figure>
         <div className="r-pile r-serre">

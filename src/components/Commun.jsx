@@ -12,6 +12,7 @@ const PHOTOS = {
   restaurant: 'Un patient en fauteuil roulant partage le même déjeuner que sa femme et sa fille, devant une cuisine ouverte et un jardin',
   activites: 'Deux résidents et une jeune visiteuse jouent à un jeu de société au salon, devant une bibliothèque et un jardin',
   repetition: 'Une patiente s’exerce à monter trois marches avec une professionnelle de santé, dans un appartement aux équipements réglables',
+  tablette: 'Tablette posée sur la table de chevet, près de la lampe et des prises : douze gros boutons commandent les rideaux, les lumières, la télévision, la température, la porte, la musique et l’appel à la réception',
   residence: 'Façade du bâtiment et salon de jardin au soleil',
 }
 
