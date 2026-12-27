@@ -9,7 +9,7 @@ import { ANCIENNES_ANCRES, ROUTES } from '../config.js'
 export const EDITEUR = {
   nom: 'DOMEA',
   statut: "société par actions simplifiée (SAS) en cours d'immatriculation",
-  adresse: '58 rue de Ponthieu, 75008 Paris',
+  adresse: '51 rue de Ponthieu, 75008 Paris',
   directeur: 'le Président de DOMEA SAS',
   email: 'contact@domea-services.com',
 }
