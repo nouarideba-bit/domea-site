@@ -12,8 +12,8 @@ const PHOTOS = {
   restaurant: 'Un patient en fauteuil roulant déjeune avec sa femme et sa fille, devant une cuisine ouverte et un jardin',
   activites: 'Deux résidents et une jeune visiteuse jouent à un jeu de société au salon, devant une bibliothèque et un jardin',
   repetition: 'Une patiente s’exerce à monter trois marches avec une professionnelle de santé, dans un appartement aux équipements réglables',
-  tablette: 'Une patiente, la tête sur l’oreiller, touche une tablette tenue par un bras articulé sur le côté de son lit : douze grands pictogrammes, dont l’appel à la réception',
-  lit: 'Lit en chêne clair aux coins arrondis, avec deux petites barrières lumineuses de chaque côté et un plateau-repas au-dessus',
+  'tablette-lit': 'Vue depuis l’oreiller : une tablette sur bras articulé affiche douze grands pictogrammes, dont l’appel à la réception',
+  'lit-chene': 'Lit en chêne clair, dossier relevé, avec une petite barrière de chaque côté et une tablette de repas au-dessus',
   residence: 'Façade du bâtiment et salon de jardin au soleil',
 }
 
@@ -65,7 +65,7 @@ export function Heros({ surtitre, titre, texte, photo, legende = 'Image d’illu
   )
 }
 
-const MENU = [['patients', 'Patients et proches'], ['vivre', 'La vie sur place'], ['reservation', 'Réservation'], ['etablissements', 'Établissements'], ['projet', 'Le projet']]
+const MENU = [['patients', 'Patients et proches'], ['vivre', 'La vie sur place'], ['chambre', 'Votre chambre'], ['reservation', 'Réservation'], ['etablissements', 'Établissements'], ['projet', 'Le projet']]
 
 export function Entete({ page }) {
   const [ouvert, setOuvert] = useState(false)

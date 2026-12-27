@@ -4,12 +4,13 @@ import { Page, usePage } from './components/Pages.jsx'
 import Accueil from './components/Accueil.jsx'
 import Patients from './components/Patients.jsx'
 import Vivre from './components/Vivre.jsx'
+import Chambre from './components/Chambre.jsx'
 import Etablissements from './components/Etablissements.jsx'
 import Reservation from './components/Reservation.jsx'
 import Repetition from './components/Repetition.jsx'
 import Projet from './components/Projet.jsx'
 
-const VUES = { accueil: Accueil, patients: Patients, vivre: Vivre, reservation: Reservation, repetition: Repetition, etablissements: Etablissements, projet: Projet }
+const VUES = { accueil: Accueil, patients: Patients, vivre: Vivre, chambre: Chambre, reservation: Reservation, repetition: Repetition, etablissements: Etablissements, projet: Projet }
 
 // L'attribut data-page de chaque fichier .html dit quelle page afficher ;
 // les pages légales, franchise et espace confidentiel suivent l'ancre de l'accueil.

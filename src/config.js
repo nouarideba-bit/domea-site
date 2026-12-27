@@ -13,6 +13,7 @@ export const ROUTES = {
   accueil: './',
   patients: './patients.html',
   vivre: './vivre.html',
+  chambre: './chambre.html',
   reservation: './reservation.html',
   repetition: './repetition.html',
   etablissements: './etablissements.html',

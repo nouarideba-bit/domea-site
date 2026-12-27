@@ -2,7 +2,7 @@ import { Bloc, Contact, Photo, Section } from './Commun.jsx'
 import Visite from './Visite.jsx'
 import { ROUTES } from '../config.js'
 
-const LEGENDE = 'Visuel 3D d’intention, créé avec l’aide de l’IA.'
+const LEGENDE = 'Image 3D d’intention, créée avec l’aide de l’IA.'
 
 export default function Vivre() {
   return (
@@ -15,6 +15,7 @@ export default function Vivre() {
             <p className="r-chapo">27 m², sans marche, avec une salle d’eau adaptée. Toutes les chambres sont accessibles aux personnes à mobilité réduite (PMR), domotisées et climatisées, en chaud comme en froid.</p>
           </div>
           <Visite />
+          <p><a className="r-lien" href={ROUTES.chambre}>Personnaliser votre chambre</a></p>
         </div>
       </section>
 
@@ -22,14 +23,13 @@ export default function Vivre() {
         <div className="r-pile r-serre">
           <p className="r-sur">Le film</p>
           <h2>Toute la chambre, d’un geste</h2>
-          <p>Rideaux, volets, lumières, température, porte, lit : découvrez en moins d’une minute ce que la tablette commande.</p>
+          <p>Rideaux, lit, lumière, mode nuit, appel : découvrez en moins d’une minute ce que la tablette commande.</p>
         </div>
         <figure>
-          <video className="r-schema" controls playsInline preload="none" width="1920" height="1080" poster="./photos/opt/film-affiche.webp" aria-label="Film de la chambre connectée DOMEA, 53 secondes, avec musique et textes à l’écran">
-            <source src="./videos/chambre-connectee-4k.mp4" type="video/mp4" media="(min-width: 1000px)" />
-            <source src="./videos/chambre-connectee-hd.mp4" type="video/mp4" />
+          <video className="r-schema" controls playsInline preload="none" width="1920" height="1080" poster="./photos/opt/film-tablette-affiche.webp" aria-label="Film de la tablette DOMEA, 38 secondes, avec musique et textes à l’écran">
+            <source src="./videos/tablette-domea.mp4" type="video/mp4" />
           </video>
-          <figcaption>{LEGENDE} Personne fictive. Équipements prévus pour l’ouverture.</figcaption>
+          <figcaption>{LEGENDE} Équipements prévus pour l’ouverture.</figcaption>
         </figure>
       </Section>
 
@@ -41,8 +41,8 @@ export default function Vivre() {
         </div>
         <figure>
           <picture>
-            <source media="(max-width: 760px)" srcSet="./photos/opt/chambre-connectee-mobile.webp" />
-            <img className="r-schema" src="./photos/opt/chambre-connectee.webp" width="1920" height="1080" loading="lazy" alt="Chambre DOMEA avec dix pictogrammes reliés entre eux : volets et rideaux, lumière, appel et alertes, chaud ou froid, télévision, porte coulissante, salle d’eau, plateau-repas, lit et barrières, le tout commandé par la tablette" />
+            <source media="(max-width: 760px)" srcSet="./photos/opt/chambre-connectee-chene-mobile.webp" />
+            <img className="r-schema" src="./photos/opt/chambre-connectee-chene.webp" width="1920" height="1080" loading="lazy" alt="Chambre DOMEA avec six repères : lumière, appel et tablette, lit réglable, rideaux et volets, chaud ou froid, chemin de nuit" />
           </picture>
           <figcaption>{LEGENDE}</figcaption>
         </figure>
@@ -58,7 +58,7 @@ export default function Vivre() {
       </Section>
 
       <Section id="tablette" large="r-duo">
-        <figure><Photo nom="tablette" hauteur={480} /><figcaption>{LEGENDE} Personne fictive.</figcaption></figure>
+        <figure><Photo nom="tablette-lit" hauteur={480} /><figcaption>{LEGENDE}</figcaption></figure>
         <div className="r-pile r-serre">
           <p className="r-sur">La tablette</p>
           <h2>Toute la chambre se commande depuis le lit</h2>
@@ -77,7 +77,7 @@ export default function Vivre() {
           <p>Après une opération, l’équilibre manque souvent. De chaque côté, de petites barrières coulissantes se relèvent, puis disparaissent dans le cadre du lit. Une veilleuse intégrée guide vos gestes la nuit.</p>
           <p className="r-note">Modèle d’intention, à valider avec le fabricant et l’HAD. Les barrières s’utilisent selon l’avis des soignants et avec votre accord.</p>
         </div>
-        <figure><Photo nom="lit" hauteur={480} /><figcaption>{LEGENDE}</figcaption></figure>
+        <figure><Photo nom="lit-chene" hauteur={480} /><figcaption>{LEGENDE}</figcaption></figure>
       </Section>
 
       <Section id="visite-duo" fond="r-sable">
