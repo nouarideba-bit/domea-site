@@ -1,0 +1,192 @@
+import { useEffect, useState } from 'react'
+import * as I from './Icones.jsx'
+import { DELAI, EMAIL, FONDATEURS, HORAIRES, ROUTES, TELEPHONE } from '../config.js'
+
+const tel = `tel:${TELEPHONE.replace(/\s/g, '')}`
+const PHOTOS = {
+  proches: 'Un patient en fauteuil roulant partage un repas avec trois proches, devant une baie ouverte sur un jardin',
+  soins: 'Une soignante auprès d’un patient en fauteuil roulant ; derrière eux, un soignant aide une patiente à marcher à la barre',
+  chambre: 'Chambre lumineuse avec un lit médicalisé, un fauteuil et une grande baie vitrée',
+  hall: 'Hall lumineux avec un comptoir d’accueil en bois',
+  jardin: 'Allée de jardin bordée de lavande, avec un banc en bois',
+  restaurant: 'Un patient en fauteuil roulant partage le même déjeuner que sa femme et sa fille, devant une cuisine ouverte et un jardin',
+  activites: 'Deux résidents et une jeune visiteuse jouent à un jeu de société au salon, devant une bibliothèque et un jardin',
+  repetition: 'Une patiente s’exerce à monter trois marches avec une professionnelle de santé, dans un appartement aux équipements réglables',
+  residence: 'Façade du bâtiment et salon de jardin au soleil',
+}
+
+export function Photo({ nom, hauteur, tot }) {
+  return <img className="r-photo" src={`./photos/opt/${nom}.webp`} alt={PHOTOS[nom]} style={{ height: hauteur }}
+    loading={tot ? 'eager' : 'lazy'} fetchPriority={tot ? 'high' : undefined} />
+}
+
+// Lien vers une section : défile sur place si elle existe dans la page, sinon ouvre l'accueil à cette section.
+export function Ancre({ vers, children, ...reste }) {
+  function aller(e) {
+    const cible = document.getElementById(vers)
+    if (!cible) return
+    e.preventDefault()
+    cible.scrollIntoView()
+    cible.setAttribute('tabindex', '-1')
+    cible.focus({ preventScroll: true })
+  }
+  return <a href={`./#${vers}`} onClick={aller} {...reste}>{children}</a>
+}
+
+export function Section({ fond = '', id, titre, large, children, ...reste }) {
+  return (
+    <section id={id} className={`r-section ${fond}`} {...reste}>
+      <div className={`r-large ${large || 'r-pile'}`}>
+        {titre && <h2>{titre}</h2>}
+        {children}
+      </div>
+    </section>
+  )
+}
+
+export const Bloc = ({ titre, children }) => <div className="r-bloc"><h3>{titre}</h3>{children}</div>
+export const Chiffre = ({ v, children }) => <div className="r-chiffre"><strong>{v}</strong><p>{children}</p></div>
+
+export function Heros({ surtitre, titre, texte, photo, legende = 'Image d’illustration', children }) {
+  return (
+    <section className="r-section r-sable r-heros" id="haut">
+      <div className="r-large r-duo">
+        <div className="r-pile r-serre">
+          <p className="r-sur">{surtitre}</p>
+          <h1>{titre}</h1>
+          <p className="r-chapo">{texte}</p>
+          <div className="r-actions">{children}</div>
+        </div>
+        <figure><Photo nom={photo} tot /><figcaption>{legende}</figcaption></figure>
+      </div>
+    </section>
+  )
+}
+
+const MENU = [['patients', 'Patients et proches'], ['vivre', 'La vie sur place'], ['reservation', 'Réservation'], ['etablissements', 'Établissements'], ['projet', 'Le projet']]
+
+export function Entete({ page }) {
+  const [ouvert, setOuvert] = useState(false)
+  const fermer = () => setOuvert(false)
+  const action = page === 'etablissements' ? 'Réserver un échange' : 'Être rappelé'
+  useEffect(() => {
+    const touche = (e) => e.key === 'Escape' && fermer()
+    window.addEventListener('keydown', touche)
+    return () => window.removeEventListener('keydown', touche)
+  }, [])
+  return (
+    <>
+      <a className="r-evitement" href="#contenu" onClick={(e) => { e.preventDefault(); document.getElementById('contenu')?.focus() }}>Aller au contenu</a>
+      <header className="r-entete">
+        <div className="r-large">
+          <a href={ROUTES.accueil} className="r-logo" aria-label="DOMEA, accueil">
+            <I.Logo /><span><b>DOMEA</b><i>L’art de se rétablir</i></span>
+          </a>
+          <button type="button" className="r-burger" aria-expanded={ouvert} aria-controls="r-menu" onClick={() => setOuvert(!ouvert)}>{ouvert ? 'Fermer' : 'Menu'}</button>
+          <nav id="r-menu" className={ouvert ? 'ouvert' : ''} aria-label="Navigation principale">
+            {MENU.map(([cle, nom]) => <a key={cle} href={ROUTES[cle]} aria-current={page === cle ? 'page' : undefined}>{nom}</a>)}
+          </nav>
+          {TELEPHONE && <a className="r-tel" href={tel}>{TELEPHONE}</a>}
+          <Ancre vers="contact" className="r-bouton r-petit r-entete-action">{action}</Ancre>
+        </div>
+      </header>
+    </>
+  )
+}
+
+export function BarreMobile({ page }) {
+  return (
+    <div className="r-barre">
+      {TELEPHONE ? <a className="r-bouton r-contour" href={tel}>Appeler</a> : <a className="r-bouton r-contour" href={`mailto:${EMAIL}`}>Écrire</a>}
+      <Ancre vers="contact" className="r-bouton">{page === 'etablissements' ? 'Échanger' : 'Être rappelé'}</Ancre>
+    </div>
+  )
+}
+
+const PROFILS = ['Patient ou proche', 'Établissement de santé', 'Mutuelle ou assureur', 'Investisseur ou partenaire', 'Presse']
+
+export function Contact({ titre, texte, bouton = 'Être rappelé', profil = PROFILS[0], organisation }) {
+  const [envoye, setEnvoye] = useState(false)
+
+  // Pas de serveur : le formulaire prépare un e-mail dans la messagerie du visiteur.
+  function envoyer(e) {
+    e.preventDefault()
+    const f = new FormData(e.currentTarget)
+    const corps = [
+      `Demande : ${bouton}`,
+      `Profil : ${f.get('profil')}`,
+      `Nom : ${f.get('nom')}`,
+      f.get('organisation') ? `Établissement : ${f.get('organisation')}` : null,
+      `Téléphone ou e-mail : ${f.get('joindre')}`,
+      f.get('message') ? `\n${f.get('message')}` : null,
+    ].filter((l) => l !== null).join('\n')
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`${bouton} · ${f.get('profil')} · site DOMEA`)}&body=${encodeURIComponent(corps)}`
+    setEnvoye(true)
+  }
+
+  return (
+    <section id="contact" className="r-section r-nuit">
+      <div className="r-large r-duo r-haut">
+        <div className="r-pile r-serre">
+          <h2>{titre}</h2>
+          <p>{texte}</p>
+          {TELEPHONE && <p><strong>Téléphone</strong><br /><a href={tel}>{TELEPHONE}</a>{HORAIRES && <><br />{HORAIRES}</>}</p>}
+          <p><strong>E-mail</strong><br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+          {FONDATEURS.map((f) => (
+            <p key={f.email}>
+              <strong>{f.nom}</strong>, {f.fonction.toLowerCase()}<br />
+              <a href={`mailto:${f.email}`}>{f.email}</a><br />
+              <a href={`tel:+33${f.tel.replace(/\s/g, '').slice(1)}`}>{f.tel}</a>
+            </p>
+          ))}
+          <p className="r-urgence">Urgence médicale : appelez le <strong>15</strong> ou le <strong>112</strong>.</p>
+        </div>
+        <form className="r-form" onSubmit={envoyer}>
+          <fieldset>
+            <legend>Vous êtes</legend>
+            {PROFILS.map((p) => <label key={p} className="r-radio"><input type="radio" name="profil" value={p} defaultChecked={p === profil} />{p}</label>)}
+          </fieldset>
+          {organisation && <label>Établissement<input name="organisation" autoComplete="organization" required /></label>}
+          <label>Nom<input name="nom" autoComplete="name" required /></label>
+          <label>Téléphone ou e-mail<input name="joindre" required /></label>
+          <label>Message (facultatif)<textarea name="message" rows="3" /></label>
+          <p className="r-note">N’indiquez aucune information médicale.{DELAI && ` Réponse sous ${DELAI}.`} Le bouton ouvre votre messagerie avec un message prêt à envoyer.</p>
+          <button className="r-bouton" type="submit">{bouton}</button>
+          <p role="status" className="r-note">{envoye && <>Il reste à envoyer le message depuis votre messagerie. Si rien ne s’affiche, écrivez à {EMAIL}.</>}</p>
+          <p className="r-note"><a href="./#donnees-personnelles">Données personnelles</a></p>
+        </form>
+      </div>
+    </section>
+  )
+}
+
+const LIENS_PIED = [
+  ['./#questions', 'Questions fréquentes'],
+  [ROUTES.repetition, 'La Répétition générale'],
+  ['./#mentions-legales', 'Informations légales'],
+  ['./#donnees-personnelles', 'Données personnelles'],
+  ['./#accessibilite', 'Accessibilité : non conforme'],
+  ['./#tarifs-et-conditions', 'Tarifs et conditions'],
+  ['./#ia-responsable', 'IA responsable'],
+  ['./#cookies', 'Cookies'],
+  ['./#signaler-un-contenu', 'Signaler un contenu'],
+  ['./#plan-du-site', 'Plan du site'],
+  ['./#devenir-franchise', 'Devenir franchisé'],
+  ['./#espace-confidentiel', 'Espace confidentiel'],
+]
+
+export function Pied() {
+  return (
+    <footer className="r-pied">
+      <div className="r-large r-pile r-serre">
+        <ul>{LIENS_PIED.map(([h, l]) => <li key={h}><a href={h}>{l}</a></li>)}</ul>
+        <p>
+          DOMEA est un projet d’hébergement temporaire non médicalisé, en préparation. Les soins y seront assurés par une HAD partenaire et les
+          professionnels qu’elle coordonne ; DOMEA n’est pas un établissement de santé et ne réalise aucun soin. Les tarifs et chiffres présentés
+          sont indicatifs et issus du prévisionnel du projet. Les photos sont des visuels d’intention.
+        </p>
+        <p>© Domea {new Date().getFullYear()}</p>
+      </div>
+    </footer>
+  )
+}

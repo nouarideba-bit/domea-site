@@ -6,4 +6,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: './',
+  build: {
+    rolldownOptions: { input: ['index.html', 'patients.html', 'vivre.html', 'reservation.html', 'repetition.html', 'etablissements.html', 'projet.html'] },
+  },
 })

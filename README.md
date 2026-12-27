@@ -3,7 +3,8 @@
 Site vitrine de DOMEA, hôtel de convalescence au pied d'un hôpital partenaire (séjours Avant, Après, Avec).
 
 - React 19 + Vite, animations [Framer Motion](https://motion.dev)
-- Une seule page, sans serveur : le build est un dossier statique (`dist/`)
+- Sept pages (`index.html`, `patients.html`, `vivre.html`, `reservation.html`, `repetition.html`, `etablissements.html`, `projet.html`), sans serveur : le build est un dossier statique (`dist/`)
+- Téléphone, horaires, délai de réponse et équipe : à renseigner dans `src/config.js` (un champ vide n'est pas affiché)
 - Formulaire de contact : ouvre la messagerie du visiteur vers `contact@domea-services.com` (aucune donnée stockée)
 
 ## Travailler en local
