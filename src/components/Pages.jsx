@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { doux } from './Motion.jsx'
 import Franchise from './Franchise.jsx'
 import Espace from './Espace.jsx'
+import { ANCIENNES_ANCRES, ROUTES } from '../config.js'
 
 // Informations de l'éditeur : ajouter le capital et le numéro RCS dès l'immatriculation de la société.
 export const EDITEUR = {
@@ -41,26 +42,30 @@ export const PAGES = {
 }
 
 const sections = [
-  ['#concept', 'Le concept'],
-  ['#sejours', 'Les séjours'],
-  ['#parcours', 'Le parcours'],
-  ['#proches', 'Les proches'],
-  ['#etablissements', 'Pour les établissements'],
-  ['#projet', 'Le projet'],
-  ['#faq', 'Questions fréquentes'],
-  ['#contact', 'Contact'],
+  ['./', 'Accueil'],
+  [ROUTES.patients, 'Patients et proches'],
+  [ROUTES.etablissements, 'Établissements'],
+  [ROUTES.projet, 'Le projet'],
+  ['./#questions', 'Questions fréquentes'],
+  ['./#contact', 'Contact'],
 ]
 
 // La page affichée suit l'ancre de l'adresse : #devenir-franchise, #mentions-legales, etc.
-// Toute autre ancre ramène à la page d'accueil, à la section demandée.
+// Toute autre ancre affiche la page courante, à la section demandée.
 export function usePage() {
   const lire = () => {
     const h = window.location.hash.slice(1)
     return PAGES[h] ? h : null
   }
   const [page, setPage] = useState(lire)
+  const [titreInitial] = useState(() => document.title)
   useEffect(() => {
-    const maj = () => setPage(lire())
+    const maj = () => {
+      const h = window.location.hash.slice(1)
+      if (document.documentElement.dataset.page === 'accueil' && ANCIENNES_ANCRES[h]) window.location.replace(ANCIENNES_ANCRES[h])
+      setPage(lire())
+    }
+    maj()
     window.addEventListener('hashchange', maj)
     return () => window.removeEventListener('hashchange', maj)
   }, [])
@@ -69,11 +74,11 @@ export function usePage() {
       window.scrollTo(0, 0)
       document.title = `${PAGES[page].titre} · DOMEA`
     } else {
-      document.title = "DOMEA · L'art de se rétablir"
+      document.title = titreInitial
       const cible = window.location.hash && document.getElementById(window.location.hash.slice(1))
       if (cible) requestAnimationFrame(() => cible.scrollIntoView())
     }
-  }, [page])
+  }, [page, titreInitial])
   return page
 }
 
@@ -83,7 +88,7 @@ export function Page({ cle }) {
     <main className="page" key={cle}>
       <header className="page-tete">
         <motion.div className="conteneur" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: doux }}>
-          <a href="#haut" className="page-retour">← Retour à l'accueil</a>
+          <a href="./" className="page-retour">← Retour à l'accueil</a>
           <span className="surtitre">{surtitre || 'DOMEA · domea-services.com'}</span>
           <h1>{titre}</h1>
           {chapo ? <p className="chapo">{chapo}</p> : <p className="page-maj">Dernière mise à jour : {MISE_A_JOUR}</p>}
@@ -153,7 +158,7 @@ function PlanDuSite() {
   return (
     <div className="plan">
       <div>
-        <h2>Accueil</h2>
+        <h2>Site</h2>
         <ul>{sections.map(([h, l]) => <li key={h}><a href={h}>{l}</a></li>)}</ul>
       </div>
       <div>
