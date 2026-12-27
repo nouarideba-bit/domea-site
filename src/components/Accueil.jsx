@@ -63,6 +63,7 @@ export default function Accueil() {
       </Section>
 
       <Section titre="Un lieu où l’on se repose vraiment" fond="r-colle">
+        <p>Toutes les chambres font 27 m². Elles sont accessibles PMR, domotisées et climatisées, chaud et froid. <a className="r-lien" href={`${ROUTES.vivre}#domotique`}>Voir la chambre connectée</a></p>
         <div className="r-galerie">
           <figure><Photo nom="residence" hauteur={400} /><figcaption>La terrasse et le jardin</figcaption></figure>
           <figure><Photo nom="hall" hauteur={400} /><figcaption>Le hall et l’accueil</figcaption></figure>

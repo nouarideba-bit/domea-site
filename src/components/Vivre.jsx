@@ -12,11 +12,28 @@ export default function Vivre() {
           <div className="r-pile r-serre">
             <p className="r-sur">La vie sur place. Ouverture visée en 2028.</p>
             <h1>Entrez, visitez votre chambre.</h1>
-            <p className="r-chapo">27 m², sans marche, avec une salle d’eau adaptée. Toutes les chambres sont accessibles aux personnes à mobilité réduite (PMR).</p>
+            <p className="r-chapo">27 m², sans marche, avec une salle d’eau adaptée. Toutes les chambres sont accessibles aux personnes à mobilité réduite (PMR), domotisées et climatisées, en chaud comme en froid.</p>
           </div>
           <Visite />
         </div>
       </section>
+
+      <Section id="domotique" fond="r-colle">
+        <div className="r-pile r-serre">
+          <p className="r-sur">La chambre connectée</p>
+          <h2>Toutes les chambres sont domotisées et climatisées</h2>
+          <p>Tout se commande sans se lever, et une alerte part vite en cas de besoin.</p>
+        </div>
+        <div className="r-trois">
+          <Bloc titre="Chaud ou froid, à votre goût"><p>Climatisation réversible et thermostat connecté. Volets et fenêtres motorisés, pour aérer et doser la lumière sans effort.</p></Bloc>
+          <Bloc titre="La lumière, jour et nuit"><p>Intensité et couleur réglables depuis le lit. La nuit, un chemin lumineux au sol s’allume pour éviter les chutes.</p></Bloc>
+          <Bloc titre="Un lit qui s’adapte"><p>Hauteur et inclinaison réglables, matelas ajustable, table à la bonne hauteur. La porte d’entrée s’ouvre d’un geste.</p></Bloc>
+          <Bloc titre="Une salle d’eau sûre"><p>Une eau à température contrôlée, pour ne pas se brûler, et un robinet qui s’ouvre sans le toucher.</p></Bloc>
+          <Bloc titre="Une alerte qui part vite"><p>Appel à portée de main, capteurs de présence et de chute, détection d’incendie et de gaz. La réception répond 24&nbsp;h sur&nbsp;24.</p></Bloc>
+          <Bloc titre="Des commandes pour chacun"><p>Tablette à gros pictogrammes, application mobile ou voix. Infrarouge ou commande par le regard, selon vos capacités motrices.</p></Bloc>
+        </div>
+        <p className="r-note">Équipements prévus pour l’ouverture. Les capteurs de présence et de chute, et les nouvelles transmises à un proche, ne sont activés qu’avec votre accord. La domotique ne remplace ni la présence de l’équipe, ni les soins de l’HAD.</p>
+      </Section>
 
       <Section id="restaurant" large="r-duo">
         <figure><Photo nom="restaurant" hauteur={480} /><figcaption>{LEGENDE}</figcaption></figure>
