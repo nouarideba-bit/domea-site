@@ -20,14 +20,14 @@ const CHAMBRES = {
       { yaw: 157, pitch: -1, nom: 'Les rangements', texte: 'Une penderie peu profonde, pour garder le passage libre.' },
       { yaw: 177, pitch: -2, nom: 'L’entrée', texte: 'Une porte extra-large, à ouverture électronique, facile à franchir en fauteuil.' },
       { yaw: 177, pitch: -37, vue: -22, nom: 'L’espace pour circuler', texte: 'De quoi faire demi-tour en fauteuil roulant : 27 m², salle d’eau comprise, accessibles aux personnes à mobilité réduite (PMR).' },
-      { yaw: -171, pitch: -4, nom: 'La salle d’eau', texte: 'Porte coulissante, douche de plain-pied, siège et barres d’appui.' },
+      { yaw: -171, pitch: -4, nom: 'La salle d’eau', texte: 'Porte large, douche de plain-pied, siège et barres d’appui.' },
     ],
   },
   duo: {
     image: 'visite-duo',
     apercu: 'visite-duo-apercu',
     nom: 'la Chambre Duo',
-    alt: 'Deux chambres en chêne clair reliées par une large porte coulissante ouverte, avec le second lit en face',
+    alt: 'Deux chambres en chêne clair reliées par une large porte ouverte, avec le second lit en face',
     depart: 62,
     points: [
       { yaw: 79, pitch: -1, vue: -4, nom: 'La seconde chambre', texte: 'La personne que vous aidez a son propre lit, son fauteuil et sa fenêtre. Ses intervenants habituels continuent de venir.' },
@@ -37,7 +37,7 @@ const CHAMBRES = {
       { yaw: -63, pitch: -22, nom: 'Votre lit', texte: 'Vous récupérez de votre opération ici, tout près de l’autre.' },
       { yaw: -85, pitch: -3, vue: 0, nom: 'La tablette', texte: 'Sur son bras articulé, elle vient devant vous.' },
       { yaw: -176, pitch: -2, nom: 'L’entrée', texte: 'La même porte extra-large, à ouverture électronique.' },
-      { yaw: -151, pitch: -6, nom: 'La salle d’eau', texte: 'Porte coulissante, douche de plain-pied, siège et barres d’appui.' },
+      { yaw: -151, pitch: -6, nom: 'La salle d’eau', texte: 'Porte large, douche de plain-pied, siège et barres d’appui.' },
     ],
   },
 }
