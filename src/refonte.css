@@ -30,6 +30,8 @@ html { scroll-padding-top: 96px; }
 .r-deux { gap: 24px; } .r-ecart { gap: 40px 64px; }
 .r-quatre { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 32px; }
 .r-trois > div:not([class]) { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.r-schema { width: 100%; height: auto; display: block; border-radius: 20px; }
+.r-picto { padding: 12px; box-sizing: border-box; border: 2px solid var(--accent); border-radius: 50%; background: #fffdf9; }
 .r-photo { width: 100%; object-fit: cover; border-radius: 20px; }
 .r-heros .r-photo { height: 460px; }
 .r-sur { font-size: 1rem; font-weight: 500; color: var(--terre); }

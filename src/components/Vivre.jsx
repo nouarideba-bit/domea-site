@@ -24,15 +24,57 @@ export default function Vivre() {
           <h2>Toutes les chambres sont domotisées et climatisées</h2>
           <p>Tout se commande sans se lever, et une alerte part vite en cas de besoin.</p>
         </div>
+        <figure>
+          <picture>
+            <source media="(max-width: 760px)" srcSet="./photos/opt/chambre-connectee-mobile.webp" />
+            <img className="r-schema" src="./photos/opt/chambre-connectee.webp" width="1920" height="1080" loading="lazy" alt="Chambre DOMEA avec dix pictogrammes reliés entre eux : volets et rideaux, lumière, appel et alertes, chaud ou froid, télévision, porte coulissante, salle d’eau, plateau-repas, lit et barrières, le tout commandé par la tablette" />
+          </picture>
+          <figcaption>{LEGENDE}</figcaption>
+        </figure>
         <div className="r-trois">
-          <Bloc titre="Chaud ou froid, à votre goût"><p>Climatisation réversible et thermostat connecté. Volets et fenêtres motorisés, pour aérer et doser la lumière sans effort.</p></Bloc>
-          <Bloc titre="La lumière, jour et nuit"><p>Intensité et couleur réglables depuis le lit. La nuit, un chemin lumineux au sol s’allume pour éviter les chutes.</p></Bloc>
-          <Bloc titre="Un lit qui s’adapte"><p>Hauteur et inclinaison réglables, matelas ajustable, table à la bonne hauteur. La porte d’entrée s’ouvre d’un geste.</p></Bloc>
-          <Bloc titre="Une salle d’eau sûre"><p>Une eau à température contrôlée, pour ne pas se brûler, et un robinet qui s’ouvre sans le toucher.</p></Bloc>
-          <Bloc titre="Une alerte qui part vite"><p>Appel à portée de main, capteurs de présence et de chute, détection d’incendie et de gaz. La réception répond 24&nbsp;h sur&nbsp;24.</p></Bloc>
-          <Bloc titre="Des commandes pour chacun"><p>Tablette à gros pictogrammes, application mobile ou voix. Infrarouge ou commande par le regard, selon vos capacités motrices.</p></Bloc>
+          <Bloc picto="climat" titre="Chaud ou froid, à votre goût"><p>Climatisation réversible et thermostat connecté. Volets et fenêtres motorisés, pour aérer et doser la lumière sans effort.</p></Bloc>
+          <Bloc picto="lumiere" titre="La lumière, jour et nuit"><p>Intensité et couleur réglables depuis le lit. La nuit, un chemin lumineux au sol s’allume pour éviter les chutes.</p></Bloc>
+          <Bloc picto="lit" titre="Un lit qui s’adapte"><p>Hauteur et inclinaison réglables, matelas ajustable, table à la bonne hauteur. La porte d’entrée s’ouvre d’un geste.</p></Bloc>
+          <Bloc picto="eau" titre="Une salle d’eau sûre"><p>Une eau à température contrôlée, pour ne pas se brûler, et un robinet qui s’ouvre sans le toucher.</p></Bloc>
+          <Bloc picto="appel" titre="Une alerte qui part vite"><p>Appel à portée de main, capteurs de présence et de chute, détection d’incendie et de gaz. La réception répond 24&nbsp;h sur&nbsp;24.</p></Bloc>
+          <Bloc picto="tablette" titre="Des commandes pour chacun"><p>Tablette à gros pictogrammes, application mobile ou voix. Infrarouge ou commande par le regard, selon vos capacités motrices.</p></Bloc>
         </div>
         <p className="r-note">Équipements prévus pour l’ouverture. Les capteurs de présence et de chute, et les nouvelles transmises à un proche, ne sont activés qu’avec votre accord. La domotique ne remplace ni la présence de l’équipe, ni les soins de l’HAD.</p>
+      </Section>
+
+      <Section id="tablette" large="r-duo">
+        <figure><Photo nom="tablette" hauteur={480} /><figcaption>{LEGENDE} Personne fictive.</figcaption></figure>
+        <div className="r-pile r-serre">
+          <p className="r-sur">La tablette</p>
+          <h2>Toute la chambre se commande depuis le lit</h2>
+          <p>Après une opération, se lever pour tirer un rideau est déjà un effort. Sur son bras articulé, la tablette vient sur le côté du lit, à portée de main.</p>
+          <p><strong>La chambre :</strong> volets, lumière, chaud ou froid, télévision, porte, lit, salle d’eau, mode nuit.</p>
+          <p><strong>Le séjour :</strong> repas, appel vidéo avec vos proches, images pour se faire comprendre sans parler, réception 24&nbsp;h sur&nbsp;24.</p>
+          <p>Un bouton d’appel se porte aussi au poignet. Les prises sont en haut de la tête de lit, à côté de l’oreiller.</p>
+        </div>
+      </Section>
+
+      <Section id="lit" fond="r-sauge" large="r-duo">
+        <div className="r-pile r-serre">
+          <p className="r-sur">Le lit</p>
+          <h2>Un lit adapté, sans l’air d’un lit d’hôpital</h2>
+          <p>Le dossier et la hauteur se règlent d’un geste. Un plateau vient au-dessus du lit pour manger, lire ou écrire.</p>
+          <p>Après une opération, l’équilibre manque souvent. De chaque côté, de petites barrières coulissantes se relèvent, puis disparaissent dans le cadre du lit. Une veilleuse intégrée guide vos gestes la nuit.</p>
+          <p className="r-note">Modèle d’intention, à valider avec le fabricant et l’HAD. Les barrières s’utilisent selon l’avis des soignants et avec votre accord.</p>
+        </div>
+        <figure><Photo nom="lit" hauteur={480} /><figcaption>{LEGENDE}</figcaption></figure>
+      </Section>
+
+      <Section id="visite-duo" fond="r-sable">
+        <div className="r-pile">
+          <div className="r-pile r-serre">
+            <p className="r-sur">La Chambre Duo</p>
+            <h2>Deux chambres, une seule porte entre vous</h2>
+            <p>Vous prenez soin d’un conjoint ou d’un parent ? Chacun a sa chambre et son lit. La porte communicante reste ouverte quand vous le souhaitez.</p>
+          </div>
+          <Visite chambre="duo" />
+          <p><a className="r-lien" href={`${ROUTES.patients}#chambre-duo`}>Pour qui est la Chambre Duo ?</a></p>
+        </div>
       </Section>
 
       <Section id="restaurant" large="r-duo">
