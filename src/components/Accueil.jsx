@@ -66,6 +66,7 @@ export default function Accueil() {
           <figure><Photo nom="residence" hauteur={400} /><figcaption>La terrasse et le jardin</figcaption></figure>
           <figure><Photo nom="hall" hauteur={400} /><figcaption>Le hall et l’accueil</figcaption></figure>
         </div>
+        <div className="r-actions r-toujours"><a className="r-bouton" href={ROUTES.vivre}>Visiter une chambre à 360°</a><a className="r-bouton r-contour" href={`${ROUTES.vivre}#restaurant`}>Restaurant et activités</a></div>
         <p className="r-note">Images d’illustration. Le bâtiment reste à choisir.</p>
       </Section>
 

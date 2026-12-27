@@ -22,8 +22,8 @@ export default function Projet() {
 
       <Section fond="r-nuit" titre="Le site pilote en chiffres">
         <div className="r-quatre">
-          <Chiffre v="100">chambres accessibles, dont 80 pour les patients et 20 pour les accompagnants</Chiffre>
-          <Chiffre v="27 m²">par chambre</Chiffre>
+          <Chiffre v="100">chambres, dont 80 pour les patients et 20 pour les accompagnants</Chiffre>
+          <Chiffre v="27 m²">par chambre, toutes accessibles PMR</Chiffre>
           <Chiffre v="30">emplois directs, en plus des soignants de l’HAD</Chiffre>
           <Chiffre v="64">lits d’hôpital libérés, l’équivalent de deux services</Chiffre>
         </div>

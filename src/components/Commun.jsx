@@ -9,6 +9,8 @@ const PHOTOS = {
   chambre: 'Chambre lumineuse avec un lit médicalisé, un fauteuil et une grande baie vitrée',
   hall: 'Hall lumineux avec un comptoir d’accueil en bois',
   jardin: 'Allée de jardin bordée de lavande, avec un banc en bois',
+  restaurant: 'Un patient en fauteuil roulant partage le même déjeuner que sa femme et sa fille, devant une cuisine ouverte et un jardin',
+  activites: 'Deux résidents et une jeune visiteuse jouent à un jeu de société au salon, devant une bibliothèque et un jardin',
   residence: 'Façade du bâtiment et salon de jardin au soleil',
 }
 
@@ -60,7 +62,7 @@ export function Heros({ surtitre, titre, texte, photo, legende = 'Image d’illu
   )
 }
 
-const MENU = [['patients', 'Patients et proches'], ['etablissements', 'Établissements'], ['projet', 'Le projet']]
+const MENU = [['patients', 'Patients et proches'], ['vivre', 'La vie sur place'], ['etablissements', 'Établissements'], ['projet', 'Le projet']]
 
 export function Entete({ page }) {
   const [ouvert, setOuvert] = useState(false)

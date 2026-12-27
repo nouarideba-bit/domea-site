@@ -119,3 +119,21 @@ html { scroll-padding-top: 96px; }
   .r-barre { position: sticky; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 16px max(12px, env(safe-area-inset-bottom)); background: var(--creme); border-top: 1px solid #e0dacd; } .r-barre .r-bouton { min-height: 54px; padding: 8px 12px; }
   body:has(.r-form :is(input:not([type='radio']), textarea):focus) .r-barre { display: none; }
 }
+
+/* Visite à 360° */
+.r-visite { position: relative; height: min(70vh, 620px); min-height: 440px; border-radius: 20px; overflow: hidden; background: #cbb99f; user-select: none; -webkit-user-select: none; }
+.r-visite.pret { cursor: grab; touch-action: pan-y; } .r-visite.pret:active { cursor: grabbing; }
+.r-visite:fullscreen { border-radius: 0; height: 100%; touch-action: none; }
+.r-visite > canvas, .r-visite > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.r-visite-debut { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; box-shadow: 0 10px 30px rgba(24, 36, 58, 0.35); }
+.r-repere { position: absolute; left: 0; top: 0; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: var(--creme); color: var(--vert); font: 600 1rem var(--sans); box-shadow: 0 4px 16px rgba(24, 36, 58, 0.3); cursor: pointer; white-space: nowrap; visibility: hidden; }
+.r-repere:hover { background: var(--vert); color: var(--creme); }
+.r-visite-outils { position: absolute; right: 16px; top: 16px; display: flex; gap: 8px; }
+.r-visite-outils button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--creme); color: var(--vert); font-size: 1.3rem; cursor: pointer; }
+.r-visite-texte { position: absolute; left: 16px; bottom: 16px; max-width: min(520px, 100% - 32px); padding: 12px 18px; border-radius: 14px; background: var(--vert); color: var(--creme); font-size: 1.0625rem; line-height: 1.45; pointer-events: none; }
+.r-visite-bloc { display: flex; flex-direction: column; gap: 18px; }
+.r-visite-liste { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px 40px; }
+.r-visite-liste li { display: grid; gap: 2px; align-content: start; } .r-visite-liste strong { color: var(--vert); }
+.r-visite-liste button { justify-self: start; padding: 6px 0; border: 0; background: none; color: var(--vert); font: 600 1.125rem var(--sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; } .r-visite-liste button:hover { color: var(--accent); }
+@media (min-width: 1041px) and (max-width: 1240px) { .r-entete nav { gap: 18px; } .r-entete nav a { font-size: 0.95rem; } .r-entete > div { column-gap: 18px; } .r-petit { padding-inline: 18px; } }
+@media (max-width: 640px) { .r-actions.r-toujours { display: grid; } .r-visite { min-height: 460px; height: 62vh; } .r-page figure .r-photo { height: 280px !important; } }
