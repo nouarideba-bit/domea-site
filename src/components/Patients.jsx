@@ -85,7 +85,7 @@ export default function Patients() {
       </Section>
 
       <Section fond="r-colle" large="r-duo">
-        <Photo nom="chambre" hauteur={560} />
+        <figure><Photo nom="chambre-patients" hauteur={560} /><figcaption>Image 3D d’intention, créée avec l’aide de l’IA.</figcaption></figure>
         <div className="r-pile r-serre">
           <h2>Une journée, trois jours après</h2>
           <dl className="r-horaires">{journee.map(([h, t]) => <div key={h}><dt>{h}</dt><dd>{t}</dd></div>)}</dl>
