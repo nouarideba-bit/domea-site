@@ -9,7 +9,7 @@ const PHOTOS = {
   chambre: 'Chambre lumineuse avec un lit médicalisé, un fauteuil et une grande baie vitrée',
   hall: 'Hall lumineux avec un comptoir d’accueil en bois',
   jardin: 'Allée de jardin bordée de lavande, avec un banc en bois',
-  restaurant: 'Un patient en fauteuil roulant partage le même déjeuner que sa femme et sa fille, devant une cuisine ouverte et un jardin',
+  restaurant: 'Un patient en fauteuil roulant déjeune avec sa femme et sa fille, devant une cuisine ouverte et un jardin',
   activites: 'Deux résidents et une jeune visiteuse jouent à un jeu de société au salon, devant une bibliothèque et un jardin',
   repetition: 'Une patiente s’exerce à monter trois marches avec une professionnelle de santé, dans un appartement aux équipements réglables',
   residence: 'Façade du bâtiment et salon de jardin au soleil',
