@@ -63,6 +63,7 @@ html { scroll-padding-top: 96px; }
 .r-bandeau ul { list-style: none; padding: 0; margin-block: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px 32px; }
 .r-bandeau strong { display: block; font-weight: 600; }
 .r-carte { border-radius: 20px; padding: 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.r-carte.r-creme { background: var(--creme); }
 .r-carte ul { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
 .r-carte > .r-bouton, .r-carte > .r-lien { margin-top: auto; }
 .r-bloc { border-top: 2px solid var(--vert); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
