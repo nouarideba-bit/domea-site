@@ -9,7 +9,8 @@ const POINTS = [
   { yaw: -36, pitch: 8, nom: 'La vue', texte: 'Une grande baie et de la verdure, pour suivre le rythme de la journée.' },
   { yaw: -4, pitch: -9, nom: 'La table', texte: 'Pour prendre ses repas en chambre avec un proche, ou sortir un jeu de société.' },
   { yaw: 82, pitch: 0, nom: 'La salle d’eau', texte: 'Porte coulissante, douche de plain-pied, siège et barres d’appui.' },
-  { yaw: 166, pitch: -10, nom: 'L’entrée', texte: '27 m² et un passage libre : toutes les chambres sont accessibles aux personnes à mobilité réduite (PMR).' },
+  { yaw: 135, pitch: -14, nom: 'Le fauteuil roulant', texte: 'Assez d’espace pour circuler et faire demi-tour : 27 m², et toutes les chambres sont accessibles aux personnes à mobilité réduite (PMR).' },
+  { yaw: 166, pitch: 2, nom: 'L’entrée', texte: 'Une porte extra-large et coulissante, à ouverture électronique : facile à franchir en fauteuil, elle libère de la place dans la chambre.' },
 ]
 const RAD = Math.PI / 180
 const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'
@@ -71,7 +72,7 @@ export default function Visite() {
       setEtat('pret')
     }
     image.onerror = () => setEtat('erreur')
-    image.src = './photos/opt/chambre-360.webp'
+    image.src = './photos/opt/chambre-360-pmr.webp'
   }
 
   useEffect(() => {
@@ -136,6 +137,7 @@ export default function Visite() {
 
   const borner = (p) => Math.max(-38, Math.min(32, p))
   function tourner(dy, dp = 0) {
+    setPoint(null)
     const v = vue.current
     const de = v.cible || v
     v.cible = { yaw: de.yaw + dy, pitch: borner(de.pitch + dp) }
@@ -148,6 +150,7 @@ export default function Visite() {
   }
   function appuyer(e) {
     if (etat !== 'pret' || e.target.closest('button')) return
+    setPoint(null)
     vue.current.cible = null
     vue.current.glisse = { x: e.clientX, y: e.clientY }
     e.currentTarget.setPointerCapture(e.pointerId)
