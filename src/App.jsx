@@ -3,10 +3,11 @@ import { BarreMobile, Entete, Pied } from './components/Commun.jsx'
 import { Page, usePage } from './components/Pages.jsx'
 import Accueil from './components/Accueil.jsx'
 import Patients from './components/Patients.jsx'
+import Vivre from './components/Vivre.jsx'
 import Etablissements from './components/Etablissements.jsx'
 import Projet from './components/Projet.jsx'
 
-const VUES = { accueil: Accueil, patients: Patients, etablissements: Etablissements, projet: Projet }
+const VUES = { accueil: Accueil, patients: Patients, vivre: Vivre, etablissements: Etablissements, projet: Projet }
 
 // L'attribut data-page de chaque fichier .html dit quelle page afficher ;
 // les pages légales, franchise et espace confidentiel suivent l'ancre de l'accueil.

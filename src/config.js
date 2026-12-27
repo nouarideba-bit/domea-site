@@ -9,6 +9,7 @@ export const EQUIPE = [] // ex. [{ nom: 'Prénom Nom', fonction: 'Fonction', pho
 export const ROUTES = {
   accueil: './',
   patients: './patients.html',
+  vivre: './vivre.html',
   etablissements: './etablissements.html',
   projet: './projet.html',
 }

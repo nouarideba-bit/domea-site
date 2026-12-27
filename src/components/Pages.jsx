@@ -44,6 +44,7 @@ export const PAGES = {
 const sections = [
   ['./', 'Accueil'],
   [ROUTES.patients, 'Patients et proches'],
+  [ROUTES.vivre, 'La vie sur place'],
   [ROUTES.etablissements, 'Établissements'],
   [ROUTES.projet, 'Le projet'],
   ['./#questions', 'Questions fréquentes'],

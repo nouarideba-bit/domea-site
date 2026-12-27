@@ -1,3 +1,4 @@
+import { ROUTES } from '../config.js'
 import { Ancre, Contact, Heros, Photo, Section } from './Commun.jsx'
 
 const etapes = [
@@ -61,6 +62,7 @@ export default function Patients() {
         <div className="r-pile r-serre">
           <h2>Une journée, trois jours après</h2>
           <dl className="r-horaires">{journee.map(([h, t]) => <div key={h}><dt>{h}</dt><dd>{t}</dd></div>)}</dl>
+          <a className="r-lien" href={ROUTES.vivre}>Visiter une chambre à 360° et voir les activités</a>
         </div>
       </Section>
 
