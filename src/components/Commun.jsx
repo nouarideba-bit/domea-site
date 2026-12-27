@@ -6,7 +6,8 @@ const tel = `tel:${TELEPHONE.replace(/\s/g, '')}`
 const PHOTOS = {
   proches: 'Un patient en fauteuil roulant partage un repas avec trois proches, devant une baie ouverte sur un jardin',
   soins: 'Une soignante auprès d’un patient en fauteuil roulant ; derrière eux, un soignant aide une patiente à marcher à la barre',
-  chambre: 'Chambre lumineuse avec un lit médicalisé, un fauteuil et une grande baie vitrée',
+  'chambre-accueil': 'Chambre en chêne clair et vert sauge : un lit au dossier relevé, la tablette d’appel sur son bras, un fauteuil et une grande baie sur le jardin',
+  'chambre-patients': 'Vue depuis le lit : un fauteuil, une table ronde avec une théière, et une grande baie ouverte sur le jardin',
   hall: 'Hall lumineux avec un comptoir d’accueil en bois',
   jardin: 'Allée de jardin bordée de lavande, avec un banc en bois',
   restaurant: 'Un patient en fauteuil roulant déjeune avec sa femme et sa fille, devant une cuisine ouverte et un jardin',

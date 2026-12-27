@@ -53,7 +53,7 @@ export default function Accueil() {
       </Section>
 
       <Section large="r-duo">
-        <Photo nom="chambre" hauteur={560} />
+        <figure><Photo nom="chambre-accueil" hauteur={560} /><figcaption>Image 3D d’intention, créée avec l’aide de l’IA.</figcaption></figure>
         <div className="r-pile r-serre">
           <h2>Votre sécurité, sans zone d’ombre</h2>
           <div><h3>Qui me soigne ?</h3><p>L’HAD partenaire et les professionnels qu’elle coordonne. DOMEA vous héberge et ne réalise aucun soin.</p><a className="r-lien" href={`${ROUTES.patients}#had`}>Comprendre le rôle de l’HAD</a></div>
