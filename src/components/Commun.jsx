@@ -134,7 +134,8 @@ export function Contact({ titre, texte, bouton = 'Être rappelé', profil = PROF
     try {
       const r = await fetch(`${FORMULAIRE}?isAjax=1`, { method: 'POST', body: f })
       const rep = await r.json()
-      if (!r.ok || rep.success === false) throw new Error('refus')
+      // Sans message de confirmation, Brevo a écarté l'envoi (filtre antirobot) même s'il répond « success »
+      if (!r.ok || !rep.success || !rep.message) throw new Error('refus')
       form.reset()
       setEtat('recu')
     } catch {
