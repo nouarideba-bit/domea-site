@@ -316,9 +316,9 @@ function Tarifs() {
       <h2>Tarifs indicatifs</h2>
       <table className="page-tableau">
         <tbody>
-          <tr><th>Avant l'opération</th><td><strong>130 €</strong> la nuit · la veille d'une intervention, pour arriver reposé et à l'heure.</td></tr>
-          <tr><th>Après l'opération</th><td><strong>340 € HT</strong> la nuit · hébergement, pension complète et services hôteliers, hors soins. Les soins sont assurés et facturés par l'HAD partenaire.</td></tr>
-          <tr><th>Accompagnant</th><td><strong>110 €</strong> la nuit · pour rester tout près du patient pendant son séjour.</td></tr>
+          <tr><th>Avant l'opération</th><td><strong>130 € TTC</strong> la nuit · la veille d'une intervention, pour arriver reposé et à l'heure.</td></tr>
+          <tr><th>Après l'opération</th><td><strong>374 € TTC</strong> la nuit · hébergement, pension complète et services hôteliers, hors soins. Les soins sont assurés et facturés par l'HAD partenaire.</td></tr>
+          <tr><th>Accompagnant</th><td><strong>110 € TTC</strong> la nuit · pour rester tout près du patient pendant son séjour.</td></tr>
         </tbody>
       </table>
 

@@ -2,7 +2,7 @@ import { Ancre, Bloc, Contact, Heros, Photo, Section } from './Commun.jsx'
 import { ROUTES } from '../config.js'
 
 const questions = [
-  ['Combien coûte un séjour, et qui le paie ?', 'Les tarifs affichés sont indicatifs : 130 € la nuit avant l’opération, 340 € HT la nuit de convalescence (pension complète, hors soins), 110 € pour un accompagnant. L’hébergement est réglé par le patient, avec le concours éventuel de sa mutuelle. Les soins sont pris en charge par l’Assurance Maladie, via l’HAD.'],
+  ['Combien coûte un séjour, et qui le paie ?', 'Les tarifs affichés sont indicatifs : 130 € TTC la nuit avant l’opération, 374 € TTC la nuit de convalescence (pension complète, hors soins), 110 € TTC pour un accompagnant. L’hébergement est réglé par le patient, avec le concours éventuel de sa mutuelle. Les soins sont pris en charge par l’Assurance Maladie, via l’HAD.'],
   ['Qui peut séjourner chez DOMEA ?', 'La veille d’une opération, tout patient qui habite loin. Après l’opération, un patient stable, admis par l’HAD selon ses critères. Les proches peuvent l’accompagner pendant tout le séjour.'],
   ['DOMEA est-il une clinique ?', 'Non. C’est un hébergement temporaire non médicalisé. Les patients qui ont besoin d’une surveillance médicale continue restent à l’hôpital.'],
   ['Que se passe-t-il en cas de problème ?', 'Un appel relie chaque chambre à la réception, présente 24 h sur 24. En cas d’urgence, le personnel appelle le 15, puis la permanence de l’HAD.'],
@@ -44,9 +44,9 @@ export default function Accueil() {
 
       <Section fond="r-sable" titre="Un séjour en trois temps, à votre rythme" id="sejour">
         <div className="r-trois">
-          <Bloc titre="Avant l’opération"><p>Vous dormez sur place la veille et rejoignez le bloc à pied, sans trajet matinal.</p><p className="r-prix"><b>130 €</b> la nuit</p></Bloc>
-          <Bloc titre="Après l’opération"><p>De J+1 à J+10, vous récupérez au calme en pension complète. L’HAD vous apporte les soins, comme chez vous.</p><p className="r-prix"><b>340 € HT</b> la nuit, hors soins</p></Bloc>
-          <Bloc titre="Avec vos proches"><p>Un conjoint, un enfant ou un parent reste près de vous et partage vos repas.</p><p className="r-prix"><b>110 €</b> la nuit</p></Bloc>
+          <Bloc titre="Avant l’opération"><p>Vous dormez sur place la veille et rejoignez le bloc à pied, sans trajet matinal.</p><p className="r-prix"><b>130 € TTC</b> la nuit</p></Bloc>
+          <Bloc titre="Après l’opération"><p>De J+1 à J+10, vous récupérez au calme en pension complète. L’HAD vous apporte les soins, comme chez vous.</p><p className="r-prix"><b>374 € TTC</b> la nuit, hors soins</p></Bloc>
+          <Bloc titre="Avec vos proches"><p>Un conjoint, un enfant ou un parent reste près de vous et partage vos repas.</p><p className="r-prix"><b>110 € TTC</b> la nuit</p></Bloc>
         </div>
         <p className="r-note">Tarifs indicatifs. Les soins sont facturés séparément par l’HAD et pris en charge par l’Assurance Maladie.</p>
         <div className="r-actions r-toujours"><a className="r-bouton r-contour" href={ROUTES.reservation}>Voir un exemple de réservation</a></div>

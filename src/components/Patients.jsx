@@ -75,9 +75,9 @@ export default function Patients() {
         <table className="r-table r-empile">
           <thead><tr><th scope="col">Séjour</th><th scope="col">Prix indicatif</th><th scope="col">Ce qui est prévu</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Avant l’opération</th><td><b>130 €</b> la nuit</td><td>Une nuit sur place, la veille</td></tr>
-            <tr><th scope="row">Après l’opération</th><td><b>340 € HT</b> la nuit, hors soins</td><td>Chambre adaptée, pension complète, accueil 24 h sur 24, appel relié à la réception</td></tr>
-            <tr><th scope="row">Un proche avec vous</th><td><b>110 €</b> la nuit</td><td>Chambre accompagnant ou lit d’appoint, accès au restaurant, au salon et au jardin</td></tr>
+            <tr><th scope="row">Avant l’opération</th><td><b>130 € TTC</b> la nuit</td><td>Une nuit sur place, la veille</td></tr>
+            <tr><th scope="row">Après l’opération</th><td><b>374 € TTC</b> la nuit, hors soins</td><td>Chambre adaptée, pension complète, accueil 24 h sur 24, appel relié à la réception</td></tr>
+            <tr><th scope="row">Un proche avec vous</th><td><b>110 € TTC</b> la nuit</td><td>Chambre accompagnant ou lit d’appoint, accès au restaurant, au salon et au jardin</td></tr>
           </tbody>
         </table>
         <p className="r-note">L’hébergement est réglé par le patient, avec le concours éventuel de sa mutuelle. Les soins sont facturés séparément par l’HAD et pris en charge par l’Assurance Maladie. Tarifs indicatifs, avant ouverture.</p>
