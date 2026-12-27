@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import * as I from './Icones.jsx'
-import { DELAI, EMAIL, FONDATEURS, FORMULAIRE, HORAIRES, ROUTES, TELEPHONE } from '../config.js'
+import { DELAI, EMAIL, FORMULAIRE, HORAIRES, ROUTES, TELEPHONE } from '../config.js'
 
 const tel = `tel:${TELEPHONE.replace(/\s/g, '')}`
 const PHOTOS = {
@@ -154,12 +154,6 @@ export function Contact({ titre, texte, bouton = 'Être rappelé', profil = PROF
           <p>{texte}</p>
           {TELEPHONE && <p><strong>Téléphone</strong><br /><a href={tel}>{TELEPHONE}</a>{HORAIRES && <><br />{HORAIRES}</>}</p>}
           <p><strong>E-mail</strong><br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-          {FONDATEURS.map((f) => (
-            <p key={f.email}>
-              <strong>{f.fonction}</strong><br />
-              <a href={`mailto:${f.email}`}>{f.email}</a>
-            </p>
-          ))}
           <p className="r-urgence">Urgence médicale : appelez le <strong>15</strong> ou le <strong>112</strong>.</p>
         </div>
         <form className="r-form" onSubmit={envoyer}>
