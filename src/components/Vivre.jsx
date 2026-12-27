@@ -18,6 +18,21 @@ export default function Vivre() {
         </div>
       </section>
 
+      <Section id="film" fond="r-sable">
+        <div className="r-pile r-serre">
+          <p className="r-sur">Le film</p>
+          <h2>Toute la chambre, d’un geste</h2>
+          <p>Rideaux, volets, lumières, température, porte, lit : découvrez en moins d’une minute ce que la tablette commande.</p>
+        </div>
+        <figure>
+          <video className="r-schema" controls playsInline preload="none" width="1920" height="1080" poster="./photos/opt/film-affiche.webp" aria-label="Film de la chambre connectée DOMEA, 53 secondes, avec musique et textes à l’écran">
+            <source src="./videos/chambre-connectee-4k.mp4" type="video/mp4" media="(min-width: 1000px)" />
+            <source src="./videos/chambre-connectee-hd.mp4" type="video/mp4" />
+          </video>
+          <figcaption>{LEGENDE} Personne fictive. Équipements prévus pour l’ouverture.</figcaption>
+        </figure>
+      </Section>
+
       <Section id="domotique" fond="r-colle">
         <div className="r-pile r-serre">
           <p className="r-sur">La chambre connectée</p>
