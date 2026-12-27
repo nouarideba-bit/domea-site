@@ -7,8 +7,8 @@ export const DELAI = '' // ex. '48 h ouvrées' : affiche « Réponse sous … »
 // Champs attendus dans Brevo : EMAIL, NOM, TELEPHONE, PROFIL, ETABLISSEMENT, DEMANDE (200 caractères au plus), MESSAGE (500 au plus)
 export const FORMULAIRE = 'https://6c7ca934.sibforms.com/serve/MUIFABr1zWsCrAlwdPdgP2CuXtLnylqaa_bg0Y87Pb0lYFJj2hQSS-Vzw3lSVgm_t3xhbnGmUXngxxQ2c50nbDYiJxaPgJijrZs0AlOjbupCI6QE4SD6E-otP-HfTdDNa0kysZpo4BncbbYQtBWyQCrj9AMWkFiXfqq1VL_BqE-IbtgWEQfGAkTFg5bcl0htxilxGWVUKXCUbYTuNw=='
 export const FONDATEURS = [
-  { nom: 'Nouari Deba', fonction: 'Cofondateur', email: 'n.deba@domea-services.com', tel: '06 67 89 60 10' },
-  { nom: 'Seyhan Selcuk', fonction: 'Cofondateur', email: 's.selcuk@domea-services.com', tel: '06 66 58 20 03' },
+  { fonction: 'Cofondateur', email: 'n.deba@domea-services.com' },
+  { fonction: 'Cofondateur', email: 's.selcuk@domea-services.com' },
 ] // affichés dans le bloc Contact
 export const EQUIPE = [] // ex. [{ nom: 'Prénom Nom', fonction: 'Fonction', photo: 'photos/portrait.jpg', texte: '…' }]
 
