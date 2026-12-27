@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Contact, Section } from './Commun.jsx'
 
 // Démonstration du parcours de réservation : tout reste dans la page, rien n'est envoyé ni enregistré.
-const TARIFS = { avant: 130, apres: 340, proche: 110 }
+const TARIFS = { avant: 130, apres: 374, proche: 110 }
 const ETAPES = ['Votre séjour', 'Votre proche', 'Vos coordonnées', 'Vérification']
 const HISTOIRE = [
   'Jeanne se fait opérer dans une semaine. Elle indique la date : son séjour se construit tout seul.',
@@ -39,9 +39,9 @@ function calculer(s) {
   jours.push({ d: plus(op, s.apres + 1), t: 'Retour à la maison', nuit: null })
   const nProche = s.proche ? s.apres + (s.veille ? 1 : 0) + (s.veille && s.nuitOperation ? 1 : 0) : 0
   const lignes = [
-    s.veille && ['Avant l’opération', `${nuits(1)} × ${euros(TARIFS.avant)}`, TARIFS.avant],
-    ['Convalescence, pension complète', `${nuits(s.apres)} × ${euros(TARIFS.apres)} HT`, s.apres * TARIFS.apres],
-    s.proche && ['Votre proche', `${nuits(nProche)} × ${euros(TARIFS.proche)}`, nProche * TARIFS.proche],
+    s.veille && ['Avant l’opération', `${nuits(1)} × ${euros(TARIFS.avant)} TTC`, TARIFS.avant],
+    ['Convalescence, pension complète', `${nuits(s.apres)} × ${euros(TARIFS.apres)} TTC`, s.apres * TARIFS.apres],
+    s.proche && ['Votre proche', `${nuits(nProche)} × ${euros(TARIFS.proche)} TTC`, nProche * TARIFS.proche],
   ].filter(Boolean)
   return { op, jours, lignes, total: lignes.reduce((t, l) => t + l[2], 0), arrivee: jours.find((j) => j.nuit === 'DOMEA').d, depart: jours[jours.length - 1].d }
 }
@@ -200,9 +200,9 @@ export default function Reservation() {
                   </ol>
                   <table className="r-prix-table">
                     <tbody>{c.lignes.map(([n, d, t]) => <tr key={n}><th scope="row">{n}<small>{d}</small></th><td>{euros(t)}</td></tr>)}</tbody>
-                    <tfoot><tr><th scope="row">Total indicatif</th><td>{euros(c.total)}</td></tr></tfoot>
+                    <tfoot><tr><th scope="row">Total indicatif TTC</th><td>{euros(c.total)}</td></tr></tfoot>
                   </table>
-                  <p>Hors soins. Convalescence exprimée hors taxes. Les soins sont facturés par l’HAD et pris en charge par l’Assurance Maladie ; votre mutuelle peut participer à l’hébergement.</p>
+                  <p>Hors soins. Prix indicatifs, toutes taxes comprises. Les soins sont facturés par l’HAD et pris en charge par l’Assurance Maladie ; votre mutuelle peut participer à l’hébergement.</p>
                 </>
               ) : <p>Indiquez la date de votre opération pour voir votre séjour.</p>}
             </aside>

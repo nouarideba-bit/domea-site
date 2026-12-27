@@ -1,7 +1,7 @@
 import { ROUTES } from '../config.js'
 import { Ancre, Bloc, Chiffre, Contact, Heros, Section } from './Commun.jsx'
 
-const couts = [['Journée en chirurgie', '1 700 €', 100, '#22324d'], ['Journée en médecine', '1 300 €', 76.5, '#5d6a80'], ['Nuit DOMEA, hébergement seul', '340 € HT', 20, '#a8492f']]
+const couts = [['Journée en chirurgie', '1 700 €', 100, '#22324d'], ['Journée en médecine', '1 300 €', 76.5, '#5d6a80'], ['Nuit DOMEA, hébergement seul', '374 € TTC', 22, '#a8492f']]
 
 export default function Etablissements() {
   return (
@@ -49,7 +49,7 @@ export default function Etablissements() {
         <div className="r-pile r-serre">
           <h2>Le coût d’une journée, comparé</h2>
           <p>Une nuit DOMEA et la prise en charge par l’HAD coûtent ensemble environ trois fois moins qu’une journée en chirurgie.</p>
-          <p className="r-note">Coûts hospitaliers : moyennes publiées, d’après l’Assurance Maladie. Prix DOMEA indicatif, en HT.</p>
+          <p className="r-note">Coûts hospitaliers : moyennes publiées, d’après l’Assurance Maladie. Prix DOMEA indicatif, en TTC.</p>
         </div>
         <div className="r-pile r-serre">
           {couts.map(([l, v, p, c]) => <div key={l} className="r-cout"><p><span>{l}</span><strong>{v}</strong></p><div aria-hidden="true"><i style={{ width: `${p}%`, background: c }} /></div></div>)}
