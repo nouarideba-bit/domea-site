@@ -39,9 +39,9 @@ export default function Vivre() {
         <figure><Photo nom="restaurant" hauteur={480} /><figcaption>{LEGENDE}</figcaption></figure>
         <div className="r-pile r-serre">
           <p className="r-sur">Le restaurant</p>
-          <h2>La Table commune : le même plat pour tous</h2>
-          <p>Après une opération, on mange souvent seul, pendant que ses proches déjeunent ailleurs. Chez DOMEA, tout le monde partage le même repas, à la même table.</p>
-          <p>La cuisine décline chaque plat pour le patient, selon les consignes de l’équipe soignante : texture, sel, portion.</p>
+          <h2>La Table commune : des plats adaptés aux besoins de chacun</h2>
+          <p>Après une opération, on mange souvent seul, pendant que ses proches déjeunent ailleurs. Chez DOMEA, patients et proches se retrouvent à la même table, chacun avec un plat adapté à ses besoins.</p>
+          <p>Pour le patient, la cuisine adapte la texture, le sel et la portion, selon les consignes de l’équipe soignante.</p>
         </div>
       </Section>
 
