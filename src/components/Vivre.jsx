@@ -65,7 +65,7 @@ export default function Vivre() {
           <Bloc titre="Le jardin"><p>Une promenade courte avec des bancs réguliers, et des bacs à hauteur de fauteuil pour jardiner assis.</p></Bloc>
           <Bloc titre="Atelier aux herbes"><p>Cueillir, sentir, préparer une infusion ou une vinaigrette avec le chef.</p></Bloc>
           <Bloc titre="Un film le soir"><p>Une projection au salon, pour finir la journée ensemble.</p></Bloc>
-          <Bloc titre="Le Studio Retour"><p>Répéter les gestes du quotidien avant de rentrer chez soi, avec un professionnel de l’HAD.</p><p><a className="r-lien" href={`${ROUTES.patients}#studio-retour`}>Découvrir le Studio Retour</a></p></Bloc>
+          <Bloc titre="La Répétition générale"><p>Répéter les gestes du quotidien dans un Studio réglé aux mesures de votre logement, avec un professionnel de l’HAD.</p><p><a className="r-lien" href={ROUTES.repetition}>Découvrir la Répétition générale</a></p></Bloc>
         </div>
         <p className="r-note">Activités envisagées pour l’ouverture, à adapter à l’état de chacun et aux consignes de l’équipe soignante.</p>
       </Section>

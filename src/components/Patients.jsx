@@ -55,6 +55,7 @@ export default function Patients() {
           </tbody>
         </table>
         <p className="r-note">L’hébergement est réglé par le patient, avec le concours éventuel de sa mutuelle. Les soins sont facturés séparément par l’HAD et pris en charge par l’Assurance Maladie. Tarifs indicatifs, avant ouverture.</p>
+        <a className="r-lien" href={ROUTES.reservation}>Voir comment se passera la réservation</a>
       </Section>
 
       <Section fond="r-colle" large="r-duo">
@@ -73,6 +74,7 @@ export default function Patients() {
             <p>Un appartement ordinaire reconstitué, avec une entrée à marches, une salle de bains, une cuisine et un salon.</p>
             <p><strong>Pour vous :</strong> refaire les gestes de la vie courante avant de rentrer, comme entrer dans la douche ou se relever du canapé.</p>
             <p><strong>Pour vos proches :</strong> apprendre avec un professionnel de l’HAD à vous aider sans se blesser.</p>
+            <p><a className="r-lien" href={ROUTES.repetition}>Découvrir la Répétition générale, aux mesures de votre logement</a></p>
           </div>
           <div id="chambre-duo" className="r-pile r-serre">
             <h3>La Chambre Duo</h3>
