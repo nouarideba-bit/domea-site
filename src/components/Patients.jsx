@@ -7,6 +7,13 @@ const etapes = [
   ['De J+1 à J+10', 'La convalescence', 'Vous séjournez au calme dans l’espace patients. L’HAD vous apporte les soins prescrits.'],
   ['Le retour', 'Vous rentrez préparé', 'L’HAD et l’équipe soignante organisent votre retour. DOMEA s’occupe du transport et des bagages.'],
 ]
+const parcoursHad = [
+  ['Avant', 'L’hôpital demande la prise en charge', 'Un médecin prescrit l’HAD. Celle-ci étudie votre situation et décide, ou non, de vous admettre.'],
+  ['À l’arrivée', 'L’HAD prépare votre projet de soins', 'Il réunit les soins à faire, votre situation sociale, votre environnement et le soutien psychologique utile.'],
+  ['Chaque jour', 'Les soignants viennent dans votre chambre', 'Ils suivent le planning fixé par l’HAD, comme ils le feraient chez vous. Votre médecin traitant reste associé au suivi, en lien avec le médecin de l’HAD.'],
+  ['Jour et nuit', 'L’HAD reste joignable', 'Elle tient une permanence. En cas d’urgence, l’accueil DOMEA appelle le 15, puis l’HAD.'],
+  ['La sortie', 'L’HAD décide de la fin des soins', 'Elle ajuste la durée selon votre état et prépare la suite avec vous, vos proches et votre médecin.'],
+]
 const journee = [
   ['8 h 30', 'Petit-déjeuner en chambre ou au restaurant'],
   ['10 h', 'Visite des professionnels de l’HAD, dans votre chambre'],
@@ -43,6 +50,26 @@ export default function Patients() {
 
       <Section fond="r-sable" id="etapes" titre="De la veille de l’opération au retour chez vous">
         <ol className="r-parcours">{etapes.map(([q, t, p]) => <li key={q}><span>{q}</span><div><h3>{t}</h3><p>{p}</p></div></li>)}</ol>
+      </Section>
+
+      <Section fond="r-sauge" id="had">
+        <div className="r-pile r-serre">
+          <h2>Comment nous travaillerons avec l’HAD</h2>
+          <p className="r-chapo">L’hospitalisation à domicile (HAD) est un établissement de santé qui se déplace. Elle apporte des soins d’hôpital, médicaux et infirmiers, là où vous séjournez.</p>
+          <p>Ces soins sont plus complexes et plus fréquents que des soins à domicile habituels. Ils sont coordonnés par une même équipe, pour une durée limitée et revue selon votre état.</p>
+        </div>
+        <div className="r-deux">
+          <div className="r-carte r-creme">
+            <h3>L’HAD vous soigne</h3>
+            <ul><li>Elle décide de votre admission et de votre sortie.</li><li>Elle organise et réalise les soins.</li><li>Elle fournit les médicaments et le matériel de soins.</li><li>Elle tient votre dossier médical et facture les soins.</li></ul>
+          </div>
+          <div className="r-carte r-creme">
+            <h3>DOMEA vous héberge</h3>
+            <ul><li>Une chambre adaptée, où l’HAD vient comme chez vous.</li><li>Les repas, le ménage et un accueil 24 h sur 24.</li><li>Une place pour vos proches.</li><li>Aucun soin, et aucun accès à votre dossier médical.</li></ul>
+          </div>
+        </div>
+        <ol className="r-parcours">{parcoursHad.map(([q, t, p]) => <li key={q}><span>{q}</span><div><h3>{t}</h3><p>{p}</p></div></li>)}</ol>
+        <p className="r-note">Fonctionnement prévu pour l’ouverture. La loi permet à l’HAD d’intervenir sur le lieu de résidence du patient (article L. 6111-1 du code de la santé publique). Son application à DOMEA doit encore être validée avec l’Agence régionale de santé, puis fixée par convention avec l’HAD. Vous gardez le libre choix de vos soignants.</p>
       </Section>
 
       <Section id="tarifs" titre="Des tarifs clairs">

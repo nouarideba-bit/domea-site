@@ -1,3 +1,4 @@
+import { ROUTES } from '../config.js'
 import { Ancre, Bloc, Chiffre, Contact, Heros, Section } from './Commun.jsx'
 
 const couts = [['Journée en chirurgie', '1 700 €', 100, '#22324d'], ['Journée en médecine', '1 300 €', 76.5, '#5d6a80'], ['Nuit DOMEA, hébergement seul', '340 € HT', 20, '#a8492f']]
@@ -41,6 +42,7 @@ export default function Etablissements() {
           </tbody>
         </table>
         <p className="r-note">DOMEA ne détient aucune donnée de santé. La charge administrative comprend les déclarations, la coordination et la facturation de l’hébergement temporaire.</p>
+        <a className="r-lien" href={`${ROUTES.patients}#had`}>Voir le fonctionnement avec l’HAD, étape par étape</a>
       </Section>
 
       <Section large="r-duo">
