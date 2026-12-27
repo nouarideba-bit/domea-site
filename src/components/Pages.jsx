@@ -176,8 +176,8 @@ function DonneesPersonnelles() {
   return (
     <>
       <p className="page-encadre">
-        En résumé : ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience ni de publicité, et ne conserve aucune donnée.
-        Seuls les messages que vous choisissez de nous envoyer par e-mail sont traités, uniquement pour vous répondre.
+        En résumé : ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience ni de publicité.
+        Seules les informations que vous choisissez de nous envoyer (formulaire de contact ou e-mail) sont traitées, uniquement pour vous répondre.
       </p>
 
       <h2>Responsable du traitement</h2>
@@ -185,8 +185,14 @@ function DonneesPersonnelles() {
 
       <h2>Données traitées</h2>
       <p>
-        Les formulaires du site (contact, candidature franchise) ne transmettent rien à un serveur : ils préparent un e-mail dans votre propre
-        messagerie, que vous décidez d'envoyer ou non. Si vous l'envoyez, nous recevons les informations que vous y avez saisies.
+        Le formulaire de contact nous transmet ce que vous y saisissez : votre profil, votre nom, votre adresse e-mail et, si vous les indiquez,
+        votre établissement, votre téléphone et votre message. Seuls l'adresse e-mail et le nom sont nécessaires pour vous répondre (ainsi que
+        l'établissement pour une demande professionnelle). L'envoi passe par le service Brevo, qui enregistre la demande pour notre compte.
+        Vous n'êtes inscrit à aucune lettre d'information.
+      </p>
+      <p>
+        Le formulaire de candidature à la franchise ne transmet rien à un serveur : il prépare un e-mail dans votre propre messagerie, que vous
+        décidez d'envoyer ou non.
       </p>
       <p>
         Merci de ne pas nous transmettre d'informations sur votre santé par ce biais : elles ne sont pas nécessaires pour répondre à une demande
@@ -197,7 +203,7 @@ function DonneesPersonnelles() {
         <tbody>
           <tr><th>Finalités</th><td>Répondre à votre demande ; étudier une candidature à la franchise ou un partenariat ; si vous le souhaitez, vous informer de l'ouverture de DOMEA.</td></tr>
           <tr><th>Base légale</th><td>Notre intérêt légitime à répondre aux personnes qui nous écrivent (article 6.1.f du RGPD), ou des mesures précontractuelles prises à votre demande (article 6.1.b).</td></tr>
-          <tr><th>Destinataires</th><td>L'équipe DOMEA uniquement. Les e-mails sont hébergés par OVH SAS, en France. Aucune donnée n'est vendue ni cédée.</td></tr>
+          <tr><th>Destinataires</th><td>L'équipe DOMEA uniquement. Les demandes du formulaire sont enregistrées par Brevo (Sendinblue SAS, France), notre sous-traitant ; les e-mails sont hébergés par OVH SAS, en France. Aucune donnée n'est vendue ni cédée.</td></tr>
           <tr><th>Durée de conservation</th><td>3 ans à compter de notre dernier échange, puis suppression.</td></tr>
         </tbody>
       </table>
