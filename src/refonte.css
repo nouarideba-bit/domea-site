@@ -63,7 +63,6 @@ html { scroll-padding-top: 96px; }
 .r-bandeau ul { list-style: none; padding: 0; margin-block: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px 32px; }
 .r-bandeau strong { display: block; font-weight: 600; }
 .r-carte { border-radius: 20px; padding: 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.r-carte.r-creme { background: var(--creme); }
 .r-carte ul { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
 .r-carte > .r-bouton, .r-carte > .r-lien { margin-top: auto; }
 .r-bloc { border-top: 2px solid var(--vert); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
@@ -85,7 +84,7 @@ html { scroll-padding-top: 96px; }
 .r-parcours li { display: grid; grid-template-columns: 150px 1fr; gap: 4px 32px; padding: 22px 0; border-bottom: 1px solid #cfc8b9; } .r-parcours span { font-weight: 600; color: var(--terre); }
 .r-horaires { margin: 0; } .r-horaires div { display: flex; gap: 20px; padding: 14px 0; border-bottom: 1px solid #e0dacd; } .r-horaires dt { flex: 0 0 92px; font-weight: 600; color: var(--vert); } .r-horaires dd { margin: 0; }
 .r-table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: clip; border-radius: 16px; background: var(--sable); font-size: 1.0625rem; line-height: 1.5; }
-.r-sable .r-table { background: var(--creme); }
+.r-sable .r-table, .r-sauge .r-table { background: var(--creme); }
 .r-table :is(th, td) { padding: 18px 20px; text-align: left; vertical-align: top; } .r-table thead > tr > * { background: var(--vert); color: var(--creme); font-weight: 600; }
 .r-table tbody th { font-weight: 600; color: var(--vert); } .r-table tbody tr + tr > * { border-top: 1px solid #cfc8b9; }
 .r-cout p { display: flex; justify-content: space-between; gap: 16px; } .r-cout > div { height: 22px; margin-top: 8px; border-radius: 6px; background: var(--sable-fonce); } .r-cout i { display: block; height: 100%; border-radius: 6px; }
