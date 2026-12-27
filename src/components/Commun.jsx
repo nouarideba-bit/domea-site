@@ -65,7 +65,7 @@ export function Heros({ surtitre, titre, texte, photo, legende = 'Image d’illu
   )
 }
 
-const MENU = [['patients', 'Patients et proches'], ['vivre', 'La vie sur place'], ['reservation', 'Réservation'], ['etablissements', 'Établissements'], ['projet', 'Le projet']]
+const MENU = [['patients', 'Patients et proches'], ['vivre', 'La vie sur place'], ['chambre', 'Votre chambre'], ['reservation', 'Réservation'], ['etablissements', 'Établissements'], ['projet', 'Le projet']]
 
 export function Entete({ page }) {
   const [ouvert, setOuvert] = useState(false)
