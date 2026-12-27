@@ -2,12 +2,49 @@ import { Ancre, Bloc, Chiffre, Contact, Heros, Photo, Section } from './Commun.j
 import { EMAIL, EQUIPE } from '../config.js'
 
 const etapes = [
-  ['Hôpital pilote', 'Choisir la ville et obtenir une lettre d’intention.'],
-  ['Mesure du besoin', 'Compter avec l’hôpital les journées qui pourraient se faire chez DOMEA.'],
-  ['Cadre juridique', 'Présenter le modèle à l’Agence régionale de santé (ARS).'],
-  ['Article 51', 'Étudier avec l’hôpital et l’HAD une expérimentation de parcours, évaluée.'],
-  ['Bâtiment', 'Identifier un bâtiment à reconvertir près de l’hôpital.'],
-  ['Financeurs', 'Présenter le dossier à la Banque des Territoires.'],
+  {
+    titre: 'Convaincre l’hôpital pilote',
+    but: 'Trouver un établissement prêt à construire le parcours avec nous, au plus près de ses services.',
+    actions: ['Comparer plusieurs hôpitaux et cliniques : tension sur les lits, chirurgie programmée, patients éloignés ou isolés', 'Rencontrer la direction, les médecins et les équipes de soins', 'Associer une HAD autorisée sur le secteur'],
+    resultat: 'Une lettre d’intention de l’hôpital et l’intérêt d’une HAD.',
+  },
+  {
+    titre: 'Mesurer le besoin',
+    but: 'Savoir, chiffres à l’appui, combien de journées pourraient se faire chez DOMEA.',
+    actions: ['Analyser avec l’hôpital les séjours et leurs durées', 'Repérer les sorties retardées par l’éloignement, l’isolement ou un logement inadapté', 'Faire relire les résultats par les médecins. DOMEA ne reçoit que des données anonymes et regroupées'],
+    resultat: 'Une étude de besoin validée par l’hôpital.',
+  },
+  {
+    titre: 'Sécuriser le cadre juridique',
+    but: 'Présenter le modèle à l’Agence régionale de santé (ARS) avant tout engagement sur un bâtiment.',
+    actions: ['Décrire le rôle de chacun : l’HAD soigne, DOMEA héberge', 'Faire confirmer les règles d’un hébergement non médicalisé', 'Préparer la convention entre l’hôpital, l’HAD et DOMEA'],
+    resultat: 'La position de l’ARS et un projet de convention.',
+  },
+  {
+    titre: 'Étudier une expérimentation Article 51',
+    but: 'Voir avec l’hôpital, l’HAD et l’ARS si le parcours peut être testé dans ce dispositif d’innovation en santé.',
+    actions: ['Définir les patients concernés et le parcours', 'Choisir les mesures : durée de séjour, retours à l’hôpital, satisfaction', 'Prévoir une évaluation indépendante'],
+    resultat: 'Une lettre d’intention déposée auprès de l’ARS, si le dispositif convient.',
+  },
+  {
+    titre: 'Trouver le bon bâtiment',
+    but: 'Reconvertir un immeuble tout près de l’hôpital, confortable et accessible à tous.',
+    actions: ['Étudier en priorité les hôtels et résidences existants', 'Vérifier l’accessibilité, la sécurité incendie et l’urbanisme', 'Chiffrer les travaux avec un architecte et un bureau de contrôle'],
+    resultat: 'Une étude de faisabilité et un accord sous conditions avec le propriétaire.',
+  },
+  {
+    titre: 'Réunir les financeurs',
+    but: 'Présenter un dossier complet à la Banque des Territoires et à d’autres partenaires.',
+    actions: ['Distinguer le financement des murs et celui du service', 'Rencontrer banques, investisseurs, mutuelles et collectivités', 'S’appuyer sur l’étude de besoin et l’avis de l’ARS'],
+    resultat: 'Des accords de financement écrits.',
+  },
+]
+
+const suite = [
+  ['Études et autorisations', 'Plans, accessibilité, sécurité incendie, puis permis ou autorisation de travaux.'],
+  ['Travaux et équipements', 'Chambres de 27 m², domotique, appel relié à la réception, cuisine et jardin.'],
+  ['Équipe et procédures', 'Recrutement, formation à l’accueil et à l’alerte, exercices avec l’HAD.'],
+  ['Ouverture progressive', 'Visite de la commission de sécurité, arrêté d’ouverture, puis accueil par paliers.'],
 ]
 
 export default function Projet() {
@@ -30,8 +67,30 @@ export default function Projet() {
         <p className="r-note">Prévisions du projet, à confirmer avec l’hôpital pilote.</p>
       </Section>
 
-      <Section id="etapes" titre="Six étapes jusqu’à l’ouverture">
-        <div className="r-trois">{etapes.map(([t, p], i) => <Bloc key={t} titre={`${i + 1}. ${t}`}><p>{p}</p></Bloc>)}</div>
+      <Section id="etapes">
+        <div className="r-pile r-serre">
+          <h2>Six étapes jusqu’à l’ouverture</h2>
+          <p>Certaines avanceront en parallèle : le projet sera présenté à l’ARS en même temps qu’aux hôpitaux.</p>
+        </div>
+        <ol className="r-trois r-feuille">
+          {etapes.map((x, i) => (
+            <li key={x.titre} className="r-bloc">
+              <h3>{i + 1}. {x.titre}</h3>
+              <p>{x.but}</p>
+              <details>
+                <summary>Les actions prévues<span className="r-cache"> : {x.titre}</span></summary>
+                <ul>{x.actions.map((y) => <li key={y}>{y}</li>)}</ul>
+              </details>
+              <p className="r-resultat"><strong>Résultat attendu.</strong> {x.resultat}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section fond="r-colle">
+        <h2>Du financement au premier séjour</h2>
+        <div className="r-quatre">{suite.map(([n, p]) => <Bloc key={n} titre={n}><p>{p}</p></Bloc>)}</div>
+        <p className="r-note">Feuille de route indicative. L’ouverture visée en 2028 dépend du bâtiment retenu et des autorisations.</p>
       </Section>
 
       <Section fond="r-sauge" large="r-duo">
