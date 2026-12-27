@@ -56,13 +56,14 @@ export default function Accueil() {
         <Photo nom="chambre" hauteur={560} />
         <div className="r-pile r-serre">
           <h2>Votre sécurité, sans zone d’ombre</h2>
-          <div><h3>Qui me soigne ?</h3><p>L’HAD partenaire et les professionnels qu’elle coordonne. DOMEA vous héberge et ne réalise aucun soin.</p></div>
+          <div><h3>Qui me soigne ?</h3><p>L’HAD partenaire et les professionnels qu’elle coordonne. DOMEA vous héberge et ne réalise aucun soin.</p><a className="r-lien" href={`${ROUTES.patients}#had`}>Comprendre le rôle de l’HAD</a></div>
           <div><h3>Qui décide de mon admission ?</h3><p>L’HAD, selon ses critères, une fois votre état stable.</p></div>
           <div><h3>Et la nuit ?</h3><p>L’accueil reste présent et chaque chambre dispose d’un appel relié à la réception. En cas d’urgence : le 15, puis la permanence de l’HAD.</p></div>
         </div>
       </Section>
 
       <Section titre="Un lieu où l’on se repose vraiment" fond="r-colle">
+        <p>Toutes les chambres font 27 m². Elles sont accessibles PMR, domotisées et climatisées, chaud et froid. <a className="r-lien" href={`${ROUTES.vivre}#domotique`}>Voir la chambre connectée</a></p>
         <div className="r-galerie">
           <figure><Photo nom="residence" hauteur={400} /><figcaption>La terrasse et le jardin</figcaption></figure>
           <figure><Photo nom="hall" hauteur={400} /><figcaption>Le hall et l’accueil</figcaption></figure>

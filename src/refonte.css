@@ -30,6 +30,8 @@ html { scroll-padding-top: 96px; }
 .r-deux { gap: 24px; } .r-ecart { gap: 40px 64px; }
 .r-quatre { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 32px; }
 .r-trois > div:not([class]) { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.r-schema { width: 100%; height: auto; display: block; border-radius: 20px; }
+.r-picto { padding: 12px; box-sizing: border-box; border: 2px solid var(--accent); border-radius: 50%; background: #fffdf9; }
 .r-photo { width: 100%; object-fit: cover; border-radius: 20px; }
 .r-heros .r-photo { height: 460px; }
 .r-sur { font-size: 1rem; font-weight: 500; color: var(--terre); }
@@ -70,6 +72,10 @@ html { scroll-padding-top: 96px; }
 .r-chiffre strong { display: block; font: 500 3.375rem/1.15 var(--serif); }
 .r-galerie { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; } .r-galerie figcaption { font-size: 1rem; color: inherit; }
 .r-etapes { margin: 0; padding-left: 26px; display: grid; gap: 14px; font-size: 1.125rem; }
+.r-feuille { list-style: none; margin: 0; padding: 0; }
+.r-feuille summary { padding: 10px 0; font-weight: 600; color: var(--accent); cursor: pointer; }
+.r-feuille details ul { margin: 0; padding: 4px 0 8px 22px; list-style: disc; display: flex; flex-direction: column; gap: 8px; }
+.r-feuille .r-resultat { margin-top: auto; padding-top: 6px; }
 .r-faq { display: grid; grid-template-columns: 1fr 2fr; gap: 32px 64px; }
 .r-faq details { border-bottom: 1px solid #cfc8b9; }
 .r-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; font-size: 1.2rem; font-weight: 600; color: var(--vert); cursor: pointer; list-style: none; }
@@ -80,7 +86,7 @@ html { scroll-padding-top: 96px; }
 .r-parcours li { display: grid; grid-template-columns: 150px 1fr; gap: 4px 32px; padding: 22px 0; border-bottom: 1px solid #cfc8b9; } .r-parcours span { font-weight: 600; color: var(--terre); }
 .r-horaires { margin: 0; } .r-horaires div { display: flex; gap: 20px; padding: 14px 0; border-bottom: 1px solid #e0dacd; } .r-horaires dt { flex: 0 0 92px; font-weight: 600; color: var(--vert); } .r-horaires dd { margin: 0; }
 .r-table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: clip; border-radius: 16px; background: var(--sable); font-size: 1.0625rem; line-height: 1.5; }
-.r-sable .r-table { background: var(--creme); }
+.r-sable .r-table, .r-sauge .r-table { background: var(--creme); }
 .r-table :is(th, td) { padding: 18px 20px; text-align: left; vertical-align: top; } .r-table thead > tr > * { background: var(--vert); color: var(--creme); font-weight: 600; }
 .r-table tbody th { font-weight: 600; color: var(--vert); } .r-table tbody tr + tr > * { border-top: 1px solid #cfc8b9; }
 .r-cout p { display: flex; justify-content: space-between; gap: 16px; } .r-cout > div { height: 22px; margin-top: 8px; border-radius: 6px; background: var(--sable-fonce); } .r-cout i { display: block; height: 100%; border-radius: 6px; }

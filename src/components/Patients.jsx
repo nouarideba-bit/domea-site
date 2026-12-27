@@ -1,11 +1,19 @@
 import { ROUTES } from '../config.js'
-import { Ancre, Contact, Heros, Photo, Section } from './Commun.jsx'
+import { Ancre, Bloc, Contact, Heros, Photo, Section } from './Commun.jsx'
 
 const etapes = [
   ['La veille', 'Vous arrivez serein', 'Vous dormez sur place et rejoignez le bloc à pied le matin.'],
   ['Le jour J', 'L’opération à l’hôpital', 'L’intervention et la première surveillance ont lieu dans le service. Le chirurgien décide de votre transfert quand vous êtes stable.'],
   ['De J+1 à J+10', 'La convalescence', 'Vous séjournez au calme dans l’espace patients. L’HAD vous apporte les soins prescrits.'],
   ['Le retour', 'Vous rentrez préparé', 'L’HAD et l’équipe soignante organisent votre retour. DOMEA s’occupe du transport et des bagages.'],
+]
+const parcoursHad = [
+  ['La veille', 'Vous accueille avec votre proche, à deux pas du bloc', 'N’intervient pas encore : elle étudie votre dossier avec l’hôpital'],
+  ['La sortie du service', 'Prépare votre chambre et installe votre proche près de vous', 'Confirme votre admission et fait livrer les médicaments et le matériel de soins'],
+  ['Les soins', 'Laisse votre chambre au calme pour la visite des soignants', 'Vient vous soigner dans votre chambre, selon votre projet de soins et en lien avec votre médecin traitant'],
+  ['Les repas', 'Adapte votre assiette à La Table commune : texture, sel, portion', 'Donne les consignes alimentaires, si votre état en demande'],
+  ['La nuit', 'Répond à votre appel 24 h sur 24. En cas d’urgence, appelle le 15, puis l’HAD', 'Tient une permanence et conseille ou se déplace si besoin'],
+  ['Le retour chez vous', 'Met à disposition le Studio Retour, organise le transport et les bagages', 'Vous fait répéter les gestes utiles, décide de la fin des soins et prépare la suite'],
 ]
 const journee = [
   ['8 h 30', 'Petit-déjeuner en chambre ou au restaurant'],
@@ -43,6 +51,24 @@ export default function Patients() {
 
       <Section fond="r-sable" id="etapes" titre="De la veille de l’opération au retour chez vous">
         <ol className="r-parcours">{etapes.map(([q, t, p]) => <li key={q}><span>{q}</span><div><h3>{t}</h3><p>{p}</p></div></li>)}</ol>
+      </Section>
+
+      <Section fond="r-sauge" id="had">
+        <div className="r-pile r-serre">
+          <h2>L’HAD vient à vous, chez DOMEA</h2>
+          <p className="r-chapo">L’hospitalisation à domicile (HAD) est un établissement de santé qui se déplace. D’habitude, elle soigne les patients chez eux. Avec DOMEA, elle vous soignera dans votre chambre, au pied de l’hôpital.</p>
+          <p>Vous habitez loin, vous vivez seul ou votre logement n’est pas adapté ? DOMEA remplace ce logement le temps de votre convalescence. L’HAD y apporte des soins médicaux et infirmiers coordonnés, plus complexes et plus fréquents que des soins à domicile habituels.</p>
+        </div>
+        <table className="r-table r-empile">
+          <thead><tr><th scope="col">Votre séjour</th><th scope="col">DOMEA vous héberge</th><th scope="col">L’HAD vous soigne</th></tr></thead>
+          <tbody>{parcoursHad.map(([q, d, h]) => <tr key={q}><th scope="row">{q}</th><td data-l="DOMEA">{d}</td><td data-l="L’HAD">{h}</td></tr>)}</tbody>
+        </table>
+        <div className="r-trois">
+          <Bloc titre="L’hôpital reste tout près"><p>L’équipe qui vous a opéré est à deux pas, si l’HAD ou les secours demandent votre retour.</p></Bloc>
+          <Bloc titre="Moins de route, plus de soins"><p>Plusieurs patients au même endroit, c’est moins de trajets pour l’HAD et du temps gagné pour les soins.</p></Bloc>
+          <Bloc titre="Vos proches avec vous"><p>Ils apprennent les bons gestes avec l’HAD. Dans la Chambre Duo, la personne que vous aidez garde ses propres intervenants.</p></Bloc>
+        </div>
+        <p className="r-note">DOMEA ne réalise aucun soin et n’a pas accès à votre dossier médical. Vous gardez le libre choix de vos soignants. Fonctionnement prévu pour l’ouverture : la loi permet à l’HAD d’intervenir sur le lieu de résidence du patient (article L. 6111-1 du code de la santé publique). Son application à DOMEA doit encore être validée avec l’Agence régionale de santé, puis fixée par convention avec l’HAD.</p>
       </Section>
 
       <Section id="tarifs" titre="Des tarifs clairs">

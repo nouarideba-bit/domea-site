@@ -9,10 +9,11 @@ const PHOTOS = {
   chambre: 'Chambre lumineuse avec un lit médicalisé, un fauteuil et une grande baie vitrée',
   hall: 'Hall lumineux avec un comptoir d’accueil en bois',
   jardin: 'Allée de jardin bordée de lavande, avec un banc en bois',
-  restaurant: 'Un patient en fauteuil roulant partage le même déjeuner que sa femme et sa fille, devant une cuisine ouverte et un jardin',
+  restaurant: 'Un patient en fauteuil roulant déjeune avec sa femme et sa fille, devant une cuisine ouverte et un jardin',
   activites: 'Deux résidents et une jeune visiteuse jouent à un jeu de société au salon, devant une bibliothèque et un jardin',
   repetition: 'Une patiente s’exerce à monter trois marches avec une professionnelle de santé, dans un appartement aux équipements réglables',
-  tablette: 'Tablette posée sur la table de chevet, près de la lampe et des prises : douze gros boutons commandent les rideaux, les lumières, la télévision, la température, la porte, la musique et l’appel à la réception',
+  tablette: 'Une patiente, la tête sur l’oreiller, touche une tablette tenue par un bras articulé sur le côté de son lit : douze grands pictogrammes, dont l’appel à la réception',
+  lit: 'Lit en chêne clair aux coins arrondis, avec deux petites barrières lumineuses de chaque côté et un plateau-repas au-dessus',
   residence: 'Façade du bâtiment et salon de jardin au soleil',
 }
 
@@ -45,7 +46,7 @@ export function Section({ fond = '', id, titre, large, children, ...reste }) {
   )
 }
 
-export const Bloc = ({ titre, children }) => <div className="r-bloc"><h3>{titre}</h3>{children}</div>
+export const Bloc = ({ titre, picto, children }) => <div className="r-bloc">{picto && <img className="r-picto" src={`./pictos/${picto}.svg`} alt="" width="76" height="76" loading="lazy" />}<h3>{titre}</h3>{children}</div>
 export const Chiffre = ({ v, children }) => <div className="r-chiffre"><strong>{v}</strong><p>{children}</p></div>
 
 export function Heros({ surtitre, titre, texte, photo, legende = 'Image d’illustration', children }) {
@@ -155,9 +156,8 @@ export function Contact({ titre, texte, bouton = 'Être rappelé', profil = PROF
           <p><strong>E-mail</strong><br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
           {FONDATEURS.map((f) => (
             <p key={f.email}>
-              <strong>{f.nom}</strong>, {f.fonction.toLowerCase()}<br />
-              <a href={`mailto:${f.email}`}>{f.email}</a><br />
-              <a href={`tel:+33${f.tel.replace(/\s/g, '').slice(1)}`}>{f.tel}</a>
+              <strong>{f.fonction}</strong><br />
+              <a href={`mailto:${f.email}`}>{f.email}</a>
             </p>
           ))}
           <p className="r-urgence">Urgence médicale : appelez le <strong>15</strong> ou le <strong>112</strong>.</p>

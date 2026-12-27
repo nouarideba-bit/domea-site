@@ -12,22 +12,57 @@ export default function Vivre() {
           <div className="r-pile r-serre">
             <p className="r-sur">La vie sur place. Ouverture visée en 2028.</p>
             <h1>Entrez, visitez votre chambre.</h1>
-            <p className="r-chapo">27 m², sans marche, avec une salle d’eau adaptée. Toutes les chambres sont accessibles aux personnes à mobilité réduite (PMR).</p>
+            <p className="r-chapo">27 m², sans marche, avec une salle d’eau adaptée. Toutes les chambres sont accessibles aux personnes à mobilité réduite (PMR), domotisées et climatisées, en chaud comme en froid.</p>
           </div>
           <Visite />
         </div>
       </section>
 
-      <Section id="tablette" large="r-duo">
-        <figure><Photo nom="tablette" hauteur={480} /><figcaption>{LEGENDE}</figcaption></figure>
+      <Section id="domotique" fond="r-colle">
         <div className="r-pile r-serre">
-          <p className="r-sur">La tablette de chevet</p>
-          <h2>Toute la chambre se commande depuis le lit</h2>
-          <p>Après une opération, se lever pour tirer un rideau est déjà un effort. Une seule tablette, à gros boutons, réunit toutes les fonctions.</p>
-          <p><strong>La chambre :</strong> rideaux, lumières, télévision, musique, température, salle d’eau, porte d’entrée, mode nuit.</p>
-          <p><strong>Le séjour :</strong> repas, activités, appel vidéo avec un proche, réception 24 h sur 24.</p>
-          <p>Les prises sont juste au-dessus de la table de chevet, à portée de main.</p>
+          <p className="r-sur">La chambre connectée</p>
+          <h2>Toutes les chambres sont domotisées et climatisées</h2>
+          <p>Tout se commande sans se lever, et une alerte part vite en cas de besoin.</p>
         </div>
+        <figure>
+          <picture>
+            <source media="(max-width: 760px)" srcSet="./photos/opt/chambre-connectee-mobile.webp" />
+            <img className="r-schema" src="./photos/opt/chambre-connectee.webp" width="1920" height="1080" loading="lazy" alt="Chambre DOMEA avec dix pictogrammes reliés entre eux : volets et rideaux, lumière, appel et alertes, chaud ou froid, télévision, porte coulissante, salle d’eau, plateau-repas, lit et barrières, le tout commandé par la tablette" />
+          </picture>
+          <figcaption>{LEGENDE}</figcaption>
+        </figure>
+        <div className="r-trois">
+          <Bloc picto="climat" titre="Chaud ou froid, à votre goût"><p>Climatisation réversible et thermostat connecté. Volets et fenêtres motorisés, pour aérer et doser la lumière sans effort.</p></Bloc>
+          <Bloc picto="lumiere" titre="La lumière, jour et nuit"><p>Intensité et couleur réglables depuis le lit. La nuit, un chemin lumineux au sol s’allume pour éviter les chutes.</p></Bloc>
+          <Bloc picto="lit" titre="Un lit qui s’adapte"><p>Hauteur et inclinaison réglables, matelas ajustable, table à la bonne hauteur. La porte d’entrée s’ouvre d’un geste.</p></Bloc>
+          <Bloc picto="eau" titre="Une salle d’eau sûre"><p>Une eau à température contrôlée, pour ne pas se brûler, et un robinet qui s’ouvre sans le toucher.</p></Bloc>
+          <Bloc picto="appel" titre="Une alerte qui part vite"><p>Appel à portée de main, capteurs de présence et de chute, détection d’incendie et de gaz. La réception répond 24&nbsp;h sur&nbsp;24.</p></Bloc>
+          <Bloc picto="tablette" titre="Des commandes pour chacun"><p>Tablette à gros pictogrammes, application mobile ou voix. Infrarouge ou commande par le regard, selon vos capacités motrices.</p></Bloc>
+        </div>
+        <p className="r-note">Équipements prévus pour l’ouverture. Les capteurs de présence et de chute, et les nouvelles transmises à un proche, ne sont activés qu’avec votre accord. La domotique ne remplace ni la présence de l’équipe, ni les soins de l’HAD.</p>
+      </Section>
+
+      <Section id="tablette" large="r-duo">
+        <figure><Photo nom="tablette" hauteur={480} /><figcaption>{LEGENDE} Personne fictive.</figcaption></figure>
+        <div className="r-pile r-serre">
+          <p className="r-sur">La tablette</p>
+          <h2>Toute la chambre se commande depuis le lit</h2>
+          <p>Après une opération, se lever pour tirer un rideau est déjà un effort. Sur son bras articulé, la tablette vient sur le côté du lit, à portée de main.</p>
+          <p><strong>La chambre :</strong> volets, lumière, chaud ou froid, télévision, porte, lit, salle d’eau, mode nuit.</p>
+          <p><strong>Le séjour :</strong> repas, appel vidéo avec vos proches, images pour se faire comprendre sans parler, réception 24&nbsp;h sur&nbsp;24.</p>
+          <p>Un bouton d’appel se porte aussi au poignet. Les prises sont en haut de la tête de lit, à côté de l’oreiller.</p>
+        </div>
+      </Section>
+
+      <Section id="lit" fond="r-sauge" large="r-duo">
+        <div className="r-pile r-serre">
+          <p className="r-sur">Le lit</p>
+          <h2>Un lit adapté, sans l’air d’un lit d’hôpital</h2>
+          <p>Le dossier et la hauteur se règlent d’un geste. Un plateau vient au-dessus du lit pour manger, lire ou écrire.</p>
+          <p>Après une opération, l’équilibre manque souvent. De chaque côté, de petites barrières coulissantes se relèvent, puis disparaissent dans le cadre du lit. Une veilleuse intégrée guide vos gestes la nuit.</p>
+          <p className="r-note">Modèle d’intention, à valider avec le fabricant et l’HAD. Les barrières s’utilisent selon l’avis des soignants et avec votre accord.</p>
+        </div>
+        <figure><Photo nom="lit" hauteur={480} /><figcaption>{LEGENDE}</figcaption></figure>
       </Section>
 
       <Section id="visite-duo" fond="r-sable">
@@ -46,9 +81,9 @@ export default function Vivre() {
         <figure><Photo nom="restaurant" hauteur={480} /><figcaption>{LEGENDE}</figcaption></figure>
         <div className="r-pile r-serre">
           <p className="r-sur">Le restaurant</p>
-          <h2>La Table commune : le même plat pour tous</h2>
-          <p>Après une opération, on mange souvent seul, pendant que ses proches déjeunent ailleurs. Chez DOMEA, tout le monde partage le même repas, à la même table.</p>
-          <p>La cuisine décline chaque plat pour le patient, selon les consignes de l’équipe soignante : texture, sel, portion.</p>
+          <h2>La Table commune : des plats adaptés aux besoins de chacun</h2>
+          <p>Après une opération, on mange souvent seul, pendant que ses proches déjeunent ailleurs. Chez DOMEA, patients et proches se retrouvent à la même table, chacun avec un plat adapté à ses besoins.</p>
+          <p>Pour le patient, la cuisine adapte la texture, le sel et la portion, selon les consignes de l’équipe soignante.</p>
         </div>
       </Section>
 
