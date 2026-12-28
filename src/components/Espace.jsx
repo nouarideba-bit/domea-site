@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { doux } from './Motion.jsx'
 import * as I from './Icones.jsx'
 import {
-  creerCompte, dechiffrer, dechiffrerJson, genererMotDePasse, motDePasseValide, normaliserIdentifiant, ouvrirCoffre,
+  aleatoire, chiffrer, chiffrerJson, creerCompte, dechiffrer, dechiffrerJson, genererMotDePasse, motDePasseValide, normaliserIdentifiant, ouvrirCoffre,
 } from '../espace/coffre.js'
 
 // Espace confidentiel : les documents sont publiés chiffrés dans public/espace/ et déchiffrés
@@ -120,7 +120,10 @@ function Documents({ session, quitter }) {
   const { catalogue, cleMaitre } = session
   const [enCours, setEnCours] = useState(null)
   const [erreur, setErreur] = useState('')
-  const [reglages, setReglages] = useState(false)
+  const [panneau, setPanneau] = useState(null) // null | ajout | reglages
+  const basculer = (p) => setPanneau((actuel) => (actuel === p ? null : p))
+  // Catalogue préparé mais pas encore publié : un second ajout dans la même visite s'appuie dessus.
+  const [aPublier, setAPublier] = useState(catalogue)
 
   async function ouvrirDocument(doc, telecharger) {
     // L'onglet est ouvert tout de suite (sinon le navigateur le bloque), puis rempli une fois le fichier déchiffré.
@@ -157,7 +160,10 @@ function Documents({ session, quitter }) {
           <span className="espace-maj">Documents à jour au {dateMaj}</span>
         </div>
         <div className="espace-actions">
-          <button className="bouton bouton-contour bouton-petit" onClick={() => setReglages((r) => !r)} aria-expanded={reglages}>
+          <button className="bouton bouton-contour bouton-petit" onClick={() => basculer('ajout')} aria-expanded={panneau === 'ajout'}>
+            Ajouter un document
+          </button>
+          <button className="bouton bouton-contour bouton-petit" onClick={() => basculer('reglages')} aria-expanded={panneau === 'reglages'}>
             Changer le mot de passe
           </button>
           <button className="bouton bouton-plein bouton-petit" onClick={quitter}>Se déconnecter</button>
@@ -165,7 +171,8 @@ function Documents({ session, quitter }) {
       </div>
 
       <AnimatePresence>
-        {reglages && <ChangerMotDePasse session={session} fermer={() => setReglages(false)} />}
+        {panneau === 'ajout' && <AjouterDocument key="ajout" cleMaitre={cleMaitre} catalogue={aPublier} memoriser={setAPublier} fermer={() => setPanneau(null)} />}
+        {panneau === 'reglages' && <ChangerMotDePasse key="reglages" session={session} fermer={() => setPanneau(null)} />}
       </AnimatePresence>
 
       {erreur && <p className="espace-message" role="alert">{erreur}</p>}
@@ -202,6 +209,129 @@ function Documents({ session, quitter }) {
         Ces documents sont strictement confidentiels. Ils vous sont communiqués à titre personnel, dans le cadre de l'étude du projet DOMEA,
         et ne peuvent être transmis à des tiers sans l'accord écrit de DOMEA SAS.
       </p>
+    </motion.div>
+  )
+}
+
+const TYPES = {
+  pdf: 'application/pdf',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+}
+const TAILLE_MAX = 20e6 // le dépôt de fichiers de GitHub refuse au-delà de 25 Mo
+const NOUVELLE = '__nouvelle__'
+const tailleLisible = (o) => (o < 1e6 ? `${Math.max(1, Math.round(o / 1e3))} Ko` : `${(o / 1e6).toFixed(1).replace('.', ',')} Mo`)
+
+function enregistrer({ nom, contenu }) {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([contenu], { type: 'application/octet-stream' }))
+  a.download = nom
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000)
+}
+
+// Chiffre un document dans le navigateur et prépare les deux fichiers à déposer sur GitHub :
+// le document chiffré (nom aléatoire) et le catalogue mis à jour.
+function AjouterDocument({ cleMaitre, catalogue, memoriser, fermer }) {
+  const [rubrique, setRubrique] = useState(catalogue.rubriques[0]?.titre ?? NOUVELLE)
+  const [erreur, setErreur] = useState('')
+  const [calcul, setCalcul] = useState(false)
+  const [fichiers, setFichiers] = useState(null)
+
+  async function valider(e) {
+    e.preventDefault()
+    setErreur('')
+    const f = new FormData(e.currentTarget)
+    const fichier = f.get('fichier')
+    const type = TYPES[fichier.name.split('.').pop().toLowerCase()]
+    const titre = f.get('titre').trim()
+    const nomRubrique = rubrique === NOUVELLE ? f.get('nouvelle').trim() : rubrique
+    if (!type) return setErreur('Choisissez un fichier PDF, Word, Excel ou PowerPoint.')
+    if (fichier.size > TAILLE_MAX) return setErreur('Ce fichier dépasse 20 Mo. Merci de le réduire.')
+    if (!titre || !nomRubrique) return setErreur('Indiquez un titre et une rubrique.')
+    setCalcul(true)
+    try {
+      const nom = `${Array.from(aleatoire(10), (o) => o.toString(16).padStart(2, '0')).join('')}.bin`
+      const contenu = await chiffrer(cleMaitre, new Uint8Array(await fichier.arrayBuffer()))
+      const doc = { titre, description: f.get('description').trim(), nom: fichier.name, type, taille: tailleLisible(fichier.size), fichier: nom }
+      const existe = catalogue.rubriques.some((r) => r.titre === nomRubrique)
+      const nouveau = {
+        ...catalogue,
+        maj: new Date().toISOString().slice(0, 10),
+        rubriques: existe
+          ? catalogue.rubriques.map((r) => (r.titre === nomRubrique ? { ...r, documents: [...r.documents, doc] } : r))
+          : [...catalogue.rubriques, { titre: nomRubrique, documents: [doc] }],
+      }
+      const prets = [{ nom, contenu }, { nom: 'catalogue.bin', contenu: await chiffrerJson(cleMaitre, nouveau) }]
+      memoriser(nouveau)
+      setFichiers(prets)
+    } catch {
+      setErreur("Le document n'a pas pu être préparé. Merci de réessayer.")
+    } finally {
+      setCalcul(false)
+    }
+  }
+
+  return (
+    <motion.div className="espace-reglages" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}
+      exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.4, ease: doux }}>
+      <div className="espace-reglages-inner">
+        {!fichiers ? (
+          <form onSubmit={valider} className="espace-formulaire">
+            <h3>Ajouter un document</h3>
+            <p className="espace-aide">Le document est chiffré ici, dans votre navigateur. Il n'est jamais envoyé en clair.</p>
+            <div className="champ">
+              <label htmlFor="ajout-fichier">Fichier (PDF, Word, Excel ou PowerPoint, 20 Mo au plus)</label>
+              <input id="ajout-fichier" name="fichier" type="file" accept=".pdf,.docx,.xlsx,.pptx" required />
+            </div>
+            <div className="champ">
+              <label htmlFor="ajout-titre">Titre</label>
+              <input id="ajout-titre" name="titre" required />
+            </div>
+            <div className="champ">
+              <label htmlFor="ajout-description">Description (facultatif)</label>
+              <input id="ajout-description" name="description" />
+            </div>
+            <div className="champ">
+              <label htmlFor="ajout-rubrique">Rubrique</label>
+              <select id="ajout-rubrique" value={rubrique} onChange={(e) => setRubrique(e.target.value)}>
+                {catalogue.rubriques.map((r) => <option key={r.titre} value={r.titre}>{r.titre}</option>)}
+                <option value={NOUVELLE}>Nouvelle rubrique…</option>
+              </select>
+            </div>
+            {rubrique === NOUVELLE && (
+              <div className="champ">
+                <label htmlFor="ajout-nouvelle">Nom de la nouvelle rubrique</label>
+                <input id="ajout-nouvelle" name="nouvelle" required />
+              </div>
+            )}
+            {erreur && <p className="espace-message" role="alert">{erreur}</p>}
+            <div className="espace-ligne">
+              <button className="bouton bouton-plein bouton-petit" disabled={calcul}>{calcul ? 'Chiffrement…' : 'Chiffrer le document'}</button>
+              <button type="button" className="bouton bouton-contour bouton-petit" onClick={fermer}>Annuler</button>
+            </div>
+          </form>
+        ) : (
+          <div role="status">
+            <h3>Dernière étape : publier les deux fichiers</h3>
+            <ol className="espace-etapes">
+              <li>Téléchargez les deux fichiers chiffrés :
+                <div className="espace-actions" style={{ marginTop: 10 }}>
+                  <button type="button" className="bouton bouton-plein bouton-petit" onClick={() => enregistrer(fichiers[0])}>1. Le document</button>
+                  <button type="button" className="bouton bouton-plein bouton-petit" onClick={() => enregistrer(fichiers[1])}>2. Le catalogue</button>
+                </div>
+              </li>
+              <li>Vérifiez que le second s'appelle exactement <strong>catalogue.bin</strong>. S'il s'appelle « catalogue (1).bin », renommez-le.</li>
+              <li>Ouvrez la <a href={DEPOT_TELEVERSER} target="_blank" rel="noreferrer">page de dépôt GitHub du dossier espace</a> (connecté au compte du site).</li>
+              <li>Glissez-y les deux fichiers ensemble (<strong>{fichiers[0].nom}</strong> et <strong>catalogue.bin</strong>), puis cliquez sur « Commit changes ».</li>
+              <li>Après environ deux minutes, reconnectez-vous : le document apparaît dans la liste.</li>
+            </ol>
+            <p className="espace-aide">Ne déposez pas le document d'origine sur GitHub : il y serait lisible par tous.</p>
+            <button type="button" className="bouton bouton-contour bouton-petit" onClick={fermer}>Fermer</button>
+          </div>
+        )}
+      </div>
     </motion.div>
   )
 }
