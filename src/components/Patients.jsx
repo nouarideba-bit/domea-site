@@ -4,7 +4,7 @@ import { Ancre, Bloc, Contact, Heros, Photo, Section } from './Commun.jsx'
 const etapes = [
   ['La veille', 'Vous arrivez serein', 'Vous dormez sur place et rejoignez le bloc à pied le matin.'],
   ['Le jour J', 'L’opération à l’hôpital', 'L’intervention et la première surveillance ont lieu dans le service. Le chirurgien décide de votre transfert quand vous êtes stable.'],
-  ['De J+1 à J+10', 'La convalescence', 'Vous séjournez au calme dans l’espace patients. L’HAD vous apporte les soins prescrits.'],
+  ['Les jours suivants', 'La convalescence', 'Vous séjournez au calme dans l’espace patients. L’HAD vous apporte les soins prescrits.'],
   ['Le retour', 'Vous rentrez préparé', 'L’HAD et l’équipe soignante organisent votre retour. DOMEA s’occupe du transport et des bagages.'],
 ]
 const parcoursHad = [
