@@ -28,7 +28,7 @@ const questions = [
 export default function Accueil() {
   return (
     <>
-      <Heros surtitre="Paris et Île-de-France. Ouverture visée en 2028." titre="Votre convalescence à l’hôtel, près de l’hôpital."
+      <Heros surtitre="Paris et Île-de-France. Ouverture visée en 2028." titre="Votre convalescence, près de l’hôpital."
         texte="Après une opération, vous récupérerez dans une chambre calme. Un proche pourra rester avec vous. Les soins seront assurés par une hospitalisation à domicile (HAD) partenaire." photo="proches">
         <Ancre vers="contact" className="r-bouton">Être rappelé</Ancre>
         <a href={ROUTES.etablissements} className="r-bouton r-contour">Je suis un professionnel de santé</a>

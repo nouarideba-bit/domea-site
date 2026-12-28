@@ -11,7 +11,7 @@ const suite = [
 export default function Projet() {
   return (
     <>
-      <Heros surtitre="Le projet" titre="Un premier hôtel de convalescence, visé pour 2028."
+      <Heros surtitre="Le projet" titre="Un premier hébergement de convalescence, visé pour 2028."
         texte="Un site pilote à Paris ou en Île-de-France, au pied d’un hôpital. Puis un modèle à reproduire près d’autres hôpitaux."
         photo="residence" legende="Image d’illustration. Le bâtiment reste à choisir.">
         <Ancre vers="contact" className="r-bouton">Rejoindre le projet</Ancre>
