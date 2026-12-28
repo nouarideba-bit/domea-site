@@ -8,7 +8,7 @@ const EMAIL = 'contact@domea-services.com'
 const profils = ['Hôtelier', 'Investisseur ou foncière', 'Acteur de santé', 'Entrepreneur']
 
 const apports = [
-  [I.Bouclier, 'Un cadre juridique balisé', "Le modèle d'hébergement temporaire non médicalisé, les conventions types avec l'hôpital et les partenaires de soins (HAD, infirmiers libéraux)."],
+  [I.Bouclier, 'Un cadre contractuel', "Le modèle d'hébergement de convalescence et des conventions types avec l'hôpital et les partenaires de soins (HAD, infirmiers libéraux). Le cadre juridique reste à confirmer avec l'Agence régionale de santé."],
   [I.Lien, "La relation avec l'hôpital", "Une méthode pour mesurer le besoin avec les services de chirurgie, écrire les critères d'admission et organiser le retour en service."],
   [I.Lit, 'Un concept prêt à construire', "Cahier des charges des chambres et des espaces communs, identité DOMEA, parcours patient et accompagnant."],
   [I.Coeur, "La qualité du partenariat de soins", "Convention type avec l'HAD, protocole d'alerte, formation des équipes d'accueil, sans aucun soin réalisé par l'hôtel."],

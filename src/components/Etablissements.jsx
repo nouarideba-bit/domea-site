@@ -42,7 +42,7 @@ export default function Etablissements() {
             <tr><th scope="row">Alerte</th><td data-l="Votre établissement">Lien direct avec l’équipe qui a opéré</td><td data-l="HAD partenaire">Permanence jour et nuit</td><td data-l="DOMEA">Appelle le 15, puis l’HAD</td></tr>
           </tbody>
         </table>
-        <p className="r-note">DOMEA ne détient aucune donnée de santé. La charge administrative comprend les déclarations, la coordination et la facturation de l’hébergement temporaire.</p>
+        <p className="r-note">DOMEA ne détient aucune donnée de santé. La charge administrative comprend les déclarations, la coordination et la facturation de l’hébergement.</p>
         <a className="r-lien" href={`${ROUTES.patients}#had`}>Voir le fonctionnement avec l’HAD, étape par étape</a>
       </Section>
 
