@@ -20,7 +20,7 @@ export const PAGES = {
   'devenir-franchise': {
     titre: 'Devenir franchisé',
     surtitre: 'Réseau DOMEA',
-    chapo: "Ouvrez un hôtel de convalescence DOMEA au pied de l'hôpital de votre territoire, avec un concept, une méthode et un cadre déjà construits.",
+    chapo: "Ouvrez un hébergement de convalescence DOMEA au pied de l'hôpital de votre territoire, avec un concept, une méthode et un cadre déjà construits.",
     Contenu: Franchise,
     large: true,
   },
@@ -331,7 +331,7 @@ function Tarifs() {
       <h2>Contrats</h2>
       <ul>
         <li><strong>Séjours</strong> : des conditions générales de vente seront publiées avant l'ouverture des réservations, avec le détail des prix, des modalités d'annulation et du droit de rétractation applicable.</li>
-        <li><strong>Établissements de santé</strong> : chaque partenariat fera l'objet d'une convention précisant les critères d'admission, le partage des rôles entre l'hôtel et les soignants, et la conduite à tenir en cas d'urgence.</li>
+        <li><strong>Établissements de santé</strong> : chaque partenariat fera l'objet d'une convention précisant les critères d'admission, le partage des rôles entre DOMEA et les soignants, et la conduite à tenir en cas d'urgence.</li>
         <li><strong>Franchise</strong> : voir la page <a href="#devenir-franchise">Devenir franchisé</a>.</li>
       </ul>
     </>

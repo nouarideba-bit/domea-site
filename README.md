@@ -1,6 +1,6 @@
 # Site DOMEA
 
-Site vitrine de DOMEA, hôtel de convalescence au pied d'un hôpital partenaire (séjours Avant, Après, Avec).
+Site vitrine de DOMEA, hébergement de convalescence au pied d'un hôpital partenaire (séjours Avant, Après, Avec).
 
 - React 19 + Vite, animations [Framer Motion](https://motion.dev)
 - Sept pages (`index.html`, `patients.html`, `vivre.html`, `reservation.html`, `repetition.html`, `etablissements.html`, `projet.html`), sans serveur : le build est un dossier statique (`dist/`)

@@ -137,7 +137,7 @@ export default function Reservation() {
                     </fieldset>
                     {s.proche && (
                       <fieldset><legend>Où dort-il ?</legend>
-                        <Choix nom="couchage" valeur="Chambre accompagnant" actuel={s.couchage} choisir={maj('couchage')} titre="Dans une chambre accompagnant" texte="Une chambre à lui, dans l’hôtel" />
+                        <Choix nom="couchage" valeur="Chambre accompagnant" actuel={s.couchage} choisir={maj('couchage')} titre="Dans une chambre accompagnant" texte="Une chambre à lui, chez DOMEA" />
                         <Choix nom="couchage" valeur="Lit d’appoint" actuel={s.couchage} choisir={maj('couchage')} titre="Dans ma chambre, sur un lit d’appoint" />
                       </fieldset>
                     )}
