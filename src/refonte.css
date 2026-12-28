@@ -217,3 +217,7 @@ html { scroll-padding-top: 96px; }
 .r-infos .r-horaires dt { flex-basis: 128px; }
 .r-tarifs { width: 100%; margin: 0; } .r-tarifs div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid #cfc8b9; } .r-tarifs dd { margin: 0; white-space: nowrap; font: 500 1.6rem var(--serif); color: var(--vert); }
 @media (max-width: 820px) { .r-infos #tarifs { order: -1; } }
+
+/* Vidéo d'ambiance de l'accueil */
+.r-ambiance { position: relative; } .r-ambiance video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; background: var(--sable-fonce); }
+.r-ambiance button { position: absolute; right: 14px; bottom: 14px; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: var(--creme); color: var(--vert); font: 600 0.9375rem var(--sans); cursor: pointer; }

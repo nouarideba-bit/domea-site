@@ -279,7 +279,7 @@ function Accessibilite() {
       <ul>
         <li>contrastes de couleurs travaillés et textes de taille confortable ;</li>
         <li>navigation possible au clavier, titres et zones de la page balisés ;</li>
-        <li>textes alternatifs sur les photos porteuses d'information, et description écrite du film ;</li>
+        <li>textes alternatifs sur les photos porteuses d'information, et description écrite des films ;</li>
         <li>champs obligatoires signalés dans les formulaires ;</li>
         <li>tableaux titrés, et liens qui préviennent quand ils ouvrent un nouvel onglet ;</li>
         <li>animations réduites automatiquement si votre appareil le demande (« réduire les animations ») ;</li>

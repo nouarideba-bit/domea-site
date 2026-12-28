@@ -1,4 +1,4 @@
-import { Ancre, Bloc, Contact, Heros, Section } from './Commun.jsx'
+import { Ancre, Bloc, Contact, Heros, Section, VideoAmbiance } from './Commun.jsx'
 import { ROUTES } from '../config.js'
 
 const situations = [
@@ -29,7 +29,9 @@ export default function Accueil() {
   return (
     <>
       <Heros surtitre="Paris et Île-de-France. Ouverture visée en 2028." titre="Votre convalescence, près de l’hôpital."
-        texte="Après une opération, vous récupérerez dans une chambre calme. Un proche pourra rester avec vous. Les soins seront assurés par une hospitalisation à domicile (HAD) partenaire." photo="proches">
+        texte="Après une opération, vous récupérerez dans une chambre calme. Un proche pourra rester avec vous. Les soins seront assurés par une hospitalisation à domicile (HAD) partenaire." legende="Images d’illustration. Les soins seront assurés par l’HAD partenaire."
+        media={<VideoAmbiance large="./videos/accueil.mp4" mobile="./videos/accueil-mobile.mp4" affiche="./photos/opt/accueil-affiche.webp"
+          description="Vidéo sans son : un couple sur un banc de jardin, une soignante qui aide une dame à se lever, une soignante auprès d’un patient, un couple au jardin" />}>
         <Ancre vers="contact" className="r-bouton">Être rappelé</Ancre>
         <a href={ROUTES.etablissements} className="r-bouton r-contour">Je suis un professionnel de santé</a>
       </Heros>
