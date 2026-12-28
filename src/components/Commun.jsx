@@ -19,7 +19,7 @@ const PHOTOS = {
 }
 
 export function Photo({ nom, hauteur, tot }) {
-  return <img className="r-photo" src={`./photos/opt/${nom}.webp`} alt={PHOTOS[nom]} style={{ height: hauteur }}
+  return <img className="r-photo" src={`./photos/opt/${nom}.webp${nom === 'hall' ? '?v=2' : ''}`} alt={PHOTOS[nom]} style={{ height: hauteur }}
     loading={tot ? 'eager' : 'lazy'} fetchPriority={tot ? 'high' : undefined} />
 }
 
