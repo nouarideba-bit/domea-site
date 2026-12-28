@@ -90,7 +90,7 @@ const MENU = [['patients', 'Patients et proches'], ['vivre', 'La vie sur place']
 export function Entete({ page }) {
   const [ouvert, setOuvert] = useState(false)
   const fermer = () => setOuvert(false)
-  const action = page === 'etablissements' ? 'Réserver un échange' : 'Être rappelé'
+  const action = page === 'etablissements' ? 'Échanger' : 'Être rappelé'
   useEffect(() => {
     const touche = (e) => e.key === 'Escape' && fermer()
     window.addEventListener('keydown', touche)
