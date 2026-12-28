@@ -82,7 +82,7 @@ export default function Patients() {
             <tr><th scope="row">Un proche avec vous</th><td><b>110 € TTC</b> la nuit</td><td>Chambre accompagnant ou lit d’appoint, accès au restaurant, au salon et au jardin</td></tr>
           </tbody>
         </table>
-        <p className="r-note">L’hébergement est réglé par le patient, avec le concours éventuel de sa mutuelle. Les soins sont facturés séparément par l’HAD et pris en charge par l’Assurance Maladie. Tarifs indicatifs, avant ouverture.</p>
+        <p className="r-note">L’hébergement est réglé par le patient, avec le concours éventuel de sa mutuelle. Les soins sont facturés séparément par l’HAD et pris en charge par l’Assurance Maladie selon vos droits. Tarifs indicatifs, avant ouverture.</p>
         <a className="r-lien" href={ROUTES.reservation}>Voir comment se passera la réservation</a>
       </Section>
 

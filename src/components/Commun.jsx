@@ -208,6 +208,10 @@ export function Pied() {
           professionnels qu’elle coordonne ; DOMEA n’est pas un établissement de santé et ne réalise aucun soin. Les tarifs et chiffres présentés
           sont indicatifs et issus du prévisionnel du projet. Les photos sont des visuels d’intention.
         </p>
+        <p>
+          <strong>Urgence médicale : appelez le 15 ou le 112.</strong> Ce site ne remplace pas l’avis de votre médecin.
+        </p>
+        <p>DOMEA, 51 rue de Ponthieu, 75008 Paris (adresse administrative, pas de lieu d’accueil). <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
         <p>© Domea {new Date().getFullYear()}</p>
       </div>
     </footer>

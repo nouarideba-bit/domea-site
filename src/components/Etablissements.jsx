@@ -49,7 +49,7 @@ export default function Etablissements() {
       <Section large="r-duo">
         <div className="r-pile r-serre">
           <h2>Le coût d’une journée, comparé</h2>
-          <p>Une nuit DOMEA et la prise en charge par l’HAD coûtent ensemble environ trois fois moins qu’une journée en chirurgie.</p>
+          <p>Ces montants donnent un ordre de grandeur. Le coût des soins de l’HAD s’ajoute à celui de la nuit chez DOMEA.</p>
           <p className="r-note">Coûts hospitaliers : moyennes publiées, d’après l’Assurance Maladie. Prix DOMEA indicatif, en TTC.</p>
         </div>
         <div className="r-pile r-serre">
