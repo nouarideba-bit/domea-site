@@ -33,6 +33,7 @@ export default function Etablissements() {
       <Section fond="r-sable" id="roles" titre="Qui fait quoi">
         <p>DOMEA signe une convention avec votre établissement et avec l’HAD.</p>
         <table className="r-table r-empile">
+          <caption className="r-cache">Rôle de votre établissement, de l’HAD partenaire et de DOMEA à chaque étape</caption>
           <thead><tr><td></td><th scope="col">Votre établissement</th><th scope="col">HAD partenaire</th><th scope="col">DOMEA</th></tr></thead>
           <tbody>
             <tr><th scope="row">Admission</th><td data-l="Votre établissement">Le chirurgien décide du transfert quand le patient est stable</td><td data-l="HAD partenaire">Décide de l’admission selon ses critères</td><td data-l="DOMEA">Accueille le patient</td></tr>

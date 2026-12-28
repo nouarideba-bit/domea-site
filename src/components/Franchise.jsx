@@ -105,7 +105,7 @@ export default function Franchise() {
           {etapes.map(([t, d], i) => (
             <Item key={t} className="etape-projet">
               <b>{i + 1}</b>
-              <div><h4>{t}</h4><p>{d}</p></div>
+              <div><h3>{t}</h3><p>{d}</p></div>
             </Item>
           ))}
         </Cascade>
@@ -138,12 +138,12 @@ export default function Franchise() {
               </div>
             </div>
             <div className="champs-duo">
-              <div className="champ"><label htmlFor="f-nom">Nom</label><input id="f-nom" name="nom" required autoComplete="name" /></div>
-              <div className="champ"><label htmlFor="f-email">E-mail</label><input id="f-email" name="email" type="email" required autoComplete="email" /></div>
+              <div className="champ"><label htmlFor="f-nom">Nom (obligatoire)</label><input id="f-nom" name="nom" required autoComplete="name" /></div>
+              <div className="champ"><label htmlFor="f-email">E-mail (obligatoire, exemple : nom@domaine.fr)</label><input id="f-email" name="email" type="email" required autoComplete="email" /></div>
             </div>
             <div className="champs-duo">
               <div className="champ"><label htmlFor="f-tel">Téléphone (facultatif)</label><input id="f-tel" name="telephone" type="tel" autoComplete="tel" /></div>
-              <div className="champ"><label htmlFor="f-ville">Ville ou hôpital visé</label><input id="f-ville" name="ville" required /></div>
+              <div className="champ"><label htmlFor="f-ville">Ville ou hôpital visé (obligatoire)</label><input id="f-ville" name="ville" required /></div>
             </div>
             <div className="champ">
               <label htmlFor="f-apport">Capacité d'investissement (facultatif)</label>
@@ -155,7 +155,7 @@ export default function Franchise() {
                 <option>Plus de 10 M€</option>
               </select>
             </div>
-            <div className="champ"><label htmlFor="f-message">Votre projet</label><textarea id="f-message" name="message" rows="5" required /></div>
+            <div className="champ"><label htmlFor="f-message">Votre projet (obligatoire)</label><textarea id="f-message" name="message" rows="5" required /></div>
             <motion.button type="submit" className="bouton bouton-terre" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               Envoyer ma candidature <I.Fleche />
             </motion.button>

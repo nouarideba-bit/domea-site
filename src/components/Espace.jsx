@@ -84,12 +84,12 @@ function Connexion({ ouvrir }) {
       <p className="espace-aide">Accès réservé aux partenaires et investisseurs de DOMEA. Les identifiants vous ont été remis personnellement.</p>
       <form onSubmit={valider} className="espace-formulaire">
         <div className="champ">
-          <label htmlFor="espace-id">Identifiant</label>
+          <label htmlFor="espace-id">Identifiant (obligatoire)</label>
           <input id="espace-id" autoComplete="username" autoCapitalize="none" spellCheck={false} required
             value={identifiant} onChange={(e) => setIdentifiant(e.target.value)} />
         </div>
         <div className="champ">
-          <label htmlFor="espace-mdp">Mot de passe</label>
+          <label htmlFor="espace-mdp">Mot de passe (obligatoire)</label>
           <input id="espace-mdp" type="password" autoComplete="current-password" required
             value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} />
         </div>
@@ -282,11 +282,11 @@ function AjouterDocument({ cleMaitre, catalogue, memoriser, fermer }) {
             <h3>Ajouter un document</h3>
             <p className="espace-aide">Le document est chiffré ici, dans votre navigateur. Il n'est jamais envoyé en clair.</p>
             <div className="champ">
-              <label htmlFor="ajout-fichier">Fichier (PDF, Word, Excel ou PowerPoint, 20 Mo au plus)</label>
+              <label htmlFor="ajout-fichier">Fichier (PDF, Word, Excel ou PowerPoint, 20 Mo au plus, obligatoire)</label>
               <input id="ajout-fichier" name="fichier" type="file" accept=".pdf,.docx,.xlsx,.pptx" required />
             </div>
             <div className="champ">
-              <label htmlFor="ajout-titre">Titre</label>
+              <label htmlFor="ajout-titre">Titre (obligatoire)</label>
               <input id="ajout-titre" name="titre" required />
             </div>
             <div className="champ">
@@ -302,7 +302,7 @@ function AjouterDocument({ cleMaitre, catalogue, memoriser, fermer }) {
             </div>
             {rubrique === NOUVELLE && (
               <div className="champ">
-                <label htmlFor="ajout-nouvelle">Nom de la nouvelle rubrique</label>
+                <label htmlFor="ajout-nouvelle">Nom de la nouvelle rubrique (obligatoire)</label>
                 <input id="ajout-nouvelle" name="nouvelle" required />
               </div>
             )}
@@ -323,7 +323,7 @@ function AjouterDocument({ cleMaitre, catalogue, memoriser, fermer }) {
                 </div>
               </li>
               <li>Vérifiez que le second s'appelle exactement <strong>catalogue.bin</strong>. S'il s'appelle « catalogue (1).bin », renommez-le.</li>
-              <li>Ouvrez la <a href={DEPOT_TELEVERSER} target="_blank" rel="noreferrer">page de dépôt GitHub du dossier espace</a> (connecté au compte du site).</li>
+              <li>Ouvrez la <a href={DEPOT_TELEVERSER} target="_blank" rel="noreferrer">page de dépôt GitHub du dossier espace (nouvel onglet)</a> (connecté au compte du site).</li>
               <li>Glissez-y les deux fichiers ensemble (<strong>{fichiers[0].nom}</strong> et <strong>catalogue.bin</strong>), puis cliquez sur « Commit changes ».</li>
               <li>Après environ deux minutes, reconnectez-vous : le document apparaît dans la liste.</li>
             </ol>
@@ -383,7 +383,7 @@ function ChangerMotDePasse({ session, fermer }) {
               Les documents ne changent pas.
             </p>
             <div className="champ">
-              <label htmlFor="nouvel-id">Identifiant</label>
+              <label htmlFor="nouvel-id">Identifiant (obligatoire)</label>
               <input id="nouvel-id" autoComplete="username" autoCapitalize="none" spellCheck={false}
                 value={identifiant} onChange={(e) => setIdentifiant(e.target.value)} />
             </div>
@@ -415,7 +415,7 @@ function ChangerMotDePasse({ session, fermer }) {
             <h3>Dernière étape : publier le fichier</h3>
             <ol className="espace-etapes">
               <li>Le fichier <strong>acces.json</strong> vient d'être téléchargé sur votre ordinateur.</li>
-              <li>Ouvrez la <a href={DEPOT_TELEVERSER} target="_blank" rel="noreferrer">page de dépôt GitHub du dossier espace</a> (connecté au compte du site).</li>
+              <li>Ouvrez la <a href={DEPOT_TELEVERSER} target="_blank" rel="noreferrer">page de dépôt GitHub du dossier espace (nouvel onglet)</a> (connecté au compte du site).</li>
               <li>Glissez-y le fichier <strong>acces.json</strong>, puis cliquez sur « Commit changes ».</li>
               <li>Après environ deux minutes, le nouveau mot de passe fonctionne et l'ancien est refusé.</li>
             </ol>
