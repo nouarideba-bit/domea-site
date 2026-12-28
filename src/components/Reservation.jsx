@@ -113,7 +113,7 @@ export default function Reservation() {
 
                 {etape === 0 && (
                   <>
-                    <label className="r-champ">Date de l’opération<input type="date" required value={s.operation} onChange={saisir('operation')} /></label>
+                    <label className="r-champ">Date de l’opération (obligatoire)<input type="date" required value={s.operation} onChange={saisir('operation')} /></label>
                     <fieldset><legend>La nuit d’avant</legend>
                       <Choix nom="veille" valeur actuel={s.veille} choisir={maj('veille')} titre="Je dors chez DOMEA la veille" texte="Sans trajet le matin de l’opération" />
                       <Choix nom="veille" valeur={false} actuel={s.veille} choisir={maj('veille')} titre="J’arrive directement à l’hôpital" />
@@ -149,10 +149,10 @@ export default function Reservation() {
 
                 {etape === 2 && (
                   <>
-                    <label className="r-champ">Votre nom<input required value={s.nom} onChange={saisir('nom')} autoComplete="off" /></label>
-                    <label className="r-champ">Téléphone<input required type="tel" value={s.telephone} onChange={saisir('telephone')} autoComplete="off" /></label>
-                    <label className="r-champ">E-mail<input required type="email" value={s.email} onChange={saisir('email')} autoComplete="off" /></label>
-                    {s.proche && <label className="r-champ">Nom de votre proche<input required value={s.nomProche} onChange={saisir('nomProche')} autoComplete="off" /></label>}
+                    <label className="r-champ">Votre nom (obligatoire)<input required value={s.nom} onChange={saisir('nom')} autoComplete="off" /></label>
+                    <label className="r-champ">Téléphone (obligatoire)<input required type="tel" value={s.telephone} onChange={saisir('telephone')} autoComplete="off" /></label>
+                    <label className="r-champ">E-mail (obligatoire, exemple : nom@domaine.fr)<input required type="email" value={s.email} onChange={saisir('email')} autoComplete="off" /></label>
+                    {s.proche && <label className="r-champ">Nom de votre proche (obligatoire)<input required value={s.nomProche} onChange={saisir('nomProche')} autoComplete="off" /></label>}
                     <p className="r-note">Toutes les chambres sont accessibles PMR : vous n’avez rien à demander. Vos besoins de santé se règlent avec l’HAD, jamais ici.</p>
                   </>
                 )}
@@ -199,6 +199,7 @@ export default function Reservation() {
                     ))}
                   </ol>
                   <table className="r-prix-table">
+                    <caption className="r-cache">Détail du prix indicatif de votre séjour</caption>
                     <tbody>{c.lignes.map(([n, d, t]) => <tr key={n}><th scope="row">{n}<small>{d}</small></th><td>{euros(t)}</td></tr>)}</tbody>
                     <tfoot><tr><th scope="row">Total indicatif TTC</th><td>{euros(c.total)}</td></tr></tfoot>
                   </table>

@@ -31,6 +31,18 @@ export default function Vivre() {
           </video>
           <figcaption>{LEGENDE} Équipements prévus pour l’ouverture.</figcaption>
         </figure>
+        <details>
+          <summary>Lire la description du film</summary>
+          <p>Le film dure 38 secondes, en musique et sans paroles. Il s’ouvre sur une tablette fixée à un bras articulé, près du lit, avec le titre « Toute la chambre, du bout du doigt ». Un doigt appuie ensuite sur cinq commandes, et la chambre change :</p>
+          <ul>
+            <li><strong>Rideaux.</strong> « Ouvrir les rideaux sans se lever. » La chambre est sombre, les rideaux s’ouvrent et le jardin apparaît.</li>
+            <li><strong>Lit.</strong> « Relever le dossier, en douceur. » Le dossier du lit monte.</li>
+            <li><strong>Lumière.</strong> « Choisir sa lumière du soir. » Le soir tombe, les lampes du mur et du plafond s’allument.</li>
+            <li><strong>Mode nuit.</strong> « Un chemin lumineux jusqu’à la salle d’eau. » Tout s’éteint, sauf une lumière douce au sol, le long du lit.</li>
+            <li><strong>Appel.</strong> « L’accueil vous répond, jour et nuit. » La touche rouge d’appel est pressée.</li>
+          </ul>
+          <p>Le film se termine sur le logo DOMEA et ce message : images 3D d’intention, l’aménagement définitif pourra différer, ouverture visée en 2028.</p>
+        </details>
       </Section>
 
       <Section id="domotique" fond="r-colle">
@@ -113,6 +125,7 @@ export default function Vivre() {
 
       <Section fond="r-sable" titre="Un exemple de déjeuner">
         <table className="r-table r-empile">
+          <caption className="r-cache">Exemple de déjeuner, pour tous et pour le patient</caption>
           <thead><tr><td></td><th scope="col">Pour tous</th><th scope="col">Déclinaison possible pour le patient</th></tr></thead>
           <tbody>
             <tr><th scope="row">Entrée</th><td data-l="Pour tous">Velouté de légumes de saison</td><td data-l="Pour le patient">Sans sel ajouté, herbes du jardin</td></tr>

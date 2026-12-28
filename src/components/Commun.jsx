@@ -82,8 +82,8 @@ export function Entete({ page }) {
       <a className="r-evitement" href="#contenu" onClick={(e) => { e.preventDefault(); document.getElementById('contenu')?.focus() }}>Aller au contenu</a>
       <header className="r-entete">
         <div className="r-large">
-          <a href={ROUTES.accueil} className="r-logo" aria-label="DOMEA, accueil">
-            <I.Logo /><span><b>DOMEA</b><i>L’art de se rétablir</i></span>
+          <a href={ROUTES.accueil} className="r-logo">
+            <I.Logo /><span><b>DOMEA</b>{' '}<i>L’art de se rétablir</i></span><span className="r-cache">, accueil</span>
           </a>
           <button type="button" className="r-burger" aria-expanded={ouvert} aria-controls="r-menu" onClick={() => setOuvert(!ouvert)}>{ouvert ? 'Fermer' : 'Menu'}</button>
           <nav id="r-menu" className={ouvert ? 'ouvert' : ''} aria-label="Navigation principale">
@@ -162,9 +162,9 @@ export function Contact({ titre, texte, bouton = 'Être rappelé', profil = PROF
             <legend>Vous êtes</legend>
             {PROFILS.map((p) => <label key={p} className="r-radio"><input type="radio" name="PROFIL" value={p} defaultChecked={p === profil} />{p}</label>)}
           </fieldset>
-          {organisation && <label>Établissement<input name="ETABLISSEMENT" maxLength="200" autoComplete="organization" required /></label>}
-          <label>Nom<input name="NOM" maxLength="200" autoComplete="name" required /></label>
-          <label>E-mail<input type="email" name="EMAIL" autoComplete="email" required /></label>
+          {organisation && <label>Établissement (obligatoire)<input name="ETABLISSEMENT" maxLength="200" autoComplete="organization" required /></label>}
+          <label>Nom (obligatoire)<input name="NOM" maxLength="200" autoComplete="name" required /></label>
+          <label>E-mail (obligatoire, exemple : nom@domaine.fr)<input type="email" name="EMAIL" autoComplete="email" required /></label>
           <label>Téléphone (pour être rappelé)<input type="tel" name="TELEPHONE" maxLength="40" autoComplete="tel" /></label>
           <label>Message (facultatif, 500 caractères au plus)<textarea name="MESSAGE" rows="3" maxLength="500" /></label>
           <p className="r-note">N’indiquez aucune information médicale.{DELAI && ` Réponse sous ${DELAI}.`}{!FORMULAIRE && ' Le bouton ouvre votre messagerie avec un message prêt à envoyer.'}</p>
@@ -188,7 +188,7 @@ const LIENS_PIED = [
   [ROUTES.repetition, 'La Répétition générale'],
   ['./#mentions-legales', 'Informations légales'],
   ['./#donnees-personnelles', 'Données personnelles'],
-  ['./#accessibilite', 'Accessibilité : non conforme'],
+  ['./#accessibilite', 'Accessibilité'],
   ['./#tarifs-et-conditions', 'Tarifs et conditions'],
   ['./#ia-responsable', 'IA responsable'],
   ['./#cookies', 'Cookies'],

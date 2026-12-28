@@ -60,6 +60,7 @@ export default function Patients() {
           <p>Vous habitez loin, vous vivez seul ou votre logement n’est pas adapté ? DOMEA remplace ce logement le temps de votre convalescence. L’HAD y apporte des soins médicaux et infirmiers coordonnés, plus complexes et plus fréquents que des soins à domicile habituels.</p>
         </div>
         <table className="r-table r-empile">
+          <caption className="r-cache">Ce que font DOMEA et l’HAD à chaque étape de votre séjour</caption>
           <thead><tr><th scope="col">Votre séjour</th><th scope="col">DOMEA vous héberge</th><th scope="col">L’HAD vous soigne</th></tr></thead>
           <tbody>{parcoursHad.map(([q, d, h]) => <tr key={q}><th scope="row">{q}</th><td data-l="DOMEA">{d}</td><td data-l="L’HAD">{h}</td></tr>)}</tbody>
         </table>
@@ -73,6 +74,7 @@ export default function Patients() {
 
       <Section id="tarifs" titre="Des tarifs clairs">
         <table className="r-table r-empile">
+          <caption className="r-cache">Tarifs indicatifs par type de séjour</caption>
           <thead><tr><th scope="col">Séjour</th><th scope="col">Prix indicatif</th><th scope="col">Ce qui est prévu</th></tr></thead>
           <tbody>
             <tr><th scope="row">Avant l’opération</th><td><b>130 € TTC</b> la nuit</td><td>Une nuit sur place, la veille</td></tr>

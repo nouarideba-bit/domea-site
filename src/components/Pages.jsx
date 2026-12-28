@@ -35,7 +35,7 @@ export const PAGES = {
   'plan-du-site': { titre: 'Plan du site', Contenu: PlanDuSite },
   'donnees-personnelles': { titre: 'Données personnelles', maj: '27 décembre 2026', Contenu: DonneesPersonnelles },
   cookies: { titre: 'Politique et gestion des cookies', Contenu: Cookies },
-  accessibilite: { titre: 'Accessibilité : non conforme', Contenu: Accessibilite },
+  accessibilite: { titre: 'Accessibilité', maj: '28 décembre 2026', Contenu: Accessibilite },
   'tarifs-et-conditions': { titre: 'Tarifs et conditions', Contenu: Tarifs },
   'ia-responsable': { titre: 'IA responsable', Contenu: IaResponsable },
   'signaler-un-contenu': { titre: 'Signaler un contenu', Contenu: Signaler },
@@ -106,7 +106,7 @@ export function Page({ cle }) {
 }
 
 const Mail = () => <a href={`mailto:${EDITEUR.email}`}>{EDITEUR.email}</a>
-const Lien = ({ href, children }) => <a href={href} target="_blank" rel="noreferrer">{children}</a>
+const Lien = ({ href, children }) => <a href={href} target="_blank" rel="noreferrer">{children}<span className="r-cache"> (nouvel onglet)</span><span aria-hidden="true"> ↗</span></a>
 
 function Mentions() {
   return (
@@ -200,11 +200,12 @@ function DonneesPersonnelles() {
       </p>
 
       <table className="page-tableau">
+        <caption className="r-cache">Utilisation des données personnelles</caption>
         <tbody>
-          <tr><th>Finalités</th><td>Répondre à votre demande ; étudier une candidature à la franchise ou un partenariat ; si vous le souhaitez, vous informer de l'ouverture de DOMEA.</td></tr>
-          <tr><th>Base légale</th><td>Notre intérêt légitime à répondre aux personnes qui nous écrivent (article 6.1.f du RGPD), ou des mesures précontractuelles prises à votre demande (article 6.1.b).</td></tr>
-          <tr><th>Destinataires</th><td>L'équipe DOMEA uniquement. Les demandes du formulaire sont enregistrées par Brevo (Sendinblue SAS, France), notre sous-traitant, et une copie nous est adressée dans notre messagerie Google Workspace (Google) ; les autres e-mails sont hébergés par OVH SAS, en France. Aucune donnée n'est vendue ni cédée.</td></tr>
-          <tr><th>Durée de conservation</th><td>3 ans à compter de notre dernier échange, puis suppression.</td></tr>
+          <tr><th scope="row">Finalités</th><td>Répondre à votre demande ; étudier une candidature à la franchise ou un partenariat ; si vous le souhaitez, vous informer de l'ouverture de DOMEA.</td></tr>
+          <tr><th scope="row">Base légale</th><td>Notre intérêt légitime à répondre aux personnes qui nous écrivent (article 6.1.f du RGPD), ou des mesures précontractuelles prises à votre demande (article 6.1.b).</td></tr>
+          <tr><th scope="row">Destinataires</th><td>L'équipe DOMEA uniquement. Les demandes du formulaire sont enregistrées par Brevo (Sendinblue SAS, France), notre sous-traitant, et une copie nous est adressée dans notre messagerie Google Workspace (Google) ; les autres e-mails sont hébergés par OVH SAS, en France. Aucune donnée n'est vendue ni cédée.</td></tr>
+          <tr><th scope="row">Durée de conservation</th><td>3 ans à compter de notre dernier échange, puis suppression.</td></tr>
         </tbody>
       </table>
 
@@ -263,32 +264,29 @@ function Accessibilite() {
   return (
     <>
       <p>
-        L'éditeur s'engage à rendre son site accessible, conformément à l'article 47 de la loi n° 2005-102 du 11 février 2005.
-        La présente déclaration s'applique au site domea-services.com.
+        DOMEA veut un site utilisable par tous, y compris par les personnes qui voient mal, qui n'utilisent pas de souris ou qui se servent d'un
+        lecteur d'écran.
       </p>
 
-      <h2>État de conformité</h2>
+      <h2>Où en est le site</h2>
       <p>
-        Le site domea-services.com est <strong>non conforme</strong> avec le référentiel général d'amélioration de l'accessibilité (RGAA 4.1),
-        car il n'a pas encore fait l'objet d'un audit de conformité.
+        En décembre 2026, nous avons testé toutes ses pages au clavier, sur petit écran et avec un outil automatique, puis corrigé les défauts
+        relevés. Ces tests ne remplacent pas un audit complet selon le référentiel général d'amélioration de l'accessibilité (RGAA). Cet audit,
+        confié à un spécialiste, est prévu avant l'ouverture du premier établissement. D'ici là, nous ne déclarons pas de niveau de conformité.
       </p>
 
       <h2>Ce qui a été fait</h2>
       <ul>
         <li>contrastes de couleurs travaillés et textes de taille confortable ;</li>
-        <li>navigation possible au clavier, structure de titres et zones de navigation balisées ;</li>
-        <li>textes alternatifs sur les photos porteuses d'information ;</li>
+        <li>navigation possible au clavier, titres et zones de la page balisés ;</li>
+        <li>textes alternatifs sur les photos porteuses d'information, et description écrite du film ;</li>
+        <li>champs obligatoires signalés dans les formulaires ;</li>
+        <li>tableaux titrés, et liens qui préviennent quand ils ouvrent un nouvel onglet ;</li>
         <li>animations réduites automatiquement si votre appareil le demande (« réduire les animations ») ;</li>
         <li>mise en page adaptée aux mobiles et au zoom.</li>
       </ul>
 
-      <h2>Établissement de cette déclaration</h2>
-      <p>
-        Déclaration établie le {MISE_A_JOUR}. Technologies utilisées : HTML, CSS, JavaScript (React). Un audit RGAA est prévu avant l'ouverture
-        du premier établissement.
-      </p>
-
-      <h2>Retour d'information et contact</h2>
+      <h2>Une difficulté ? Écrivez-nous</h2>
       <p>
         Si vous n'arrivez pas à accéder à un contenu ou à un service, écrivez-nous à <Mail /> : nous vous orienterons vers une alternative
         accessible ou vous transmettrons le contenu sous une autre forme.
@@ -315,10 +313,11 @@ function Tarifs() {
 
       <h2>Tarifs indicatifs</h2>
       <table className="page-tableau">
+        <caption className="r-cache">Tarifs indicatifs par type de séjour</caption>
         <tbody>
-          <tr><th>Avant l'opération</th><td><strong>130 € TTC</strong> la nuit · la veille d'une intervention, pour arriver reposé et à l'heure.</td></tr>
-          <tr><th>Après l'opération</th><td><strong>374 € TTC</strong> la nuit · hébergement, pension complète et services hôteliers, hors soins. Les soins sont assurés et facturés par l'HAD partenaire.</td></tr>
-          <tr><th>Accompagnant</th><td><strong>110 € TTC</strong> la nuit · pour rester tout près du patient pendant son séjour.</td></tr>
+          <tr><th scope="row">Avant l'opération</th><td><strong>130 € TTC</strong> la nuit · la veille d'une intervention, pour arriver reposé et à l'heure.</td></tr>
+          <tr><th scope="row">Après l'opération</th><td><strong>374 € TTC</strong> la nuit · hébergement, pension complète et services hôteliers, hors soins. Les soins sont assurés et facturés par l'HAD partenaire.</td></tr>
+          <tr><th scope="row">Accompagnant</th><td><strong>110 € TTC</strong> la nuit · pour rester tout près du patient pendant son séjour.</td></tr>
         </tbody>
       </table>
 
