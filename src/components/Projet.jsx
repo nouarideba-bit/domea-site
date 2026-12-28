@@ -24,7 +24,7 @@ export default function Projet() {
           <h2>Entre l’hôpital et la maison, il manquait un lieu.</h2>
           <p>Après une opération, on n’a pas toujours besoin de rester à l’hôpital, sans être tout à fait prêt à rentrer chez soi.</p>
           <p>DOMEA imagine un lieu pour ce moment-là : le confort et l’accueil d’un hôtel, à deux pas de l’hôpital, avec un proche à ses côtés si on le souhaite. On y reprend des forces à son rythme et on y prépare son retour.</p>
-          <p className="r-note">Le projet se construit avec des acteurs de la santé. Nous en présentons le détail à nos partenaires, en toute confidentialité.</p>
+          <p className="r-note">Le projet se construira avec des acteurs de la santé. Nous en présentons le détail à nos partenaires, en toute confidentialité.</p>
         </div>
       </Section>
 
