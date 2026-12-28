@@ -203,7 +203,7 @@ export default function Reservation() {
                     <tbody>{c.lignes.map(([n, d, t]) => <tr key={n}><th scope="row">{n}<small>{d}</small></th><td>{euros(t)}</td></tr>)}</tbody>
                     <tfoot><tr><th scope="row">Total indicatif TTC</th><td>{euros(c.total)}</td></tr></tfoot>
                   </table>
-                  <p>Hors soins. Prix indicatifs, toutes taxes comprises. Les soins sont facturés par l’HAD et pris en charge par l’Assurance Maladie ; votre mutuelle peut participer à l’hébergement.</p>
+                  <p>Hors soins. Prix indicatifs, toutes taxes comprises. Les soins sont facturés par l’HAD et pris en charge par l’Assurance Maladie selon vos droits ; votre mutuelle peut participer à l’hébergement.</p>
                 </>
               ) : <p>Indiquez la date de votre opération pour voir votre séjour.</p>}
             </aside>
