@@ -36,7 +36,7 @@ Ne pas toucher aux enregistrements MX (e-mails).
 
 ## Contenu
 
-Les textes et chiffres viennent du dossier DOMEA (plaquette, note de concept, prévisionnel, scénario central). Le vocabulaire reste celui d'un **hébergement temporaire non médicalisé avec soins coordonnés** : ne pas présenter DOMEA comme un établissement médicalisé ou une clinique.
+Les textes et chiffres viennent du dossier DOMEA (plaquette, note de concept, prévisionnel, scénario central). Le vocabulaire reste celui d'un **hébergement de convalescence** (pas un hôtel hospitalier, ni un « hébergement temporaire non médicalisé » au sens du code de la santé publique) : ne pas présenter DOMEA comme un établissement médicalisé ou une clinique.
 
 À compléter avant ouverture : mentions légales (éditeur, SIREN, hébergeur), adresse e-mail de contact définitive, photos en haute définition (exports Canva ×3) à la place des images extraites de la plaquette.
 

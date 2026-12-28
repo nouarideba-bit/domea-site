@@ -204,7 +204,7 @@ export function Pied() {
       <div className="r-large r-pile r-serre">
         <ul>{LIENS_PIED.map(([h, l]) => <li key={h}><a href={h}>{l}</a></li>)}</ul>
         <p>
-          DOMEA est un projet d’hébergement temporaire non médicalisé, en préparation. Les soins y seront assurés par une HAD partenaire et les
+          DOMEA est un projet d’hébergement de convalescence, en préparation. Les soins y seront assurés par une HAD partenaire et les
           professionnels qu’elle coordonne ; DOMEA n’est pas un établissement de santé et ne réalise aucun soin. Les tarifs et chiffres présentés
           sont indicatifs et issus du prévisionnel du projet. Les photos sont des visuels d’intention.
         </p>

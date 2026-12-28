@@ -130,7 +130,7 @@ function Mentions() {
 
       <h2>Nature du projet</h2>
       <p>
-        DOMEA est un projet d'hébergement temporaire non médicalisé, actuellement en préparation. Aucune réservation n'est possible à ce stade.
+        DOMEA est un projet d'hébergement de convalescence, actuellement en préparation. Aucune réservation n'est possible à ce stade.
         Les soins seront assurés par une HAD partenaire et les professionnels qu'elle coordonne : DOMEA n'est pas un établissement de santé et ne réalise aucun soin.
       </p>
       <p>
