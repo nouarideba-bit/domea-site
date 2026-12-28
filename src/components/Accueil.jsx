@@ -9,6 +9,12 @@ const situations = [
   ['proche', 'Vous souhaitez un proche à vos côtés', 'Il aura une chambre accompagnant ou un lit d’appoint. Vous partagerez vos repas.'],
   ['aidant', 'Vous vous occupez de quelqu’un', 'La Chambre Duo réunira deux chambres communicantes. La personne que vous aidez restera près de vous et gardera ses intervenants.'],
 ]
+const films = [
+  ['La chambre et ses équipements', 'Des pictogrammes présentent les rideaux, la lumière, la température, la télévision, le lit, les repas et l’appel.', 'chambre-connectee-hd.mp4?v=2', 'film-affiche',
+    'Film de la chambre connectée DOMEA, 47 secondes, avec musique et textes à l’écran', 'Durée : 47 secondes. Images 3D d’intention, créées avec l’aide de l’IA. Personne fictive. Première version de la chambre.'],
+  ['La tablette, du bout du doigt', 'Rideaux, lit, lumière, mode nuit, appel : tout se commande depuis le lit.', 'tablette-domea.mp4', 'film-tablette-affiche',
+    'Film de la tablette DOMEA, 38 secondes, avec musique et textes à l’écran', 'Durée : 38 secondes. Images 3D d’intention, créées avec l’aide de l’IA. Équipements prévus pour l’ouverture.'],
+]
 const etapes = [
   ['Avant l’opération', 'Vous préparerez votre venue avec nous. L’HAD étudiera votre dossier avec l’hôpital. Vous pourrez dormir sur place la veille.'],
   ['Pendant la convalescence', 'Vous rejoindrez votre chambre quand le chirurgien et l’HAD auront donné leur accord. Les soignants viendront à vous. Le reste du temps, vous vous reposerez.'],
@@ -54,6 +60,22 @@ export default function Accueil() {
             <span className="r-lien">Voir la page dédiée</span>
           </a>
         </div>
+      </Section>
+
+      <Section fond="r-sauge" titre="La chambre DOMEA en vidéo" id="videos">
+        <div className="r-deux r-films">
+          {films.map(([titre, texte, fichier, affiche, description, legende]) => (
+            <figure key={fichier}>
+              <video controls playsInline preload="none" width="1920" height="1080" poster={`./photos/opt/${affiche}.webp`} aria-label={description}>
+                <source src={`./videos/${fichier}`} type="video/mp4" />
+              </video>
+              <h3>{titre}</h3>
+              <p>{texte}</p>
+              <figcaption>{legende}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <a className="r-lien" href={`${ROUTES.vivre}#film`}>Voir la vie sur place et lire la description des films</a>
       </Section>
 
       <Section fond="r-sable" id="bref">
