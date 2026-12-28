@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import * as I from './Icones.jsx'
 import { DELAI, EMAIL, FORMULAIRE, HORAIRES, ROUTES, TELEPHONE } from '../config.js'
 
@@ -50,7 +50,7 @@ export function Section({ fond = '', id, titre, large, children, ...reste }) {
 export const Bloc = ({ titre, picto, children }) => <div className="r-bloc">{picto && <img className="r-picto" src={`./pictos/${picto}.svg`} alt="" width="76" height="76" loading="lazy" />}<h3>{titre}</h3>{children}</div>
 export const Chiffre = ({ v, children }) => <div className="r-chiffre"><strong>{v}</strong><p>{children}</p></div>
 
-export function Heros({ surtitre, titre, texte, photo, legende = 'Image d’illustration', children }) {
+export function Heros({ surtitre, titre, texte, photo, legende = 'Image d’illustration', media, children }) {
   return (
     <section className="r-section r-sable r-heros" id="haut">
       <div className="r-large r-duo">
@@ -60,9 +60,28 @@ export function Heros({ surtitre, titre, texte, photo, legende = 'Image d’illu
           <p className="r-chapo">{texte}</p>
           <div className="r-actions">{children}</div>
         </div>
-        <figure><Photo nom={photo} tot /><figcaption>{legende}</figcaption></figure>
+        <figure>{media || <Photo nom={photo} tot />}<figcaption>{legende}</figcaption></figure>
       </div>
     </section>
+  )
+}
+
+// Vidéo d'ambiance sans son, en boucle. Le bouton permet de l'arrêter ; elle ne démarre pas seule si le visiteur a réduit les animations.
+export function VideoAmbiance({ large, mobile, affiche, description }) {
+  const video = useRef(null)
+  const [lecture, setLecture] = useState(false)
+  useEffect(() => {
+    const v = video.current
+    v.muted = true
+    v.src = window.innerWidth < 900 ? mobile : large
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {})
+  }, [large, mobile])
+  return (
+    <div className="r-ambiance">
+      <video ref={video} poster={affiche} loop muted playsInline preload="metadata" width="1920" height="1080" role="img" aria-label={description}
+        onPlay={() => setLecture(true)} onPause={() => setLecture(false)} />
+      <button type="button" onClick={() => (lecture ? video.current.pause() : video.current.play())}>{lecture ? 'Mettre en pause' : 'Lire la vidéo'}</button>
+    </div>
   )
 }
 
