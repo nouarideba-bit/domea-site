@@ -45,18 +45,18 @@ export default function Vivre() {
         </details>
         <div className="r-pile r-serre" id="film-chambre">
           <h3>La chambre connectée, équipement par équipement</h3>
-          <p>Un pictogramme présente chaque commande : rideaux, lumière, chaud ou froid, télévision, porte, lit, repas et appel.</p>
+          <p>Un pictogramme présente chaque commande : rideaux, lumière, chaud ou froid, télévision, lit, repas et appel.</p>
         </div>
         <figure>
-          <video className="r-schema" controls playsInline preload="none" width="1920" height="1080" poster="./photos/opt/film-affiche.webp" aria-label="Film de la chambre connectée DOMEA, 53 secondes, avec musique et textes à l’écran">
-            <source src="./videos/chambre-connectee-4k.mp4" type="video/mp4" media="(min-width: 1000px)" />
-            <source src="./videos/chambre-connectee-hd.mp4" type="video/mp4" />
+          <video className="r-schema" controls playsInline preload="none" width="1920" height="1080" poster="./photos/opt/film-affiche.webp" aria-label="Film de la chambre connectée DOMEA, 47 secondes, avec musique et textes à l’écran">
+            <source src="./videos/chambre-connectee-4k.mp4?v=2" type="video/mp4" media="(min-width: 1000px)" />
+            <source src="./videos/chambre-connectee-hd.mp4?v=2" type="video/mp4" />
           </video>
           <figcaption>{LEGENDE} Personne fictive. Première version de la chambre : les couleurs et le mobilier ont évolué depuis.</figcaption>
         </figure>
         <details>
           <summary>Lire la description du film de la chambre connectée</summary>
-          <p>Le film dure 53 secondes, en musique et sans paroles. Une patiente alitée touche la tablette, avec le titre « Toute la chambre, d’un geste ». Des pictogrammes présentent ensuite les rideaux qui s’ouvrent, la lumière qui s’allume, la température qui monte, la télévision, la porte, les barrières et le dossier du lit, le plateau-repas et l’appel à la réception, présente 24 h sur 24. Le film se termine sur la chambre entière avec tous les pictogrammes, puis sur le logo DOMEA.</p>
+          <p>Le film dure 47 secondes, en musique et sans paroles. Une patiente alitée touche la tablette, avec le titre « Toute la chambre, d’un geste ». Des pictogrammes présentent ensuite les rideaux qui s’ouvrent, la lumière qui s’allume, la température qui monte, la télévision, les barrières et le dossier du lit, le plateau-repas et l’appel à la réception, présente 24 h sur 24. Le film se termine sur la chambre entière avec tous les pictogrammes, puis sur le logo DOMEA.</p>
         </details>
       </Section>
 
