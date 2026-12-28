@@ -221,3 +221,4 @@ html { scroll-padding-top: 96px; }
 /* Vidéo d'ambiance de l'accueil */
 .r-ambiance { position: relative; } .r-ambiance video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; background: var(--sable-fonce); }
 .r-ambiance button { position: absolute; right: 14px; bottom: 14px; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: var(--creme); color: var(--vert); font: 600 0.9375rem var(--sans); cursor: pointer; }
+.r-films video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: var(--vert); } .r-films h3 { margin-top: 18px; } .r-films p { margin-top: 8px; } .r-page .r-films figcaption { color: #4b535f; }
