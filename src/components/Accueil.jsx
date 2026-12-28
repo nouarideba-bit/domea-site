@@ -80,18 +80,12 @@ export default function Accueil() {
         </div>
       </Section>
 
-      <Section large="r-duo">
+      <Section>
         <div className="r-pile r-serre">
           <h2>Un projet en préparation</h2>
-          <p>Un premier site de 100 chambres, 80 pour les patients et 20 pour les accompagnants, envisagé à Paris ou en Île-de-France.</p>
+          <p>Un premier site de 100 chambres, 80 pour les patients et 20 pour les accompagnants, envisagé à Paris ou en Île-de-France. Ouverture visée en 2028.</p>
           <a href={ROUTES.projet} className="r-lien">Suivre le projet</a>
         </div>
-        <ol className="r-etapes">
-          <li>Choisir l’hôpital pilote et mesurer le besoin</li>
-          <li>Présenter le cadre à l’Agence régionale de santé</li>
-          <li>Choisir le bâtiment et réunir les financeurs</li>
-          <li>Ouvrir, avec un objectif fixé à 2028</li>
-        </ol>
       </Section>
 
       <Section fond="r-sable" id="questions" large="r-faq">
