@@ -48,5 +48,6 @@ Le site n'a pas de serveur, donc les documents ne sont **jamais publiés en clai
 
 - **Changer le mot de passe** : se connecter, « Changer le mot de passe », puis déposer le fichier `acces.json` téléchargé dans `public/espace/` sur GitHub (Add file › Upload files). En ligne de commande : `node scripts/espace.mjs compte`.
 - **Ajouter un accès** (un partenaire) : `node scripts/espace.mjs ajouter-compte --generer`.
-- **Ajouter ou retirer des documents** : placer les fichiers et `catalogue.json` dans `espace-prive/` (ignoré par git, ne jamais le publier), puis `node scripts/espace.mjs publier --source espace-prive`.
+- **Ajouter un document** : se connecter, « Ajouter un document », puis déposer les deux fichiers chiffrés téléchargés dans `public/espace/` sur GitHub.
+- **Retirer des documents, ou tout republier** : placer les fichiers et `catalogue.json` dans `espace-prive/` (ignoré par git, ne jamais le publier), puis `node scripts/espace.mjs publier --source espace-prive`.
 - **Mot de passe divulgué** : `node scripts/espace.mjs publier --source espace-prive --nouvelle-cle --generer`. Les documents sont rechiffrés avec une nouvelle clé et tous les anciens accès (y compris ceux encore présents dans l'historique git) deviennent inutilisables.

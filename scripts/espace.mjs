@@ -13,7 +13,7 @@
 // ESPACE_NOUVEL_IDENTIFIANT / ESPACE_NOUVEAU_MOT_DE_PASSE (nouveau compte), sinon saisie au clavier.
 // --generer crée un mot de passe aléatoire pour le nouveau compte et l'affiche.
 
-import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -100,6 +100,8 @@ async function publier() {
   // Les anciens fichiers chiffrés sont remplacés ; leurs noms sont aléatoires et ne disent rien du contenu.
   await rm(join(SORTIE, 'd'), { recursive: true, force: true })
   await mkdir(join(SORTIE, 'd'), { recursive: true })
+  // Documents ajoutés depuis le site : ils sont à la racine du dossier.
+  for (const nom of await readdir(SORTIE)) if (/^[0-9a-f]{20}\.bin$/.test(nom)) await rm(join(SORTIE, nom))
 
   const rubriques = []
   for (const rubrique of catalogueSource.rubriques) {
