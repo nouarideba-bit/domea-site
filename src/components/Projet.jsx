@@ -1,45 +1,6 @@
 import { Ancre, Bloc, Chiffre, Contact, Heros, Photo, Section } from './Commun.jsx'
 import { EMAIL, EQUIPE } from '../config.js'
 
-const etapes = [
-  {
-    titre: 'Convaincre l’hôpital pilote',
-    but: 'Trouver un établissement prêt à construire le parcours avec nous, au plus près de ses services.',
-    actions: ['Comparer plusieurs hôpitaux et cliniques : tension sur les lits, chirurgie programmée, patients éloignés ou isolés', 'Rencontrer la direction, les médecins et les équipes de soins', 'Associer une HAD autorisée sur le secteur'],
-    resultat: 'Une lettre d’intention de l’hôpital et l’intérêt d’une HAD.',
-  },
-  {
-    titre: 'Mesurer le besoin',
-    but: 'Savoir, chiffres à l’appui, combien de journées pourraient se faire chez DOMEA.',
-    actions: ['Analyser avec l’hôpital les séjours et leurs durées', 'Repérer les sorties retardées par l’éloignement, l’isolement ou un logement inadapté', 'Faire relire les résultats par les médecins. DOMEA ne reçoit que des données anonymes et regroupées'],
-    resultat: 'Une étude de besoin validée par l’hôpital.',
-  },
-  {
-    titre: 'Sécuriser le cadre juridique',
-    but: 'Présenter le modèle à l’Agence régionale de santé (ARS) avant tout engagement sur un bâtiment.',
-    actions: ['Décrire le rôle de chacun : l’HAD soigne, DOMEA héberge', 'Faire confirmer les règles d’un hébergement non médicalisé', 'Préparer la convention entre l’hôpital, l’HAD et DOMEA'],
-    resultat: 'La position de l’ARS et un projet de convention.',
-  },
-  {
-    titre: 'Étudier une expérimentation Article 51',
-    but: 'Voir avec l’hôpital, l’HAD et l’ARS si le parcours peut être testé dans ce dispositif d’innovation en santé.',
-    actions: ['Définir les patients concernés et le parcours', 'Choisir les mesures : durée de séjour, retours à l’hôpital, satisfaction', 'Prévoir une évaluation indépendante'],
-    resultat: 'Une lettre d’intention déposée auprès de l’ARS, si le dispositif convient.',
-  },
-  {
-    titre: 'Trouver le bon bâtiment',
-    but: 'Reconvertir un immeuble tout près de l’hôpital, confortable et accessible à tous.',
-    actions: ['Étudier en priorité les hôtels et résidences existants', 'Vérifier l’accessibilité, la sécurité incendie et l’urbanisme', 'Chiffrer les travaux avec un architecte et un bureau de contrôle'],
-    resultat: 'Une étude de faisabilité et un accord sous conditions avec le propriétaire.',
-  },
-  {
-    titre: 'Réunir les financeurs',
-    but: 'Présenter un dossier complet à la Banque des Territoires et à d’autres partenaires.',
-    actions: ['Distinguer le financement des murs et celui du service', 'Rencontrer banques, investisseurs, mutuelles et collectivités', 'S’appuyer sur l’étude de besoin et l’avis de l’ARS'],
-    resultat: 'Des accords de financement écrits.',
-  },
-]
-
 const suite = [
   ['Études et autorisations', 'Plans, accessibilité, sécurité incendie, puis permis ou autorisation de travaux.'],
   ['Travaux et équipements', 'Chambres de 27 m², domotique, appel relié à la réception, cuisine et jardin.'],
@@ -54,40 +15,28 @@ export default function Projet() {
         texte="Un site pilote à Paris ou en Île-de-France, au pied d’un hôpital. Puis un modèle à reproduire près d’autres hôpitaux."
         photo="residence" legende="Image d’illustration. Le bâtiment reste à choisir.">
         <Ancre vers="contact" className="r-bouton">Rejoindre le projet</Ancre>
-        <Ancre vers="etapes" className="r-bouton r-contour">Voir les étapes</Ancre>
+        <Ancre vers="concept" className="r-bouton r-contour">Découvrir le concept</Ancre>
       </Heros>
+
+      <Section id="concept">
+        <div className="r-pile r-serre">
+          <p className="r-sur">Le concept</p>
+          <h2>Entre l’hôpital et la maison, il manquait un lieu.</h2>
+          <p>Après une opération, on n’a pas toujours besoin de rester à l’hôpital, sans être tout à fait prêt à rentrer chez soi.</p>
+          <p>DOMEA imagine un lieu pour ce moment-là : le confort et l’accueil d’un hôtel, à deux pas de l’hôpital, avec un proche à ses côtés si on le souhaite. On y reprend des forces à son rythme et on y prépare son retour.</p>
+          <p className="r-note">Le projet se construit avec des acteurs de la santé. Nous en présentons le détail à nos partenaires, en toute confidentialité.</p>
+        </div>
+      </Section>
 
       <Section fond="r-nuit" titre="Le site pilote en chiffres">
         <div className="r-quatre">
           <Chiffre v="100">chambres, dont 80 pour les patients et 20 pour les accompagnants</Chiffre>
           <Chiffre v="27 m²">par chambre, toutes accessibles PMR</Chiffre>
-          <Chiffre v="30">emplois directs, en plus des soignants de l’HAD</Chiffre>
-          <Chiffre v="64">lits d’hôpital libérés, l’équivalent de deux services</Chiffre>
         </div>
         <p className="r-note">Prévisions du projet, à confirmer avec l’hôpital pilote.</p>
       </Section>
 
-      <Section id="etapes">
-        <div className="r-pile r-serre">
-          <h2>Six étapes jusqu’à l’ouverture</h2>
-          <p>Certaines avanceront en parallèle : le projet sera présenté à l’ARS en même temps qu’aux hôpitaux.</p>
-        </div>
-        <ol className="r-trois r-feuille">
-          {etapes.map((x, i) => (
-            <li key={x.titre} className="r-bloc">
-              <h3>{i + 1}. {x.titre}</h3>
-              <p>{x.but}</p>
-              <details>
-                <summary>Les actions prévues<span className="r-cache"> : {x.titre}</span></summary>
-                <ul>{x.actions.map((y) => <li key={y}>{y}</li>)}</ul>
-              </details>
-              <p className="r-resultat"><strong>Résultat attendu.</strong> {x.resultat}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section fond="r-colle">
+      <Section>
         <h2>Du financement au premier séjour</h2>
         <div className="r-quatre">{suite.map(([n, p]) => <Bloc key={n} titre={n}><p>{p}</p></Bloc>)}</div>
         <p className="r-note">Feuille de route indicative. L’ouverture visée en 2028 dépend du bâtiment retenu et des autorisations.</p>
