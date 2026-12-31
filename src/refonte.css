@@ -142,6 +142,7 @@ html { scroll-padding-top: 96px; }
 .r-envie em { margin-top: auto; padding-top: 8px; font-style: normal; font-weight: 600; color: var(--accent); }
 .r-envie em::before { content: '+ '; } .r-envie:hover { border-color: var(--terre); }
 .r-envie[aria-pressed='true'] { border-color: var(--terre); background: var(--terre-clair); } .r-envie[aria-pressed='true'] em { color: var(--vert); } .r-envie[aria-pressed='true'] em::before { content: '✓ '; }
+.r-envie .r-picto { width: 60px; height: 60px; margin-bottom: 6px; color: var(--vert); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .r-envies { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
 @media (max-width: 640px) { .r-compo { border-radius: 14px; } .r-envie { padding: 18px; } }
 
