@@ -17,12 +17,12 @@ const OBJETS = [
   { cle: 'enfant', nom: 'Le panier du petit visiteur', texte: 'Un doudou, des crayons et des jeux calmes, pour que les enfants aient envie de revenir.' },
 ]
 const ATTENTIONS = [
-  { cle: 'recette', nom: 'La recette de famille', texte: 'Confiez-nous la recette d’un plat qui vous est cher. Le chef la prépare et l’adapte à vos besoins.' },
-  { cle: 'musique', nom: 'La musique du réveil', texte: 'Votre liste de chansons démarre doucement, à l’heure choisie sur la tablette.' },
-  { cle: 'ambiance', nom: 'Votre lumière du soir', texte: 'Teinte, intensité et heure du coucher sont réglées avant votre arrivée.' },
-  { cle: 'animal', nom: 'Le rendez-vous au jardin', texte: 'Retrouvez votre chien ou votre chat dehors, sur un banc, avec l’accord de l’équipe soignante.' },
-  { cle: 'carnet', nom: 'Le carnet des petits pas', texte: 'Chaque jour, une petite victoire à écrire ou à dessiner, seul ou avec un proche.' },
-  { cle: 'habitudes', nom: 'Vos habitudes', texte: 'Porte fermée ou entrouverte, réveil tardif, journal du matin : dites-nous ce qui compte.' },
+  { cle: 'recette', picto: '<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20"/><path d="M9 4c0 1.5 1 1.5 1 3M14 4c0 1.5 1 1.5 1 3"/>', nom: 'La recette de famille', texte: 'Confiez-nous la recette d’un plat qui vous est cher. Le chef la prépare et l’adapte à vos besoins.' },
+  { cle: 'musique', picto: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>', nom: 'La musique du réveil', texte: 'Votre liste de chansons démarre doucement, à l’heure choisie sur la tablette.' },
+  { cle: 'ambiance', picto: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', nom: 'Votre lumière du soir', texte: 'Teinte, intensité et heure du coucher sont réglées avant votre arrivée.' },
+  { cle: 'animal', picto: '<circle cx="6.5" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="17.5" cy="10" r="2"/><path d="M12 12c-3 0-5.5 3.5-5.5 5.5S9 20.5 12 19.5s5.5 1 5.5-2-2.5-5.5-5.5-5.5z"/>', nom: 'Le rendez-vous au jardin', texte: 'Retrouvez votre chien ou votre chat dehors, sur un banc, avec l’accord de l’équipe soignante.' },
+  { cle: 'carnet', picto: '<rect x="5" y="3" width="13" height="18" rx="2"/><path d="M9 8h5M9 12h5M9 16h3"/>', nom: 'Le carnet des petits pas', texte: 'Chaque jour, une petite victoire à écrire ou à dessiner, seul ou avec un proche.' },
+  { cle: 'habitudes', picto: '<path d="M3 21h18"/><path d="M6 21V3h12v18"/><path d="M6 3l7 2.5V21"/><circle cx="11" cy="13" r="0.6"/>', nom: 'Vos habitudes', texte: 'Porte fermée ou entrouverte, réveil tardif, journal du matin : dites-nous ce qui compte.' },
 ]
 const COMPOSITIONS = [
   ['Comme à la maison', ['photos', 'plaid', 'livres', 'recette']],
@@ -34,6 +34,7 @@ const TOUS = [...OBJETS, ...ATTENTIONS]
 function Choix({ o, actif, basculer }) {
   return (
     <button type="button" className="r-envie" aria-pressed={actif} onClick={() => basculer(o.cle)}>
+      {o.picto && <svg className="r-picto" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: o.picto }} />}
       <strong>{o.nom}</strong><span>{o.texte}</span><em>{actif ? 'Choisi' : 'Ajouter'}</em>
     </button>
   )
